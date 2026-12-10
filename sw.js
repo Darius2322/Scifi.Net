@@ -12,7 +12,7 @@
    next full reload either way, since fetches are network-first.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = 'scifi-isp-' + CACHE_VERSION;
 const APP_SHELL = ['./', './scifi-isp-system.html'];
 
@@ -35,6 +35,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Only handle our own files. Never cache API responses (Supabase, WhatsApp) in the browser cache.
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   // Network-first: always try to get the freshest copy: fall back to
   // the cached copy only if the network request fails (offline).
   event.respondWith(

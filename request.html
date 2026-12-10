@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Request a service | SciFi Networks</title>
+<meta name="description" content="Ask SciFi Networks for a hotspot or Wi-Fi installation, report a problem or ask a question."/>
+<meta name="theme-color" content="#3a5851"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="request.css"/>
+</head>
+<body>
+<main class="shell">
+  <aside class="panel">
+    <!-- LOGO: replace this block with <img src="logo.png" alt="SciFi Networks"> when the logo is ready -->
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9M7.8 4.7a6.1 6.1 0 0 0 0 8.5M16.2 4.7a6.1 6.1 0 0 1 0 8.5M19.1 1.9a10.2 10.2 0 0 1 0 14.2"/><circle cx="12" cy="9" r="2"/><path d="m8.5 22 3.5-13 3.5 13M9.5 18h5"/></svg></div>
+    <h1>SciFi Networks</h1>
+    <p class="lead">Fast internet for Kisii, Nyamira and Kemera. Tell us what you need and we will contact you on the number you give.</p>
+    <ul class="points">
+      <li>Hotspot installation for shops, estates and cyber cafes</li>
+      <li>Home and office Wi-Fi</li>
+      <li>Help with a voucher or a connection problem</li>
+    </ul>
+    <p class="call">Prefer to talk? Call or WhatsApp <a href="tel:+254110554040">0110 554 040</a></p>
+    <svg class="contours" viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-10 150C40 110 80 150 130 120S220 60 330 90"/><path d="M-10 170C50 135 90 172 140 145S225 88 330 116"/><path d="M-10 190C55 160 100 192 150 170S230 118 330 142"/><path d="M-10 130C35 88 78 128 122 96S214 34 330 64"/></g><g fill="#c9a227"><circle cx="212" cy="62" r="4"/><circle cx="96" cy="128" r="4"/><circle cx="268" cy="104" r="4"/></g></svg>
+  </aside>
+
+  <section class="card" aria-live="polite">
+    <form id="rq-form" novalidate autocomplete="on">
+      <h2>What do you need?</h2>
+      <fieldset class="kinds">
+        <legend class="sr">Type of request</legend>
+        <label class="kind"><input type="radio" name="kind" value="hotspot_install" checked/><span>Hotspot installation</span></label>
+        <label class="kind"><input type="radio" name="kind" value="home_install"/><span>Home or office Wi-Fi</span></label>
+        <label class="kind"><input type="radio" name="kind" value="problem"/><span>Report a problem</span></label>
+        <label class="kind"><input type="radio" name="kind" value="question"/><span>Ask a question</span></label>
+        <label class="kind"><input type="radio" name="kind" value="agent"/><span>Become an agent</span></label>
+      </fieldset>
+      <p class="hint" id="kind-hint"></p>
+
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="e.g. Mama Brenda" required/></div>
+      <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="e.g. 0712 345 678" required/><small>We use it to call or WhatsApp you. We do not share it.</small></div>
+      <div class="field"><label for="f-area">Where are you?</label><input id="f-area" name="area" type="text" maxlength="120" placeholder="e.g. Daraja Mbili, Kisii" autocomplete="off"/></div>
+      <div class="field"><label for="f-msg">Anything else we should know?</label><textarea id="f-msg" name="message" rows="4" maxlength="600" placeholder="e.g. shop near the stage, 20 customers a day"></textarea><small id="f-count">0 / 600</small></div>
+
+      <!-- Honeypot: real people never see or fill this -->
+      <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
+
+      <p class="err" id="rq-err" role="alert" hidden></p>
+      <button class="send" id="rq-send" type="submit">Send request</button>
+      <p class="fine">By sending this you agree that SciFi Networks may contact you about your request.</p>
+    </form>
+
+    <div id="rq-done" hidden>
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Request received</h2>
+      <p>Thank you. We will contact you on <strong id="done-phone"></strong>.</p>
+      <p class="ref">Your reference: <strong id="done-ref"></strong></p>
+      <p class="fine">Keep this reference if you call us about this request.</p>
+      <button class="send ghost" id="rq-again" type="button">Send another request</button>
+    </div>
+  </section>
+</main>
+<script src="request.js"></script>
+</body>
+</html>
