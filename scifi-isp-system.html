@@ -855,6 +855,34 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 .toast{background-color:var(--surface)!important;backdrop-filter:none!important;border:none!important;border-left:4px solid var(--accent)!important;}
 .toast.t-success{border-left-color:var(--accent3)!important;}.toast.t-error{border-left-color:var(--danger)!important;}.toast.t-warning{border-left-color:var(--warn)!important;}
 
+.sm-n{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.nm{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font-weight:600;pointer-events:none;text-shadow:0 0 2px #000,0 0 3px #000,0 1px 3px #000;letter-spacing:.01em;}
+.nm1{font-size:14px;font-weight:700;}.nm2{font-size:12px;}.nm3{font-size:11px;font-weight:500;color:#f2f2f2;}.nm4{font-size:11px;font-style:italic;font-weight:500;color:#ffe9a6;}
+.sm.tapn .nm{pointer-events:auto;cursor:pointer;}
+.sm.tapn .nm:hover{color:#ffd45a;}
+/* guide */
+.gd-top{margin-bottom:14px;}
+.gd-t{font-weight:700;font-size:15px;margin-bottom:8px;}
+.gd-top p,.gd-b p{font-size:13px;line-height:1.6;margin:6px 0;max-width:68ch;}
+.gd-m{color:var(--muted);}
+.gd-step{display:flex;gap:16px;margin-bottom:12px;align-items:flex-start;}
+.gd-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;}
+.gd-b{flex:1;min-width:0;}
+.gd-h{font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center;cursor:pointer;}
+.gd-h input{width:18px;height:18px;accent-color:var(--accent);}
+.gd-b code,.gd-q code{background:var(--surface2);padding:2px 7px;border-radius:8px;font-size:12px;word-break:break-all;}
+.gd-q{font-size:13px;line-height:1.6;padding:10px 0;border-top:1px solid var(--border);max-width:72ch;}
+.gd-q:first-of-type{border-top:none;}
+.gd-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.gd-r:last-child{border:none;}
+.gd-r .nm2{flex:1;min-width:0;font-weight:600;font-size:13px;}
+.gd-r small{display:block;font-weight:400;color:var(--muted);font-size:11px;}
+#gd-rt{max-height:260px;overflow:auto;margin-top:8px;}
+
+#m-locate input,#m-mappick input{width:100%;padding:11px 16px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font:inherit;font-size:14px;}
+#m-locate .form-group label{display:block;font-size:12px;font-weight:600;margin:0 0 6px 4px;}
+#m-locate #loc-paste{flex:1;min-width:180px;width:auto;}
+
 .psr input{width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font:inherit;font-size:14px;}
 </style>
 </head>
@@ -948,6 +976,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
       <div class="nav-sec">System</div>
       <a class="nav-link" onclick="goP('issues',this)"><span class="nav-icon"><svg class=i><use href=#i-alert></use></svg></span>Report an issue</a>
       <a class="nav-link" onclick="goP('activity',this)"><span class="nav-icon"><svg class=i><use href=#i-history></use></svg></span>Activity log</a>
+      <a class="nav-link" onclick="goP('guide',this)"><span class="nav-icon"><svg class=i><use href=#i-info></use></svg></span>Guide</a>
       <a class="nav-link" onclick="goP('settings',this)"><span class="nav-icon"><svg class=i><use href=#i-settings></use></svg></span>Settings</a>
     </nav>
     <div class="sb-footer">
@@ -1721,6 +1750,68 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
             <tbody id="pppoe-body"></tbody>
           </table>
         </div></div>
+      </div>
+
+      <div class="page" id="page-guide">
+        <div class="ph">
+          <div><div class="pt"><svg class=i><use href=#i-info></use></svg> Guide</div><div class="ps">Step by step: see which routers are online and which are offline.</div></div>
+          <div class="pa"><button class="btn btn-secondary" onclick="guideReset()">Clear ticks</button></div>
+        </div>
+        <div class="gd-top card">
+          <div class="gd-t">What you will get</div>
+          <p>Each router checks in with this system once a minute. If it checked in during the last 3 minutes, its pin on the Map shows a green dot with green waves. If it has gone quiet, the pin shows a red dot. A grey dot means that router has not been set up yet.</p>
+          <p class="gd-m">This works for MikroTik routers (RouterOS). You do this once per router, from your phone, in about 3 minutes.</p>
+        </div>
+
+        <div class="gd-step card"><div class="gd-n">1</div><div class="gd-b">
+          <label class="gd-h"><input type="checkbox" data-gd="1"/> Put the router on the map</label>
+          <p>Open <b>Map</b>, tap <b>Mark a location</b> and choose the agent or customer. Tap <b>Use my GPS</b> while standing at the router, or search a place and tap the exact spot. Save.</p>
+          <button class="btn btn-secondary btn-sm" onclick="navTo('map')">Open the Map</button>
+        </div></div>
+
+        <div class="gd-step card"><div class="gd-n">2</div><div class="gd-b">
+          <label class="gd-h"><input type="checkbox" data-gd="2"/> Copy that router's commands</label>
+          <p>Every router has its own private code. Pick the router in the list below and tap <b>Get commands</b>, then <b>Copy commands</b>. Or tap its pin on the Map, then <b>Live status</b>.</p>
+          <div id="gd-routers"></div>
+        </div></div>
+
+        <div class="gd-step card"><div class="gd-n">3</div><div class="gd-b">
+          <label class="gd-h"><input type="checkbox" data-gd="3"/> Open the router's terminal on your phone</label>
+          <p>Choose one way:</p>
+          <p><b>WinBox app.</b> Install "WinBox" from the Play Store (made by MikroTik). Connect to the router (its IP is usually 192.168.88.1 when you are on its Wi-Fi), sign in, then tap <b>New Terminal</b>.</p>
+          <p><b>Termux.</b> Run <code>pkg install openssh</code> once. Then run <code>ssh admin@192.168.88.1</code> (use the router's real IP and username) and enter its password.</p>
+          <p class="gd-m">You must be on the same network as the router, or have remote access to it already.</p>
+        </div></div>
+
+        <div class="gd-step card"><div class="gd-n">4</div><div class="gd-b">
+          <label class="gd-h"><input type="checkbox" data-gd="4"/> Paste the commands and press Enter</label>
+          <p>Paste both lines that you copied. The first line creates a small script. The second makes the router run it every minute. Nothing else on the router changes.</p>
+        </div></div>
+
+        <div class="gd-step card"><div class="gd-n">5</div><div class="gd-b">
+          <label class="gd-h"><input type="checkbox" data-gd="5"/> Test it right now</label>
+          <p>In the same terminal, run: <code>/system script run scifi-heartbeat</code></p>
+          <p>Then come back to this page. The router's status in the list above should turn <b>Online</b> within 30 seconds. If it does, you are done. The pin on the Map turns green.</p>
+          <button class="btn btn-secondary btn-sm" onclick="guideRefresh()">Check now</button>
+        </div></div>
+
+        <div class="card gd-top">
+          <div class="gd-t">If it does not turn green</div>
+          <div class="gd-q"><b>The router has no internet.</b> It must reach the internet to report in. Test with <code>/ping 8.8.8.8</code> and <code>/ping google.com</code>. If the second one fails, set a DNS server: <code>/ip dns set servers=8.8.8.8,1.1.1.1</code></div>
+          <div class="gd-q"><b>The router clock is wrong.</b> Run <code>/system clock print</code>. If the date is far off, turn on time sync: <code>/system ntp client set enabled=yes</code> (use <code>/system ntp client servers add address=pool.ntp.org</code> on newer versions).</div>
+          <div class="gd-q"><b>The schedule is switched off.</b> Run <code>/system scheduler print</code>. The line named scifi-heartbeat must not say disabled.</div>
+          <div class="gd-q"><b>A firewall rule blocks the router's own traffic.</b> Run <code>/log print where message~"fetch"</code> to see the error, and send it to me.</div>
+          <div class="gd-q"><b>You pasted the wrong router's code.</b> Each router has its own code. If two routers use one code, they look like one router. Get the commands again from the list above.</div>
+          <div class="gd-q"><b>It was green and went red.</b> The router lost power or internet, or the line to it is down. That is exactly what the red dot is for.</div>
+        </div>
+
+        <div class="card gd-top">
+          <div class="gd-t">Good to know</div>
+          <div class="gd-q"><b>Green</b> means it checked in within the last 3 minutes. <b>Red</b> means it has been quiet longer than that. <b>Grey</b> means it has never checked in.</div>
+          <div class="gd-q"><b>Keep each code private.</b> Anyone with it can make that router look online. If a code leaks, tell me and I will make a new one.</div>
+          <div class="gd-q"><b>Not a MikroTik?</b> TP-Link, Huawei and most home routers cannot run scripts, so they cannot report in. Tell me the model and I will find another way.</div>
+          <div class="gd-q"><b>Map names.</b> The names on the satellite map come from OpenStreetMap. If a small place is missing, you can still tap the exact spot, or paste coordinates from Google Earth.</div>
+        </div>
       </div>
 
       <div class="page" id="page-map">
@@ -3459,7 +3550,7 @@ function goP(id,el){
   if(!pageEl){console.warn('goP: no page for',id);return;}
   pageEl.classList.add('active');
   if(el)el.classList.add('active');
-  const T={map:'Map',requests:'Customer requests',dashboard:'Dashboard',agents:'Agents',vouchers:'Vouchers',distribute:'Distribute',messages:'Messages',tracking:'Tracking',reports:'Reports','agent-profile':'Agent Profile',settings:'Settings',faulty:'Faulty Vouchers',routers:'Routers','configs':'Configuration Files','pppoe':'PPPoE Customers','random':'Random Customer Voucher','activity':'Activity Log','issues':'Report an Issue','installs':'Installation Requests','branches':'Branches','team':'Team',packages:'Packages',payments:'Payments',expenses:'Expenses'};
+  const T={guide:'Guide',map:'Map',requests:'Customer requests',dashboard:'Dashboard',agents:'Agents',vouchers:'Vouchers',distribute:'Distribute',messages:'Messages',tracking:'Tracking',reports:'Reports','agent-profile':'Agent Profile',settings:'Settings',faulty:'Faulty Vouchers',routers:'Routers','configs':'Configuration Files','pppoe':'PPPoE Customers','random':'Random Customer Voucher','activity':'Activity Log','issues':'Report an Issue','installs':'Installation Requests','branches':'Branches','team':'Team',packages:'Packages',payments:'Payments',expenses:'Expenses'};
   document.getElementById('tb-title').textContent=T[id]||id;
   if(window.innerWidth<=900)closeSB(true);
   if(id==='settings') setTimeout(()=>{try{renderWAStatus();loadWAConfig();renderBioStatus();loadPhotoPrefix();renderInstallSettingsStatus();renderRoleInfo();var nst=document.getElementById('notif-sound-toggle');if(nst)nst.checked=!isNotifSoundMuted();}catch(e){console.warn(e);}},50);
@@ -7272,7 +7363,7 @@ function ico(n){ return '<svg class=i><use href=#i-'+n+'></use></svg>'; }
 const GS_PAGES=[
   ['dashboard','Dashboard','home overview stats','home'],['agents','Agents','agent people','users'],['vouchers','Vouchers','codes tickets stock','ticket'],
   ['distribute','Distribute vouchers','send assign','send'],['tracking','Tracking','track status','search'],['faulty','Faulty vouchers','broken','alert'],
-  ['pppoe','PPPoE customers','home wifi clients','monitor'],['map','Map','location where pins gps satellite','pin'],['installs','Installation requests','install technician','wrench'],
+  ['pppoe','PPPoE customers','home wifi clients','monitor'],['map','Map','location where pins gps satellite','pin'],['guide','Guide','help router online offline setup how to','info'],['installs','Installation requests','install technician','wrench'],
   ['requests','Customer requests','public form inbox enquiries','inbox'],['random','Walk-in vouchers','random one-off','target'],
   ['messages','Messages','whatsapp sms','message'],['routers','Routers','mikrotik photos','tower'],['configs','Config files','router config','file'],
   ['reports','Reports','analytics charts','trend'],['issues','Report an issue','network problems','alert'],['activity','Activity log','history audit','history'],
@@ -7585,12 +7676,12 @@ function renderAttention(){
   function SMap(box,o){
     o=o||{}; var me=this;
     box.classList.add('sm'); me.box=box; me.lat=o.lat==null?-0.68:o.lat; me.lng=o.lng==null?34.77:o.lng; me.z=o.zoom||12; me.min=2; me.max=19;
-    me.layer=o.layer||'sat'; me.mk=[]; me.circ=null; me.tiles={}; me.onTap=o.onTap||null; me.ptr={};
-    box.innerHTML='<div class="sm-t"></div><div class="sm-t2"></div><div class="sm-o"></div>'+
+    me.layer=o.layer||'sat'; me.nameTap=o.nameTap||null; me.nv=[]; me.mk=[]; me.circ=null; me.tiles={}; me.onTap=o.onTap||null; me.ptr={};
+    box.innerHTML='<div class="sm-t"></div><div class="sm-t2"></div><div class="sm-n"></div><div class="sm-o"></div>'+
       '<div class="sm-lay"><button type="button" data-l="sat">Satellite</button><button type="button" data-l="street">Street</button></div>'+
       '<div class="sm-ui"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button></div>'+
       '<div class="sm-at"></div>';
-    me.t1=box.querySelector('.sm-t'); me.t2=box.querySelector('.sm-t2'); me.ov=box.querySelector('.sm-o'); me.at=box.querySelector('.sm-at');
+    me.t1=box.querySelector('.sm-t'); me.t2=box.querySelector('.sm-t2'); me.ov=box.querySelector('.sm-o'); me.nl=box.querySelector('.sm-n'); if(me.nameTap)box.classList.add('tapn'); me.at=box.querySelector('.sm-at');
     box.querySelectorAll('.sm-lay button').forEach(function(b){b.onclick=function(){me.setLayer(b.getAttribute('data-l'));};});
     box.querySelectorAll('.sm-ui button').forEach(function(b){b.onclick=function(){me.zoomAt(Math.round(me.z)+(+b.getAttribute('data-z')),me.w()/2,me.h()/2);};});
     ['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(n){box.addEventListener(n,function(e){me['_'+n](e);});});
@@ -7613,7 +7704,7 @@ function renderAttention(){
   P.setLayer=function(l){
     this.layer=l; this.box.querySelectorAll('.sm-lay button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l);});
     this.t1.innerHTML='';this.t2.innerHTML='';this.tiles={};
-    this.at.textContent=l==='sat'?'Imagery © Esri, Maxar, Earthstar Geographics':'© OpenStreetMap contributors';
+    this.at.textContent=l==='sat'?'Imagery © Esri, Maxar, Earthstar Geographics. Names © OpenStreetMap contributors':'© OpenStreetMap contributors'; this.nl.innerHTML=''; this.nv=[];
     this.render();
   };
   P._layer=function(cont,tpl,tag,zi,sc,cx,cy,w,h,used){
@@ -7631,12 +7722,14 @@ function renderAttention(){
   P.render=function(){
     this.box.classList.toggle('nolbl',this.z<13&&this.mk.length>25);
     var w=this.w(),h=this.h(),zi=Math.min(19,Math.max(1,Math.floor(this.z))),sc=Math.pow(2,this.z-zi),cx=mx(this.lng,zi),cy=my(this.lat,zi),used={},k;
-    if(this.layer==='sat'){this._layer(this.t1,SRC.sat,'s',zi,sc,cx,cy,w,h,used);this._layer(this.t2,SRC.lab,'l',zi,sc,cx,cy,w,h,used);}
+    if(this.layer==='sat'){this._layer(this.t1,SRC.sat,'s',zi,sc,cx,cy,w,h,used);if(zi<16)this._layer(this.t2,SRC.lab,'l',zi,sc,cx,cy,w,h,used);}
     else this._layer(this.t1,SRC.street,'o',zi,sc,cx,cy,w,h,used);
     for(k in this.tiles)if(!used[k]){var im=this.tiles[k];if(im.parentNode)im.parentNode.removeChild(im);delete this.tiles[k];}
     var me=this; this.mk.forEach(function(m){var p=me.toPx(m.lat,m.lng);m.el.style.left=p.x+'px';m.el.style.top=p.y+'px';});
     if(this.circ){var c=this.circ,p=this.toPx(c.lat,c.lng),mpp=156543.03392*Math.cos(c.lat*Math.PI/180)/Math.pow(2,this.z),d=Math.max(10,2*c.r/mpp);
       c.el.style.left=p.x+'px';c.el.style.top=p.y+'px';c.el.style.width=d+'px';c.el.style.height=d+'px';}
+    this.nv.forEach(function(n){var q=me.toPx(n.lat,n.lng);n.el.style.left=q.x+'px';n.el.style.top=q.y+'px';});
+    this._ns();
   };
   P.addMarker=function(lat,lng,o){
     o=o||{}; var me=this, el=document.createElement('div'); el.className='mk '+(o.cls||'')+(o.drag?' drag':''); if(o.html)el.innerHTML=o.html;
@@ -7665,6 +7758,73 @@ function renderAttention(){
     this.setView(ilat((Math.max.apply(0,ys2)+Math.min.apply(0,ys2))/2,z),ilng((Math.max.apply(0,xs2)+Math.min.apply(0,xs2))/2,z),z);
   };
   P.destroy=function(){if(this.ro)this.ro.disconnect();this.box.innerHTML='';};
+
+  /* ---- place names from OpenStreetMap (via Overpass), drawn as our own labels ---- */
+  var NAMES={},TQ={},QUEUE=[],BUSY=false,SRV=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  function pri(t){if(t.place)return 1;if(t.amenity||t.shop||t.office||t.tourism||t.leisure||t.healthcare||t.public_transport||t.man_made||t.craft)return 2;if(t.highway)return 4;return 3;}
+  function minZ(p){return p===1?11:p===2?15.5:p===4?16:17;}
+  function tq(tier,x,y){
+    var z=tier==='p'?12:15,n=Math.pow(2,z),w=ilng(x*TS,z),e=ilng((x+1)*TS,z),nn=ilat(y*TS,z),s=ilat((y+1)*TS,z);
+    var bb=s.toFixed(5)+','+w.toFixed(5)+','+nn.toFixed(5)+','+e.toFixed(5);
+    return tier==='p'?'[out:json][timeout:25];node["place"]["name"]('+bb+');out tags center 300;'
+      :'[out:json][timeout:25];(node["name"]('+bb+');way["name"]["highway"]('+bb+');way["name"]["building"]('+bb+');way["name"]["amenity"]('+bb+');way["name"]["landuse"]('+bb+'););out tags center 500;';
+  }
+  async function pump(){
+    if(BUSY)return; BUSY=true;
+    while(QUEUE.length){
+      var job=QUEUE.shift(),q=tq(job.tier,job.x,job.y),ok=false,i;
+      for(i=0;i<SRV.length&&!ok;i++){
+        try{
+          var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},30000);
+          var r=await fetch(SRV[i],{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal});
+          clearTimeout(tm); if(!r.ok)throw 0; var d=await r.json(); ok=true;
+          (d.elements||[]).forEach(function(el){
+            var t=el.tags||{}; if(!t.name)return; var la=el.lat!=null?el.lat:(el.center&&el.center.lat),lo=el.lon!=null?el.lon:(el.center&&el.center.lon); if(la==null)return;
+            NAMES[el.type+el.id]={lat:la,lng:lo,name:t.name,p:pri(t)};
+          });
+        }catch(e){}
+      }
+      TQ[job.key]=ok?'done':Date.now();
+      (job.maps||[]).forEach(function(m){m._np();});
+    }
+    BUSY=false;
+  }
+  P._ns=function(){var me=this;clearTimeout(me._nt);me._nt=setTimeout(function(){me._nload();me._np();},300);};
+  P._nload=function(){
+    if(this.layer!=='sat'||this.z<11.5)return;
+    var tier=this.z>=15?'f':'p',tz=tier==='p'?12:15,w=this.w(),h=this.h(),a=this.fromPx(0,0),b=this.fromPx(w,h);
+    var x0=Math.floor(mx(a.lng,tz)/TS),x1=Math.floor(mx(b.lng,tz)/TS),y0=Math.floor(my(a.lat,tz)/TS),y1=Math.floor(my(b.lat,tz)/TS),n=0,x,y,me=this;
+    if((x1-x0+1)*(y1-y0+1)>16)return;
+    for(x=x0;x<=x1;x++)for(y=y0;y<=y1;y++){
+      var key=tier+x+'/'+y,st=TQ[key]; if(st==='done'||st==='q'||(typeof st==='number'&&Date.now()-st<60000))continue;
+      TQ[key]='q'; QUEUE.push({tier:tier,x:x,y:y,key:key,maps:[me]});
+    }
+    if(QUEUE.length)pump();
+  };
+  P._np=function(){
+    var me=this; if(this.layer!=='sat'){this.nl.innerHTML='';this.nv=[];return;}
+    var w=this.w(),h=this.h(),z=this.z,c=[],k,it;
+    for(k in NAMES){it=NAMES[k]; if(z<minZ(it.p))continue; var p=this.toPx(it.lat,it.lng); if(p.x<-20||p.y<-10||p.x>w+20||p.y>h+10)continue; c.push({id:k,it:it,x:p.x,y:p.y});}
+    c.sort(function(a,b){return a.it.p-b.it.p;});
+    var occ=[],pick=[];
+    c.forEach(function(q){
+      if(pick.length>=140)return; var fs=q.it.p===1?14:q.it.p===2?12:11,wd=q.it.name.length*fs*0.56+8,ht=fs+6,
+        r={l:q.x-wd/2,r:q.x+wd/2,t:q.y-ht/2,b:q.y+ht/2},bad=false,j;
+      for(j=0;j<occ.length;j++){var o=occ[j];if(r.l<o.r&&r.r>o.l&&r.t<o.b&&r.b>o.t){bad=true;break;}}
+      if(bad)return; occ.push(r); pick.push(q);
+    });
+    var keep={},old={},fresh=[];
+    this.nv.forEach(function(n){old[n.id]=n;});
+    pick.forEach(function(q){
+      var n=old[q.id]; keep[q.id]=1;
+      if(!n){var el=document.createElement('div');el.className='nm nm'+q.it.p;el.textContent=q.it.name;
+        (function(it){el.addEventListener('click',function(e){if(me.nameTap){e.stopPropagation();me.nameTap(it.lat,it.lng,it.name);}});})(q.it);
+        me.nl.appendChild(el); n={id:q.id,el:el,lat:q.it.lat,lng:q.it.lng,name:q.it.name};}
+      n.el.style.left=q.x+'px';n.el.style.top=q.y+'px'; fresh.push(n);
+    });
+    this.nv.forEach(function(n){if(!keep[n.id]&&n.el.parentNode)n.el.parentNode.removeChild(n.el);});
+    this.nv=fresh;
+  };
   /* pointer handling: 1 finger pans, 2 fingers pinch */
   P._pointerdown=function(e){
     if(e.target.closest('.sm-ui,.sm-lay'))return;
@@ -7684,8 +7844,11 @@ function renderAttention(){
   };
   P._pointerup=function(e){
     var p=this.ptr[e.pointerId]; delete this.ptr[e.pointerId]; if(!p)return;
-    if(this.onTap&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<6&&Date.now()-p.t<500&&!Object.keys(this.ptr).length&&!e.target.closest('.sm-ui,.sm-lay,.mk')){
-      var r=this.box.getBoundingClientRect(),g=this.fromPx(e.clientX-r.left,e.clientY-r.top); this.onTap(g.lat,g.lng);
+    if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<6&&Date.now()-p.t<500&&!Object.keys(this.ptr).length&&!e.target.closest('.sm-ui,.sm-lay,.mk')){
+      var me=this,hit=null;
+      if(this.nameTap&&document.elementsFromPoint){document.elementsFromPoint(e.clientX,e.clientY).some(function(x){if(x.classList&&x.classList.contains('nm')){me.nv.some(function(n){if(n.el===x)hit=n;});return true;}return false;});}
+      if(hit){this.nameTap(hit.lat,hit.lng,hit.name);return;}
+      if(this.onTap){var r=this.box.getBoundingClientRect(),g=this.fromPx(e.clientX-r.left,e.clientY-r.top); this.onTap(g.lat,g.lng);}
     }
   };
   P._pointercancel=P._pointerup;
@@ -7806,18 +7969,19 @@ function renderAttention(){
     el.innerHTML='<div class="st-chip '+s+'"><i></i>'+(s==='on'?'Online now':s==='off'?'Offline. Last seen '+ago(r.last_seen):'No signal received yet')+'</div>'+
       '<p style="font-size:13px;margin:12px 0 8px;">A router shows green when it has contacted the system in the last 3 minutes, and red when it has gone quiet. To make this router report in, paste these two lines into its terminal (WinBox, New Terminal). It then checks in every minute.</p>'+
       '<div class="hb-code" id="hb-code"></div>'+
-      '<p style="font-size:12px;color:var(--muted);margin-top:10px;">The router needs internet and the "fetch" feature. This code is private to this one router. Do not share it.</p>'+
+      '<p style="font-size:12px;color:var(--muted);margin-top:10px;">The router needs internet. This code is private to this one router. Do not share it. Stuck? <a href="#" onclick="closeM(\'m-hb\');navTo(\'guide\');return false;" style="color:var(--accent);">Open the step-by-step guide</a>.</p>'+
       '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;"><button class="btn btn-primary" onclick="mapHbCopy()">'+ico('copy')+' Copy commands</button></div>';
     document.getElementById('hb-code').textContent=script; openM('m-hb');
   };
   window.mapHbCopy=function(){var t=window._hbScript||'';if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Commands copied.','success');},function(){toast('Press and hold the text to copy it.','info');});else toast('Press and hold the text to copy it.','info');};
-  async function pollStatus(){
-    if(isDemo||!document.getElementById('page-map').classList.contains('active'))return;
+  async function pollStatus(force){
+    if(isDemo||(!force&&!document.getElementById('page-map').classList.contains('active')&&!document.getElementById('page-guide').classList.contains('active')))return;
     try{
       var a=await dbGet('agents'),c=await dbGet('pppoe_customers');
       a.forEach(function(x){var l=S.agents.find(function(y){return y.id===x.id;});if(l)l.last_seen=x.last_seen;});
       c.forEach(function(x){var l=S.pppoe.find(function(y){return y.id===x.id;});if(l)l.last_seen=x.last_seen;});
-      renderMapPage();
+      if(document.getElementById('page-map').classList.contains('active'))renderMapPage();
+      if(document.getElementById('page-guide').classList.contains('active'))renderGuide();
     }catch(e){}
   }
 
@@ -7839,7 +8003,7 @@ function renderAttention(){
     openM('m-locate');
     setTimeout(function(){
       var box=document.getElementById('loc-map'); if(LOC.map){LOC.map.destroy();LOC.map=null;} LOC.mk=null; stopGps();
-      LOC.map=new SMap(box,{zoom:LOC.lat!=null?18:13,lat:LOC.lat!=null?LOC.lat:-0.68,lng:LOC.lng!=null?LOC.lng:34.77,onTap:function(a,b){place(a,b,null);}});
+      LOC.map=new SMap(box,{zoom:LOC.lat!=null?18:13,lat:LOC.lat!=null?LOC.lat:-0.68,lng:LOC.lng!=null?LOC.lng:34.77,onTap:function(a,b){place(a,b,null);},nameTap:function(a,b,n){place(a,b,null);var nt=document.getElementById('loc-note');if(nt&&!nt.value.trim())nt.value='Near '+n;}});
       var si=document.getElementById('loc-search'); if(!si._ps){si._ps=1;placeSearch(si,document.getElementById('loc-search-l'),function(a,b){LOC.map.setView(a,b,17);});}
       if(LOC.lat!=null)place(LOC.lat,LOC.lng,LOC.acc,true); else readout();
     },60);
@@ -7885,9 +8049,22 @@ function renderAttention(){
   };
   window.locRemove=function(){mapRemove(LOC.type,LOC.id);};
   window.mapCloseLoc=function(){stopGps();closeM('m-locate');};
+  /* ---------- guide page ---------- */
+  var GK='scifi_guide_ticks';
+  function ticks(){try{return JSON.parse(localStorage.getItem(GK)||'{}');}catch(e){return {};}}
+  window.guideReset=function(){try{localStorage.removeItem(GK);}catch(e){}document.querySelectorAll('#page-guide [data-gd]').forEach(function(c){c.checked=false;});};
+  window.guideRefresh=async function(){await pollStatus(true);renderGuide();toast('Status refreshed.','info');};
+  window.renderGuide=function(){
+    var t=ticks();document.querySelectorAll('#page-guide [data-gd]').forEach(function(c){c.checked=!!t[c.getAttribute('data-gd')];c.onchange=function(){var x=ticks();x[c.getAttribute('data-gd')]=c.checked;try{localStorage.setItem(GK,JSON.stringify(x));}catch(e){}};});
+    var el=document.getElementById('gd-routers');if(!el)return;
+    var all=people();
+    el.innerHTML=all.length?'<div id="gd-rt">'+all.map(function(p){var s=stat(p.r);return '<div class="gd-r"><span class="dot '+s+'" style="width:10px;height:10px;border-radius:50%;flex:none;background:'+(s==='on'?'#22b35a':s==='off'?'#e0412f':'#8a9792')+'"></span><div class="nm2">'+esc(p.name)+'<small>'+(p.type==='agent'?'Agent':'Customer')+' &middot; '+(s==='on'?'Online':s==='off'?'Offline, last seen '+ago(p.r.last_seen):'Not set up yet')+'</small></div><button class="btn btn-secondary btn-sm" onclick="mapHb(\''+p.type+'\',\''+p.id+'\')">Get commands</button></div>';}).join('')+'</div>':'<p class="gd-m">Add an agent or customer first.</p>';
+  };
+  window.navTo=function(id){var l=[].slice.call(document.querySelectorAll('.nav-link')).filter(function(a){return (a.getAttribute('onclick')||'').indexOf("'"+id+"'")>-1;})[0];goP(id,l||null);};
   /* hooks */
   var _g=goP; goP=function(id,el){ _g.apply(this,arguments); if(id==='map'){ST.anim=true;setTimeout(function(){try{renderMapPage();if(ST.map)ST.map.render();}catch(e){console.warn(e);}},60);
-      if(!ST.timer)ST.timer=setInterval(pollStatus,30000);} };
+      if(!ST.timer)ST.timer=setInterval(pollStatus,30000);}
+    if(id==='guide'){setTimeout(function(){renderGuide();if(!ST.timer)ST.timer=setInterval(pollStatus,30000);pollStatus(true);},60);} };
   var _ra=refreshAll; refreshAll=async function(){await _ra.apply(this,arguments); try{if(document.getElementById('page-map').classList.contains('active'))renderMapPage();}catch(e){}};
   window.mapProfileCard=function(a){
     var m=a.lat!=null; return '<div class="card" style="margin-bottom:14px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><div class="card-title" style="margin:0;">'+ico('pin')+' Location</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">'+(m?(+a.lat).toFixed(6)+', '+(+a.lng).toFixed(6)+(a.loc_note?' &middot; '+esc(a.loc_note):''):'Not marked on the map yet.')+'</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;">'+(m?'<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+dirUrl(a)+'">'+ico('send')+' Directions</a>':'')+'<button class="btn btn-secondary btn-sm" onclick="mapMark(\'agent\',\''+a.id+'\')">'+(m?'Move pin':'Mark location')+'</button></div></div></div>';
