@@ -793,12 +793,6 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 .sm-lay button{border:none;background:none;color:var(--muted);font:600 12px inherit;font-family:inherit;padding:6px 12px;border-radius:999px;cursor:pointer;}
 .sm-lay button.on{background:var(--accent);color:#fff;}
 .sm-at{position:absolute;left:0;bottom:0;z-index:5;font-size:10px;padding:2px 8px;background:rgba(255,255,255,.78);color:#333;border-top-right-radius:8px;pointer-events:none;}
-.mk{position:absolute;width:30px;height:30px;margin:-30px 0 0 -15px;pointer-events:auto;cursor:pointer;transition:transform .15s var(--ease,ease);}
-.mk::before{content:"";position:absolute;inset:0;background:var(--mkc,#2f5d54);border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.4);}
-.mk::after{content:"";position:absolute;left:10px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;}
-.mk.cu{--mkc:#c9a227;}
-.mk.sel{transform:scale(1.25);z-index:3;}
-.mk.drag{cursor:grab;--mkc:#d9462f;}
 .sm-ac{position:absolute;border-radius:50%;background:rgba(66,133,244,.18);border:1.5px solid rgba(66,133,244,.7);pointer-events:none;transform:translate(-50%,-50%);}
 .mapgrid{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start;}
 @media(max-width:980px){.mapgrid{grid-template-columns:1fr;}}
@@ -820,9 +814,48 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 .loc-q{font-size:12px;font-weight:600;}
 .loc-q.good{color:var(--accent3,#2e8b57);}.loc-q.fair{color:var(--warn);}.loc-q.poor{color:var(--danger);}
 
+/* router pins */
+.mk{position:absolute;width:0;height:0;pointer-events:none;}
+.mk>*{pointer-events:auto;}
+.mk .mk-b{position:absolute;left:-19px;top:-50px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--mkc,#2f5d54);color:#fff;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.45);cursor:pointer;transition:transform .2s var(--ease,ease);}
+.mk .mk-b::after{content:"";position:absolute;left:50%;bottom:-9px;width:10px;height:10px;background:var(--mkc,#2f5d54);border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0;z-index:-1;}
+.mk .mk-b svg{width:20px;height:20px;}
+.mk.cu{--mkc:#b8901c;}
+.mk .mk-d{position:absolute;left:5px;top:-54px;width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:#8a9792;z-index:2;pointer-events:none;}
+.mk.on .mk-d{background:#22b35a;}.mk.off .mk-d{background:#e0412f;}
+.mk.off .mk-b{filter:saturate(.55) brightness(.92);}
+.mk .mk-w{position:absolute;left:-19px;top:-50px;width:38px;height:38px;border-radius:50%;border:2px solid #22b35a;opacity:0;pointer-events:none;}
+.mk.on .mk-w{animation:wave 2.4s ease-out infinite;}.mk.on .mk-w.w2{animation-delay:.8s;}.mk.on .mk-w.w3{animation-delay:1.6s;}
+@keyframes wave{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.1);opacity:0}}
+.mk .mk-l{position:absolute;left:0;top:2px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;color:#fff;background:rgba(15,25,22,.72);padding:2px 8px;border-radius:999px;pointer-events:none;max-width:150px;overflow:hidden;text-overflow:ellipsis;}
+.sm.nolbl .mk-l{display:none;}
+.mk.drop{animation:pinDrop .55s cubic-bezier(.3,1.5,.5,1) both;}
+@keyframes pinDrop{0%{transform:translateY(-36px);opacity:0}60%{opacity:1}100%{transform:none}}
+.mk.sel .mk-b{transform:scale(1.18);animation:pinBob 1.1s ease-in-out infinite;}
+@keyframes pinBob{50%{transform:scale(1.18) translateY(-4px)}}
+.mk.sel{z-index:3;}
+.mk.plain .mk-b,.mk.plain .mk-d,.mk.plain .mk-w,.mk.plain .mk-l{display:none;}
+.mk.plain::before{content:"";position:absolute;left:-15px;top:-30px;width:30px;height:30px;background:#d9462f;border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.4);cursor:grab;pointer-events:auto;}
+.mk.plain::after{content:"";position:absolute;left:-5px;top:-20px;width:10px;height:10px;border-radius:50%;background:#fff;pointer-events:none;}
+.mk.srch .mk-b{background:#2d6cdf;}.mk.srch{--mkc:#2d6cdf;}
+/* place search */
+.psr{position:relative;flex:1;min-width:200px;}
+.psr input{width:100%;}
+.psr-l{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.28);z-index:20;max-height:260px;overflow:auto;display:none;}
+.psr-l.show{display:block;}
+.psr-l div{padding:10px 14px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--border);}
+.psr-l div:last-child{border:none;}.psr-l div:hover{background:var(--surface2);}
+.psr-l small{display:block;color:var(--muted);font-size:11px;margin-top:2px;}
+.mlist-row .dot.on{background:#22b35a;box-shadow:0 0 0 4px rgba(34,179,90,.18);}.mlist-row .dot.off{background:#e0412f;}.mlist-row .dot.un{background:#8a9792;}
+.st-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:6px;}
+.st-chip i{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.st-chip.on i{background:#22b35a;}.st-chip.off i{background:#e0412f;}.st-chip.un i{background:#8a9792;}
+.hb-code{background:var(--surface2);border-radius:14px;padding:12px;font:11px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;}
 /* toast fix: the original dark !important background hid the text */
 .toast{background-color:var(--surface)!important;backdrop-filter:none!important;border:none!important;border-left:4px solid var(--accent)!important;}
 .toast.t-success{border-left-color:var(--accent3)!important;}.toast.t-error{border-left-color:var(--danger)!important;}.toast.t-warning{border-left-color:var(--warn)!important;}
+
+.psr input{width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font:inherit;font-size:14px;}
 </style>
 </head>
 <body>
@@ -1695,6 +1728,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
           <div><div class="pt"><svg class=i><use href=#i-pin></use></svg> Map</div><div class="ps" id="map-sub">Where your agents and customers are</div></div>
           <div class="pa"><button class="btn btn-primary" onclick="mapPick()"><svg class=i><use href=#i-plus></use></svg> Mark a location</button></div>
         </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;"><div class="psr"><input id="map-search" type="search" placeholder="Search a place, e.g. Kisii town, Kemera, Nyamira" autocomplete="off"/><div class="psr-l" id="map-search-l"></div></div></div>
         <div id="map-filters" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
         <div class="mapgrid">
           <div class="mapwrap"><div id="map-main"></div><div id="map-card"></div></div>
@@ -1779,6 +1813,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
   <div class="modal" style="max-width:640px;">
     <div class="modal-header"><div class="modal-title" id="loc-title">Mark location</div><button class="modal-close" onclick="mapCloseLoc()"><svg class=i><use href=#i-x></use></svg></button></div>
     <div class="modal-body">
+      <div class="psr" style="margin-bottom:10px;"><input id="loc-search" type="search" placeholder="Search a place to jump there" autocomplete="off"/><div class="psr-l" id="loc-search-l"></div></div>
       <div id="loc-map"></div>
       <div id="loc-read" class="loc-read"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -1787,8 +1822,14 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
         <button class="btn btn-ghost" onclick="locPaste()">Go</button>
       </div>
       <div class="form-group"><label>Landmark or note</label><input id="loc-note" maxlength="160" placeholder="e.g. Blue gate behind the Total petrol station"/></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;"><button class="btn btn-ghost" onclick="mapCloseLoc()">Cancel</button><button class="btn btn-primary" id="loc-save" onclick="locSave()" disabled>Save location</button></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;"><button class="btn btn-danger" id="loc-rm" onclick="locRemove()" style="margin-right:auto;display:none;">Remove pin</button><button class="btn btn-ghost" onclick="mapCloseLoc()">Cancel</button><button class="btn btn-primary" id="loc-save" onclick="locSave()" disabled>Save location</button></div>
     </div>
+  </div>
+</div>
+<div class="modal-overlay" id="m-hb">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header"><div class="modal-title" id="hb-title">Live status</div><button class="modal-close" onclick="closeM('m-hb')"><svg class=i><use href=#i-x></use></svg></button></div>
+    <div class="modal-body" id="hb-body"></div>
   </div>
 </div>
 <div class="modal-overlay" id="m-faulty">
@@ -7588,6 +7629,7 @@ function renderAttention(){
     }
   };
   P.render=function(){
+    this.box.classList.toggle('nolbl',this.z<13&&this.mk.length>25);
     var w=this.w(),h=this.h(),zi=Math.min(19,Math.max(1,Math.floor(this.z))),sc=Math.pow(2,this.z-zi),cx=mx(this.lng,zi),cy=my(this.lat,zi),used={},k;
     if(this.layer==='sat'){this._layer(this.t1,SRC.sat,'s',zi,sc,cx,cy,w,h,used);this._layer(this.t2,SRC.lab,'l',zi,sc,cx,cy,w,h,used);}
     else this._layer(this.t1,SRC.street,'o',zi,sc,cx,cy,w,h,used);
@@ -7597,8 +7639,8 @@ function renderAttention(){
       c.el.style.left=p.x+'px';c.el.style.top=p.y+'px';c.el.style.width=d+'px';c.el.style.height=d+'px';}
   };
   P.addMarker=function(lat,lng,o){
-    o=o||{}; var me=this, el=document.createElement('div'); el.className='mk '+(o.cls||'')+(o.drag?' drag':'');
-    if(o.title)el.title=o.title; var m={lat:lat,lng:lng,el:el,data:o.data,ondrag:o.ondrag,drag:!!o.drag}; this.mk.push(m); this.ov.appendChild(el);
+    o=o||{}; var me=this, el=document.createElement('div'); el.className='mk '+(o.cls||'')+(o.drag?' drag':''); if(o.html)el.innerHTML=o.html;
+    if(o.title)el.title=o.title; el.style.zIndex=o.z||''; var m={lat:lat,lng:lng,el:el,data:o.data,ondrag:o.ondrag,drag:!!o.drag}; this.mk.push(m); this.ov.appendChild(el);
     el.addEventListener('pointerdown',function(e){e.stopPropagation();
       if(!m.drag)return; el.setPointerCapture(e.pointerId); m._d=true; });
     el.addEventListener('pointermove',function(e){ if(!m._d)return; var r=me.box.getBoundingClientRect(),g=me.fromPx(e.clientX-r.left,e.clientY-r.top+8);
@@ -7650,9 +7692,10 @@ function renderAttention(){
   window.SMap=SMap;
 })();
 
-/* ===== map: pages, marking, GPS ===== */
+/* ===== map: pages, marking, GPS, status, search ===== */
 (function(){
-  var ST={f:'all',sel:null,map:null}, LOC={map:null,mk:null,type:null,id:null,lat:null,lng:null,acc:null,watch:null,best:null};
+  var ST={f:'all',sel:null,map:null,anim:true,timer:null}, LOC={map:null,mk:null,type:null,id:null,lat:null,lng:null,acc:null,watch:null,best:null,pin:null};
+  var ROUTER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 13V7M17 13V7"/><circle cx="7" cy="5.6" r="1" fill="currentColor"/><circle cx="17" cy="5.6" r="1" fill="currentColor"/><path d="M7 16.5h.01M11 16.5h.01"/></svg>';
   function esc(s){return rqEsc(s==null?'':String(s));}
   function T(t){return t==='agent'?'agents':'pppoe_customers';}
   function people(){
@@ -7662,58 +7705,128 @@ function renderAttention(){
     return out;
   }
   function marked(p){return p.r.lat!=null&&p.r.lng!=null&&!isNaN(+p.r.lat);}
+  function stat(r){ if(!r.last_seen)return 'un'; return (Date.now()-new Date(r.last_seen))<=180000?'on':'off'; }
   function waNum(ph){var d=String(ph||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='254'+d.slice(1);return d;}
-  function ago(iso){if(!iso)return '';var m=Math.round((Date.now()-new Date(iso))/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
+  function ago(iso){if(!iso)return '';var s=Math.round((Date.now()-new Date(iso))/1000);if(s<90)return 'just now';var m=Math.round(s/60);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
   function qual(a){return a==null?'':(a<=10?['good','Very precise']:a<=30?['fair','Good enough']:['poor','Low accuracy, try outside']);}
   function find(type,id){return people().filter(function(p){return p.type===type&&p.id===id;})[0];}
+  function dirUrl(r){return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+(+r.lat)+','+(+r.lng);}
+  window.mapDirUrl=dirUrl;
+  function pinHtml(p,st){return '<span class="mk-w"></span><span class="mk-w w2"></span><span class="mk-w w3"></span><span class="mk-b">'+ROUTER+'</span><span class="mk-d"></span><span class="mk-l">'+esc(p.name)+'</span>';}
+
+  /* ---------- place search (OpenStreetMap Nominatim, Kenya only) ---------- */
+  function placeSearch(input,list,pick){
+    var t=null,seq=0;
+    input.addEventListener('input',function(){
+      clearTimeout(t); var q=input.value.trim();
+      if(q.length<3){list.className='psr-l';list.innerHTML='';return;}
+      t=setTimeout(async function(){
+        var my=++seq;
+        try{
+          var r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=ke&addressdetails=0&q='+encodeURIComponent(q),{headers:{'Accept':'application/json'}});
+          var d=await r.json(); if(my!==seq)return;
+          list.innerHTML=d.length?d.map(function(x,i){var nm=(x.name||x.display_name.split(',')[0]);return '<div data-i="'+i+'">'+esc(nm)+'<small>'+esc(x.display_name)+'</small></div>';}).join(''):'<div style="color:var(--muted)">No place found. Try a nearby town or landmark.</div>';
+          list.className='psr-l show';
+          list.querySelectorAll('[data-i]').forEach(function(el){el.onclick=function(){var x=d[+el.getAttribute('data-i')];list.className='psr-l';input.value=x.name||x.display_name.split(',')[0];pick(+x.lat,+x.lon,x.name||x.display_name.split(',')[0]);};});
+        }catch(e){list.innerHTML='<div style="color:var(--muted)">Place search needs internet.</div>';list.className='psr-l show';}
+      },500);
+    });
+    document.addEventListener('click',function(e){if(!input.parentNode.contains(e.target))list.className='psr-l';});
+  }
 
   /* ---------- Map page ---------- */
   window.renderMapPage=function(){
     var box=document.getElementById('map-main'); if(!box)return;
     var all=people(),mk=all.filter(marked);
-    var fl=mk.filter(function(p){return ST.f==='all'||(ST.f==='agent'?p.type==='agent':p.type==='customer');});
-    document.getElementById('map-sub').textContent=mk.length+' marked of '+all.length+' (agents and customers)';
-    var chips=[['all','All'],['agent','Agents'],['customer','Customers']];
-    document.getElementById('map-filters').innerHTML=chips.map(function(c){
-      var n=c[0]==='all'?mk.length:mk.filter(function(p){return c[0]==='agent'?p.type==='agent':p.type==='customer';}).length;
-      return '<button class="fb'+(ST.f===c[0]?' active':'')+'" onclick="mapFilter(\''+c[0]+'\')">'+c[1]+' ('+n+')</button>';}).join('');
-    if(!ST.map)ST.map=new SMap(box,{zoom:11,lat:-0.68,lng:34.77});
-    var m=ST.map; m.clearMarkers(); m.render();
-    fl.forEach(function(p){m.addMarker(+p.r.lat,+p.r.lng,{cls:(p.type==='customer'?'cu ':'')+(ST.sel&&ST.sel.id===p.id?'sel':''),title:p.name,onclick:function(){mapSelect(p.type,p.id,false);}});});
+    var match=function(p){return ST.f==='all'||(ST.f==='agent'&&p.type==='agent')||(ST.f==='customer'&&p.type==='customer')||(ST.f==='on'&&stat(p.r)==='on')||(ST.f==='off'&&stat(p.r)==='off');};
+    var fl=mk.filter(match);
+    var nOn=mk.filter(function(p){return stat(p.r)==='on';}).length,nOff=mk.filter(function(p){return stat(p.r)==='off';}).length;
+    document.getElementById('map-sub').textContent=mk.length+' marked of '+all.length+'. '+nOn+' online, '+nOff+' offline.';
+    var chips=[['all','All',mk.length],['agent','Agents',mk.filter(function(p){return p.type==='agent';}).length],['customer','Customers',mk.filter(function(p){return p.type==='customer';}).length],['on','Online',nOn],['off','Offline',nOff]];
+    document.getElementById('map-filters').innerHTML=chips.map(function(c){return '<button class="fb'+(ST.f===c[0]?' active':'')+'" onclick="mapFilter(\''+c[0]+'\')">'+c[1]+' ('+c[2]+')</button>';}).join('');
+    if(!ST.map){ST.map=new SMap(box,{zoom:11,lat:-0.68,lng:34.77});
+      var si=document.getElementById('map-search'); if(si&&!si._ps){si._ps=1;placeSearch(si,document.getElementById('map-search-l'),function(a,b,n){ST.map.setView(a,b,16);if(ST.srch){ST.map.mk=ST.map.mk.filter(function(m){return m!==ST.srch;});ST.srch.el.remove();}ST.srch=ST.map.addMarker(a,b,{cls:'srch drop',html:'<span class="mk-b">'+ROUTER.replace(/<rect.*?<\/svg>/,'<circle cx="12" cy="10" r="3"/><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/></svg>')+'</span><span class="mk-l">'+esc(n)+'</span>'});});}
+    }
+    var m=ST.map; m.clearMarkers(); ST.srch=null; m.render();
+    fl.forEach(function(p){var s=stat(p.r);
+      m.addMarker(+p.r.lat,+p.r.lng,{cls:(p.type==='customer'?'cu ':'')+s+(ST.sel&&ST.sel.id===p.id?' sel':'')+(ST.anim?' drop':''),html:pinHtml(p,s),title:p.name,z:(ST.sel&&ST.sel.id===p.id)?5:'',onclick:function(){mapSelect(p.type,p.id,false);}});});
+    ST.anim=false;
     if(!ST._fitted&&fl.length){m.fit(fl.map(function(p){return [+p.r.lat,+p.r.lng];}),16);ST._fitted=true;}
     var unm=all.filter(function(p){return !marked(p);});
     document.getElementById('map-list').innerHTML=
-      '<div class="mlist-h">On the map ('+fl.length+')</div>'+(fl.length?fl.map(function(p){return '<div class="mlist-row" onclick="mapSelect(\''+p.type+'\',\''+p.id+'\',true)"><span class="dot '+(p.type==='customer'?'cu':'')+'"></span><div style="flex:1;min-width:0;"><div class="nm">'+esc(p.name)+'</div><div class="sb">'+(p.type==='agent'?'Agent':'Customer')+(p.sub?' &middot; '+esc(p.sub):'')+'</div></div></div>';}).join(''):'<div class="sb" style="padding:10px 4px;color:var(--muted);font-size:12px;">Nobody is marked yet. Use "Mark a location" to add the first pin.</div>')+
-      '<div class="mlist-h" style="margin-top:14px;">Not marked yet ('+unm.length+')</div>'+unm.slice(0,40).map(function(p){return '<div class="mlist-row" onclick="mapMark(\''+p.type+'\',\''+p.id+'\')"><span class="dot '+(p.type==='customer'?'cu':'')+'" style="opacity:.4"></span><div style="flex:1;min-width:0;"><div class="nm">'+esc(p.name)+'</div><div class="sb">'+(p.type==='agent'?'Agent':'Customer')+'</div></div><span class="btn btn-ghost btn-sm" style="font-size:11px;padding:4px 10px;">Mark</span></div>';}).join('');
+      '<div class="mlist-h">On the map ('+fl.length+')</div>'+(fl.length?fl.map(function(p){var s=stat(p.r);return '<div class="mlist-row" onclick="mapSelect(\''+p.type+'\',\''+p.id+'\',true)"><span class="dot '+s+'"></span><div style="flex:1;min-width:0;"><div class="nm">'+esc(p.name)+'</div><div class="sb">'+(p.type==='agent'?'Agent':'Customer')+(p.sub?' &middot; '+esc(p.sub):'')+'</div></div><a class="btn btn-ghost btn-icon btn-sm" title="Get directions" target="_blank" rel="noopener" href="'+dirUrl(p.r)+'" onclick="event.stopPropagation()">'+ico('send')+'</a></div>';}).join(''):'<div style="padding:10px 4px;color:var(--muted);font-size:12px;">Nobody here yet. Use "Mark a location" to add the first pin.</div>')+
+      '<div class="mlist-h" style="margin-top:14px;">Not marked yet ('+unm.length+')</div>'+unm.slice(0,40).map(function(p){return '<div class="mlist-row" onclick="mapMark(\''+p.type+'\',\''+p.id+'\')"><span class="dot un" style="opacity:.5"></span><div style="flex:1;min-width:0;"><div class="nm">'+esc(p.name)+'</div><div class="sb">'+(p.type==='agent'?'Agent':'Customer')+'</div></div><span class="btn btn-ghost btn-sm" style="font-size:11px;padding:4px 10px;">Mark</span></div>';}).join('');
     if(ST.sel&&!find(ST.sel.type,ST.sel.id))ST.sel=null; drawCard();
   };
-  window.mapFilter=function(f){ST.f=f;ST._fitted=false;renderMapPage();};
-  window.mapSelect=function(type,id,zoom){
+  window.mapFilter=function(f){ST.f=f;ST._fitted=false;ST.anim=true;renderMapPage();};
+  var _sel=function(type,id,zoom){
     var p=find(type,id); if(!p||!marked(p))return; ST.sel={type:type,id:id};
     if(zoom&&ST.map)ST.map.setView(+p.r.lat,+p.r.lng,Math.max(ST.map.z,16));
     renderMapPage();
   };
+  window.mapSelect=function(t,i,z){ if(!t){ST.sel=null;renderMapPage();return;} _sel(t,i,z); };
   function drawCard(){
     var el=document.getElementById('map-card'); if(!el)return;
     var p=ST.sel&&find(ST.sel.type,ST.sel.id); if(!p||!marked(p)){el.className='';el.innerHTML='';return;}
-    var r=p.r,q=qual(r.loc_accuracy==null?null:+r.loc_accuracy),ll=(+r.lat).toFixed(6)+', '+(+r.lng).toFixed(6);
+    var r=p.r,s=stat(r),ll=(+r.lat).toFixed(6)+', '+(+r.lng).toFixed(6);
+    var stxt=s==='on'?'Online, seen '+ago(r.last_seen):s==='off'?'Offline, last seen '+ago(r.last_seen):'No live signal yet';
     el.className='show';
     el.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;"><div style="min-width:0;"><div class="mc-t">'+esc(p.name)+'</div><div class="mc-s">'+(p.type==='agent'?'Agent':'Customer')+(p.phone?' &middot; '+esc(p.phone):'')+'</div></div><button class="modal-close" onclick="mapSelect(null,null)" aria-label="Close"><svg class=i><use href=#i-x></use></svg></button></div>'+
+      '<div class="st-chip '+s+'"><i></i>'+stxt+(s==='un'?' <a href="#" onclick="mapHb(\''+p.type+'\',\''+p.id+'\');return false;" style="color:var(--accent);margin-left:4px;">Set up</a>':'')+'</div>'+
       (r.loc_note?'<div style="font-size:13px;margin-top:8px;">'+esc(r.loc_note)+'</div>':'')+
       '<div class="mc-s" style="margin-top:6px;font-family:ui-monospace,Menlo,monospace;">'+ll+(r.loc_accuracy!=null?' &plusmn;'+Math.round(r.loc_accuracy)+' m':'')+'</div>'+
-      '<div class="mc-s">Marked '+esc(ago(r.located_at))+(r.located_by?' by '+esc(r.located_by):'')+'</div>'+
-      '<div class="mc-a"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+(+r.lat)+','+(+r.lng)+'">'+ico('send')+' Navigate</a>'+
+      '<div class="mc-s">Pinned '+esc(ago(r.located_at))+(r.located_by?' by '+esc(r.located_by):'')+'</div>'+
+      '<div class="mc-a"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="'+dirUrl(r)+'">'+ico('send')+' Get directions</a>'+
       (p.phone?'<a class="btn btn-secondary btn-sm" href="tel:'+esc(String(p.phone).replace(/[^\d+]/g,''))+'">'+ico('phone')+' Call</a><a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/'+waNum(p.phone)+'">'+ico('message')+' WhatsApp</a>':'')+
-      '<button class="btn btn-ghost btn-sm" onclick="mapMark(\''+p.type+'\',\''+p.id+'\')">Move pin</button></div>';
+      '<button class="btn btn-ghost btn-sm" onclick="mapMark(\''+p.type+'\',\''+p.id+'\')">Move pin</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="mapHb(\''+p.type+'\',\''+p.id+'\')">Live status</button>'+
+      '<button class="btn btn-danger btn-sm" onclick="mapRemove(\''+p.type+'\',\''+p.id+'\')">'+ico('trash')+' Remove pin</button></div>';
   }
-  var _ms=window.mapSelect; window.mapSelect=function(t,i,z){ if(!t){ST.sel=null;renderMapPage();return;} _ms(t,i,z); };
 
-  /* ---------- picker: choose who to mark ---------- */
+  /* ---------- remove a pin ---------- */
+  window.mapRemove=async function(type,id){
+    var p=find(type,id); if(!p)return;
+    if(!confirm('Remove the map pin for '+p.name+'? The person stays in your list.'))return;
+    var patch={lat:null,lng:null,loc_accuracy:null,loc_note:null,located_at:null,located_by:null};
+    try{await dbUpd(T(type),id,patch);Object.assign(p.r,patch);if(ST.sel&&ST.sel.id===id)ST.sel=null;
+      if(document.getElementById('m-locate').classList.contains('open'))mapCloseLoc();
+      toast('Pin removed for '+p.name+'.','success');renderMapPage();
+      try{if(type==='agent'&&document.getElementById('page-agent-profile').classList.contains('active'))openProf(id);}catch(e){}
+    }catch(e){console.error(e);toast('Could not remove the pin. '+(e.message||''),'error');}
+  };
+
+  /* ---------- live status setup (router heartbeat) ---------- */
+  window.mapHb=function(type,id){
+    var p=find(type,id); if(!p)return; var r=p.r, el=document.getElementById('hb-body'), s=stat(r);
+    document.getElementById('hb-title').textContent='Live status: '+p.name;
+    var url=SB_URL, key=SB_KEY;
+    if(!r.hb_token||isDemo){el.innerHTML='<p style="font-size:13px;">Live status needs the real database. It is not available in demo mode.</p>';openM('m-hb');return;}
+    var script='/system script add name=scifi-heartbeat source="/tool fetch url=\\"'+url+'/rest/v1/rpc/router_heartbeat\\" http-method=post http-header-field=\\"apikey: '+key+',Content-Type: application/json\\" http-data=\\"{\\\\\\"t\\\\\\":\\\\\\"'+r.hb_token+'\\\\\\"}\\" keep-result=no"\n/system scheduler add name=scifi-heartbeat interval=1m on-event=scifi-heartbeat';
+    window._hbScript=script;
+    el.innerHTML='<div class="st-chip '+s+'"><i></i>'+(s==='on'?'Online now':s==='off'?'Offline. Last seen '+ago(r.last_seen):'No signal received yet')+'</div>'+
+      '<p style="font-size:13px;margin:12px 0 8px;">A router shows green when it has contacted the system in the last 3 minutes, and red when it has gone quiet. To make this router report in, paste these two lines into its terminal (WinBox, New Terminal). It then checks in every minute.</p>'+
+      '<div class="hb-code" id="hb-code"></div>'+
+      '<p style="font-size:12px;color:var(--muted);margin-top:10px;">The router needs internet and the "fetch" feature. This code is private to this one router. Do not share it.</p>'+
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;"><button class="btn btn-primary" onclick="mapHbCopy()">'+ico('copy')+' Copy commands</button></div>';
+    document.getElementById('hb-code').textContent=script; openM('m-hb');
+  };
+  window.mapHbCopy=function(){var t=window._hbScript||'';if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Commands copied.','success');},function(){toast('Press and hold the text to copy it.','info');});else toast('Press and hold the text to copy it.','info');};
+  async function pollStatus(){
+    if(isDemo||!document.getElementById('page-map').classList.contains('active'))return;
+    try{
+      var a=await dbGet('agents'),c=await dbGet('pppoe_customers');
+      a.forEach(function(x){var l=S.agents.find(function(y){return y.id===x.id;});if(l)l.last_seen=x.last_seen;});
+      c.forEach(function(x){var l=S.pppoe.find(function(y){return y.id===x.id;});if(l)l.last_seen=x.last_seen;});
+      renderMapPage();
+    }catch(e){}
+  }
+
+  /* ---------- picker ---------- */
   window.mapPick=function(){document.getElementById('mp-q').value='';mapPickList();openM('m-mappick');setTimeout(function(){var q=document.getElementById('mp-q');q&&q.focus();},250);};
   window.mapPickList=function(){
     var q=(document.getElementById('mp-q').value||'').toLowerCase().trim();
     var l=people().filter(function(p){return !q||(p.name+' '+(p.phone||'')+' '+p.sub).toLowerCase().indexOf(q)>-1;}).slice(0,40);
-    document.getElementById('mp-list').innerHTML=l.length?l.map(function(p){return '<div class="mlist-row" onclick="closeM(\'m-mappick\');mapMark(\''+p.type+'\',\''+p.id+'\')"><span class="dot '+(p.type==='customer'?'cu':'')+'"></span><div style="flex:1;min-width:0;"><div class="nm">'+esc(p.name)+'</div><div class="sb">'+(p.type==='agent'?'Agent':'Customer')+(p.sub?' &middot; '+esc(p.sub):'')+'</div></div>'+(marked(p)?'<span class="badge b-active">Marked</span>':'')+'</div>';}).join(''):'<div style="padding:14px;color:var(--muted);font-size:13px;">No one matches that search.</div>';
+    document.getElementById('mp-list').innerHTML=l.length?l.map(function(p){return '<div class="mlist-row" onclick="closeM(\'m-mappick\');mapMark(\''+p.type+'\',\''+p.id+'\')"><span class="dot '+stat(p.r)+'"></span><div style="flex:1;min-width:0;"><div class="nm">'+esc(p.name)+'</div><div class="sb">'+(p.type==='agent'?'Agent':'Customer')+(p.sub?' &middot; '+esc(p.sub):'')+'</div></div>'+(marked(p)?'<span class="badge b-active">Pinned</span>':'')+'</div>';}).join(''):'<div style="padding:14px;color:var(--muted);font-size:13px;">No one matches that search.</div>';
   };
 
   /* ---------- marking modal ---------- */
@@ -7721,17 +7834,19 @@ function renderAttention(){
     var p=find(type,id); if(!p)return;
     LOC.type=type;LOC.id=id;LOC.lat=marked(p)?+p.r.lat:null;LOC.lng=marked(p)?+p.r.lng:null;LOC.acc=marked(p)&&p.r.loc_accuracy!=null?+p.r.loc_accuracy:null;
     document.getElementById('loc-title').textContent='Mark location: '+p.name;
-    document.getElementById('loc-note').value=p.r.loc_note||''; document.getElementById('loc-paste').value='';
+    document.getElementById('loc-note').value=p.r.loc_note||''; document.getElementById('loc-paste').value=''; document.getElementById('loc-search').value='';
+    document.getElementById('loc-rm').style.display=marked(p)?'':'none';
     openM('m-locate');
     setTimeout(function(){
       var box=document.getElementById('loc-map'); if(LOC.map){LOC.map.destroy();LOC.map=null;} LOC.mk=null; stopGps();
       LOC.map=new SMap(box,{zoom:LOC.lat!=null?18:13,lat:LOC.lat!=null?LOC.lat:-0.68,lng:LOC.lng!=null?LOC.lng:34.77,onTap:function(a,b){place(a,b,null);}});
+      var si=document.getElementById('loc-search'); if(!si._ps){si._ps=1;placeSearch(si,document.getElementById('loc-search-l'),function(a,b){LOC.map.setView(a,b,17);});}
       if(LOC.lat!=null)place(LOC.lat,LOC.lng,LOC.acc,true); else readout();
     },60);
   };
   function place(lat,lng,acc,keepView){
     LOC.lat=lat;LOC.lng=lng;LOC.acc=acc;var m=LOC.map;
-    if(!LOC.mk)LOC.mk=m.addMarker(lat,lng,{drag:true,cls:'',ondrag:function(a,b){LOC.lat=a;LOC.lng=b;LOC.acc=null;m.clearCircle();readout();}});
+    if(!LOC.mk)LOC.mk=m.addMarker(lat,lng,{drag:true,cls:'plain',ondrag:function(a,b){LOC.lat=a;LOC.lng=b;LOC.acc=null;m.clearCircle();readout();}});
     else m.moveMarker(LOC.mk,lat,lng);
     if(acc!=null)m.setCircle(lat,lng,acc); else m.clearCircle();
     if(!keepView)m.setView(lat,lng,Math.max(m.z,18));
@@ -7739,7 +7854,7 @@ function renderAttention(){
   }
   function readout(){
     var el=document.getElementById('loc-read'); if(!el)return;
-    if(LOC.lat==null){el.innerHTML='<span class="loc-q">Tap the map, use your GPS, or paste coordinates.</span>';document.getElementById('loc-save').disabled=true;return;}
+    if(LOC.lat==null){el.innerHTML='<span class="loc-q">Search a place, tap the map, use your GPS, or paste coordinates.</span>';document.getElementById('loc-save').disabled=true;return;}
     var q=qual(LOC.acc); document.getElementById('loc-save').disabled=false;
     el.innerHTML='<span class="v">'+LOC.lat.toFixed(6)+', '+LOC.lng.toFixed(6)+'</span>'+(LOC.acc!=null?'<span class="v">&plusmn;'+Math.round(LOC.acc)+' m</span><span class="loc-q '+q[0]+'">'+q[1]+'</span>':'<span class="loc-q">Placed by hand. Drag the pin to adjust.</span>');
   }
@@ -7764,16 +7879,18 @@ function renderAttention(){
     if(LOC.lat==null)return; var p=find(LOC.type,LOC.id); if(!p)return;
     var patch={lat:+LOC.lat.toFixed(7),lng:+LOC.lng.toFixed(7),loc_accuracy:LOC.acc==null?null:Math.round(LOC.acc*10)/10,loc_note:document.getElementById('loc-note').value.trim()||null,located_at:new Date().toISOString(),located_by:(curUser&&curUser.email)||null};
     try{ await dbUpd(T(LOC.type),LOC.id,patch); Object.assign(p.r,patch); stopGps(); closeM('m-locate'); toast('Location saved for '+p.name+'.','success'); ST.sel={type:LOC.type,id:LOC.id};
-      if(document.getElementById('page-map').classList.contains('active')){renderMapPage(); if(ST.map)ST.map.setView(patch.lat,patch.lng,Math.max(ST.map.z,16));}
+      if(document.getElementById('page-map').classList.contains('active')){ST.anim=true;renderMapPage(); if(ST.map)ST.map.setView(patch.lat,patch.lng,Math.max(ST.map.z,16));}
       try{if(LOC.type==='agent'&&document.getElementById('page-agent-profile').classList.contains('active'))openProf(LOC.id);}catch(e){}
     }catch(e){ console.error(e); toast('Could not save the location. '+(e.message||''),'error'); }
   };
+  window.locRemove=function(){mapRemove(LOC.type,LOC.id);};
   window.mapCloseLoc=function(){stopGps();closeM('m-locate');};
-  /* page hook */
-  var _g=goP; goP=function(id,el){ _g.apply(this,arguments); if(id==='map')setTimeout(function(){try{renderMapPage();if(ST.map)ST.map.render();}catch(e){console.warn(e);}},60); };
+  /* hooks */
+  var _g=goP; goP=function(id,el){ _g.apply(this,arguments); if(id==='map'){ST.anim=true;setTimeout(function(){try{renderMapPage();if(ST.map)ST.map.render();}catch(e){console.warn(e);}},60);
+      if(!ST.timer)ST.timer=setInterval(pollStatus,30000);} };
   var _ra=refreshAll; refreshAll=async function(){await _ra.apply(this,arguments); try{if(document.getElementById('page-map').classList.contains('active'))renderMapPage();}catch(e){}};
   window.mapProfileCard=function(a){
-    var m=a.lat!=null; return '<div class="card" style="margin-bottom:14px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><div class="card-title" style="margin:0;">'+ico('pin')+' Location</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">'+(m?(+a.lat).toFixed(6)+', '+(+a.lng).toFixed(6)+(a.loc_note?' &middot; '+esc(a.loc_note):''):'Not marked on the map yet.')+'</div></div><button class="btn btn-secondary btn-sm" onclick="mapMark(\'agent\',\''+a.id+'\')">'+(m?'Move pin':'Mark location')+'</button></div></div>';
+    var m=a.lat!=null; return '<div class="card" style="margin-bottom:14px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><div class="card-title" style="margin:0;">'+ico('pin')+' Location</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">'+(m?(+a.lat).toFixed(6)+', '+(+a.lng).toFixed(6)+(a.loc_note?' &middot; '+esc(a.loc_note):''):'Not marked on the map yet.')+'</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;">'+(m?'<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+dirUrl(a)+'">'+ico('send')+' Directions</a>':'')+'<button class="btn btn-secondary btn-sm" onclick="mapMark(\'agent\',\''+a.id+'\')">'+(m?'Move pin':'Mark location')+'</button></div></div></div>';
   };
 })();
 
