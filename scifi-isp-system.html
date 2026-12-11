@@ -884,6 +884,46 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 #m-locate #loc-paste{flex:1;min-width:180px;width:auto;}
 
 .psr input{width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font:inherit;font-size:14px;}
+/* routers */
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;}
+.rt-card{background:var(--surface);border-radius:24px;padding:18px;cursor:pointer;transition:transform .22s var(--ease,ease),box-shadow .22s ease;}
+.rt-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -18px rgba(29,43,39,.35);}
+.rt-h{display:flex;align-items:flex-start;gap:12px;}
+.rt-dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:#8a9792;position:relative;}
+.rt-dot.on{background:#22b35a;}.rt-dot.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #22b35a;opacity:0;animation:wave 2.4s ease-out infinite;}
+.rt-dot.off{background:#e0412f;}
+.rt-n{flex:1;min-width:0;font-weight:700;font-size:15px;overflow-wrap:anywhere;}
+.rt-n small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px;}
+.rt-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap;}
+.rt-tag.spare{background:rgba(45,108,223,.12);color:#2d6cdf;}.rt-tag.faulty{background:rgba(224,65,47,.14);color:#c2392a;}.rt-tag.retired{opacity:.7;}
+.rt-s{font-size:12px;color:var(--muted);margin:10px 0 0 24px;}
+.rt-m{display:flex;gap:6px;margin-top:12px;}
+.rt-m>div{flex:1;background:var(--surface2);border-radius:14px;padding:9px 10px;min-width:0;}
+.rt-m b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;line-height:1.25;}
+.rt-m span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;}
+.rt-sec{font-weight:700;font-size:13px;margin:18px 0 8px;}
+.rt-sec:first-child{margin-top:0;}
+.rt-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.rt-kv>div{background:var(--surface2);border-radius:14px;padding:10px 12px;min-width:0;}
+.rt-kv b{display:block;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.rt-kv span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px;}
+.rt-kv .good b{color:#22915a;}.rt-kv .warn b{color:var(--warn);}.rt-kv .bad b{color:var(--danger);}
+.rt-act{display:flex;gap:8px;flex-wrap:wrap;}
+.rt-ev{font-size:12px;padding:7px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;}
+.rt-ev:last-child{border:none;}.rt-ev time{color:var(--muted);flex:none;width:92px;}
+.rt-chart{background:var(--surface2);border-radius:14px;padding:10px 12px;margin-bottom:8px;}
+.rt-chart svg{width:100%;height:56px;display:block;}
+.rt-chart path.l{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;}
+.rt-chart path.a{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:none;}
+.rt-chart small{color:var(--muted);font-size:11px;}
+.rt-note{font-size:12.5px;line-height:1.55;background:var(--surface2);border-radius:14px;padding:12px 14px;margin:10px 0;}
+.rt-note.warn{background:rgba(201,162,39,.16);}
+#m-rt input,#m-rt select,#m-rt textarea,#m-rt-add input,#m-rt-add select,#m-rt-cfg input,#m-rt-rep select{width:100%;padding:11px 16px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font:inherit;font-size:14px;}
+#m-rt textarea{border-radius:18px;min-height:64px;}
+#m-rt .form-group label,#m-rt-add .form-group label,#m-rt-cfg .form-group label{display:block;font-size:12px;font-weight:600;margin:0 0 6px 4px;}
+.rt-rep-row{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer;}
+.rt-rep-row input{width:auto!important;accent-color:var(--accent);}
+
 </style>
 </head>
 <body>
@@ -909,7 +949,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 6</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 7</a>
     </div>
   </div>
 </div>
@@ -956,6 +996,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
       <div class="nav-sec">People</div>
       <a class="nav-link" onclick="goP('agents',this)"><span class="nav-icon"><svg class=i><use href=#i-users></use></svg></span>Agents<span class="nav-badge" id="nb-ag">0</span></a>
       <a class="nav-link" onclick="goP('map',this)"><span class="nav-icon"><svg class=i><use href=#i-pin></use></svg></span>Map</a>
+      <a class="nav-link" onclick="goP('fleet',this)"><span class="nav-icon"><svg class=i><use href=#i-wifi></use></svg></span>Routers</a>
       <a class="nav-link" onclick="goP('pppoe',this)"><span class="nav-icon"><svg class=i><use href=#i-monitor></use></svg></span>PPPoE customers</a>
       <a class="nav-link" onclick="goP('installs',this)"><span class="nav-icon"><svg class=i><use href=#i-wrench></use></svg></span>Installation requests</a>
       <a class="nav-link" onclick="goP('requests',this)"><span class="nav-icon"><svg class=i><use href=#i-inbox></use></svg></span>Customer requests<span class="nav-badge alert" id="nb-rq" style="display:none;">0</span></a>
@@ -963,7 +1004,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
       <a class="nav-link" onclick="goP('messages',this)"><span class="nav-icon"><svg class=i><use href=#i-message></use></svg></span>Messages</a>
 
       <div class="nav-sec">Network</div>
-      <a class="nav-link" onclick="goP('routers',this)"><span class="nav-icon"><svg class=i><use href=#i-tower></use></svg></span>Routers</a>
+      <a class="nav-link" onclick="goP('routers',this)"><span class="nav-icon"><svg class=i><use href=#i-tower></use></svg></span>Router photos</a>
       <a class="nav-link" onclick="goP('configs',this)"><span class="nav-icon"><svg class=i><use href=#i-file></use></svg></span>Config files</a>
 
       <div class="nav-sec">Insights</div>
@@ -982,7 +1023,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 6</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 7</a>
     </div>
   </aside>
 
@@ -1509,7 +1550,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 
       <div class="page" id="page-routers">
         <div class="ph">
-          <div><div class="pt"><svg class=i><use href=#i-tower></use></svg> Routers</div><div class="ps">Router / equipment photos for every agent, in one place</div></div>
+          <div><div class="pt"><svg class=i><use href=#i-tower></use></svg> Router photos</div><div class="ps">Router / equipment photos for every agent, in one place</div></div>
           <div class="pa">
             <button class="btn btn-secondary" onclick="renderRoutersPage()"><svg class=i><use href=#i-refresh></use></svg> Refresh</button>
           </div>
@@ -1524,6 +1565,21 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
           </select>
         </div>
         <div id="routers-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;"></div>
+      </div>
+
+            <div class="page" id="page-fleet">
+        <div class="ph">
+          <div><div class="pt"><svg class=i><use href=#i-wifi></use></svg> Routers</div><div class="ps" id="rt-sub">Every router, who has it, and whether it is online.</div></div>
+          <div class="pa" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="rtTplOpen()"><svg class=i><use href=#i-file></use></svg> Config template</button>
+            <button class="btn btn-primary" onclick="rtAddOpen()"><svg class=i><use href=#i-plus></use></svg> Add router</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <div class="psr"><input id="rt-q" type="search" placeholder="Search by router, owner or serial" oninput="rtSearch(this.value)" autocomplete="off"/></div>
+        </div>
+        <div id="rt-chips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+        <div id="rt-grid" class="rt-grid"></div>
       </div>
 
       <div class="page" id="page-configs">
@@ -1763,7 +1819,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
           <p class="gd-m">This works for MikroTik routers (RouterOS). You do this once per router, from your phone, in about 3 minutes.</p>
         </div>
 
-        <div class="gd-step card"><div class="gd-n">1</div><div class="gd-b">
+        <div class="gd-top card"><div class="gd-t">Option B: Huawei ONT with a config file (no MikroTik needed)</div>
+<p>1. Open <b>Routers</b>, then <b>Config template</b>, and upload the config file you already use. You do this once.</p>
+<p>2. Tap <b>Add router</b>, give it a name and owner. A ready file named <b>SCIFI_name.xml</b> downloads for that router.</p>
+<p>3. On the router's web page upload that file (Maintenance, Configuration file). It works as before and also reports here: online or offline, Wi-Fi users, speed, fibre RX and TX power, temperature and more.</p>
+<p class="gd-m"><b>Test one spare router first.</b> If it is still grey after 15 minutes, the router may be set to bridge only and cannot reach this system. Fix: in the router web page add a management (TR069) connection on the same VLAN with DHCP, export that config, and upload it as the new template. Everything else in this system then works as above.</p>
+<p class="gd-m">Fibre power and temperature units differ between models. Compare the first reading with the router's own status page once.</p></div>
+<div class="gd-step card"><div class="gd-n">1</div><div class="gd-b">
           <label class="gd-h"><input type="checkbox" data-gd="1"/> Put the router on the map</label>
           <p>Open <b>Map</b>, tap <b>Mark a location</b> and choose the agent or customer. Tap <b>Use my GPS</b> while standing at the router, or search a place and tap the exact spot. Save.</p>
           <button class="btn btn-secondary btn-sm" onclick="navTo('map')">Open the Map</button>
@@ -1809,7 +1871,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
           <div class="gd-t">Good to know</div>
           <div class="gd-q"><b>Green</b> means it checked in within the last 3 minutes. <b>Red</b> means it has been quiet longer than that. <b>Grey</b> means it has never checked in.</div>
           <div class="gd-q"><b>Keep each code private.</b> Anyone with it can make that router look online. If a code leaks, tell me and I will make a new one.</div>
-          <div class="gd-q"><b>Not a MikroTik?</b> TP-Link, Huawei and most home routers cannot run scripts, so they cannot report in. Tell me the model and I will find another way.</div>
+          <div class="gd-q"><b>Not a MikroTik?</b> TP-Link and most home routers cannot run scripts. For a Huawei ONT use Option B above (config file).</div>
           <div class="gd-q"><b>Map names.</b> The names on the satellite map come from OpenStreetMap. If a small place is missing, you can still tap the exact spot, or paste coordinates from Google Earth.</div>
         </div>
       </div>
@@ -2547,6 +2609,44 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 </div>
 
 <!-- Router Detail Modal -->
+<div class="modal-overlay" id="m-rt">
+  <div class="modal" style="max-width:720px;">
+    <div class="modal-header"><div class="modal-title" id="rt-title">Router</div><button class="modal-close" onclick="closeM('m-rt')"><svg class=i><use href=#i-x></use></svg></button></div>
+    <div class="modal-body" id="rt-body"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="m-rt-add">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header"><div class="modal-title">Add a router</div><button class="modal-close" onclick="closeM('m-rt-add')"><svg class=i><use href=#i-x></use></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Router name</label><input id="ra-name" maxlength="80" placeholder="e.g. Nyanchwa shop router"/></div>
+      <div class="form-group"><label>Type</label><select id="ra-kind"><option value="huawei_ont">Huawei ONT (uses a config file)</option><option value="mikrotik">MikroTik (uses a script)</option><option value="other">Other (manual, no live data)</option></select></div>
+      <div class="form-group"><label>Model (optional)</label><input id="ra-model" maxlength="60" placeholder="e.g. HG8245H"/></div>
+      <div class="form-group"><label>Owner</label><select id="ra-owner"></select></div>
+      <div class="form-group"><label>Wi-Fi name for this router (optional)</label><input id="ra-ssid" maxlength="32" placeholder="Leave empty to keep the name from your template"/></div>
+      <div class="form-group"><label>How often it reports in</label><select id="ra-int"><option value="300">Every 5 minutes (recommended)</option><option value="180">Every 3 minutes</option><option value="600">Every 10 minutes (saves usage)</option></select></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn btn-ghost" onclick="closeM('m-rt-add')">Cancel</button><button class="btn btn-primary" onclick="rtAddSave()">Add router</button></div>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="m-rt-cfg">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-header"><div class="modal-title" id="cfg-title">Config file</div><button class="modal-close" onclick="closeM('m-rt-cfg')"><svg class=i><use href=#i-x></use></svg></button></div>
+    <div class="modal-body" id="cfg-body"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="m-rt-rep">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header"><div class="modal-title" id="rep-title">Replace router</div><button class="modal-close" onclick="closeM('m-rt-rep')"><svg class=i><use href=#i-x></use></svg></button></div>
+    <div class="modal-body" id="rep-body"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="m-rt-tpl">
+  <div class="modal" style="max-width:540px;">
+    <div class="modal-header"><div class="modal-title">Config template</div><button class="modal-close" onclick="closeM('m-rt-tpl')"><svg class=i><use href=#i-x></use></svg></button></div>
+    <div class="modal-body" id="tpl-body"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="m-router-detail">
   <div class="modal" style="max-width:520px;">
     <div class="modal-header">
@@ -3550,7 +3650,7 @@ function goP(id,el){
   if(!pageEl){console.warn('goP: no page for',id);return;}
   pageEl.classList.add('active');
   if(el)el.classList.add('active');
-  const T={guide:'Guide',map:'Map',requests:'Customer requests',dashboard:'Dashboard',agents:'Agents',vouchers:'Vouchers',distribute:'Distribute',messages:'Messages',tracking:'Tracking',reports:'Reports','agent-profile':'Agent Profile',settings:'Settings',faulty:'Faulty Vouchers',routers:'Routers','configs':'Configuration Files','pppoe':'PPPoE Customers','random':'Random Customer Voucher','activity':'Activity Log','issues':'Report an Issue','installs':'Installation Requests','branches':'Branches','team':'Team',packages:'Packages',payments:'Payments',expenses:'Expenses'};
+  const T={guide:'Guide',map:'Map',requests:'Customer requests',dashboard:'Dashboard',agents:'Agents',vouchers:'Vouchers',distribute:'Distribute',messages:'Messages',tracking:'Tracking',reports:'Reports','agent-profile':'Agent Profile',settings:'Settings',faulty:'Faulty Vouchers',routers:'Router photos',fleet:'Routers','configs':'Configuration Files','pppoe':'PPPoE Customers','random':'Random Customer Voucher','activity':'Activity Log','issues':'Report an Issue','installs':'Installation Requests','branches':'Branches','team':'Team',packages:'Packages',payments:'Payments',expenses:'Expenses'};
   document.getElementById('tb-title').textContent=T[id]||id;
   if(window.innerWidth<=900)closeSB(true);
   if(id==='settings') setTimeout(()=>{try{renderWAStatus();loadWAConfig();renderBioStatus();loadPhotoPrefix();renderInstallSettingsStatus();renderRoleInfo();var nst=document.getElementById('notif-sound-toggle');if(nst)nst.checked=!isNotifSoundMuted();}catch(e){console.warn(e);}},50);
@@ -7365,7 +7465,7 @@ const GS_PAGES=[
   ['distribute','Distribute vouchers','send assign','send'],['tracking','Tracking','track status','search'],['faulty','Faulty vouchers','broken','alert'],
   ['pppoe','PPPoE customers','home wifi clients','monitor'],['map','Map','location where pins gps satellite','pin'],['guide','Guide','help router online offline setup how to','info'],['installs','Installation requests','install technician','wrench'],
   ['requests','Customer requests','public form inbox enquiries','inbox'],['random','Walk-in vouchers','random one-off','target'],
-  ['messages','Messages','whatsapp sms','message'],['routers','Routers','mikrotik photos','tower'],['configs','Config files','router config','file'],
+  ['messages','Messages','whatsapp sms','message'],['fleet','Routers','online offline owner replace config file huawei mikrotik ont','wifi'],['routers','Router photos','photos','tower'],['configs','Config files','router config','file'],
   ['reports','Reports','analytics charts','trend'],['issues','Report an issue','network problems','alert'],['activity','Activity log','history audit','history'],
   ['settings','Settings','preferences dark theme fingerprint','settings']
 ];
@@ -7868,7 +7968,7 @@ function renderAttention(){
     return out;
   }
   function marked(p){return p.r.lat!=null&&p.r.lng!=null&&!isNaN(+p.r.lat);}
-  function stat(r){ if(!r.last_seen)return 'un'; return (Date.now()-new Date(r.last_seen))<=180000?'on':'off'; }
+  function stat(r){ var rs=(window.rtRows?rtRows():[]).filter(function(x){return x.agent_id===r.id&&x.status==='active'&&x.kind!=='other';}); if(rs.length){var any=false,seen=false;rs.forEach(function(x){var o=rtIsOn(x);if(o===true)any=true;if(o!==null)seen=true;}); if(any)return 'on'; if(seen)return 'off';} if(!r.last_seen)return 'un'; return (Date.now()-new Date(r.last_seen))<=180000?'on':'off'; }
   function waNum(ph){var d=String(ph||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='254'+d.slice(1);return d;}
   function ago(iso){if(!iso)return '';var s=Math.round((Date.now()-new Date(iso))/1000);if(s<90)return 'just now';var m=Math.round(s/60);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
   function qual(a){return a==null?'':(a<=10?['good','Very precise']:a<=30?['fair','Good enough']:['poor','Low accuracy, try outside']);}
@@ -8071,6 +8171,324 @@ function renderAttention(){
   };
 })();
 
+/* ===== Routers fleet (Huawei ONT config file / MikroTik / other) ===== */
+(function(){
+  var RT={rows:[],tpl:null,q:'',f:'all',timer:null,cur:null,demo:null};
+  var KINDS={huawei_ont:'Huawei ONT',mikrotik:'MikroTik',other:'Other'};
+  function esc(s){return rqEsc(s==null?'':String(s));}
+  function db(){return sbClient;}
+  function agents(){return S.agents||[];}
+  function agent(id){return agents().filter(function(a){return a.id===id;})[0];}
+  function uid(){return 'r'+Math.random().toString(36).slice(2,10);}
+  function tok(){var a=new Uint8Array(32);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+  function isOn(r){
+    if(!r.last_seen)return null;
+    var lim=(r.kind==='mikrotik'?180:(r.inform_interval||300)*2.5+60)*1000;
+    return (Date.now()-new Date(r.last_seen))<=lim;
+  }
+  function ago(iso){if(!iso)return 'never';var s=Math.round((Date.now()-new Date(iso))/1000);if(s<90)return 'just now';var m=Math.round(s/60);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
+  function bps(n){if(n==null)return '–';n=+n;if(n>=1e6)return (n/1e6).toFixed(n>=1e7?1:2)+' Mbps';if(n>=1e3)return Math.round(n/1e3)+' kbps';return Math.round(n)+' bps';}
+  function bytes(n){if(n==null)return '–';n=+n;var u=['B','KB','MB','GB','TB'],i=0;while(n>=1024&&i<4){n/=1024;i++;}return n.toFixed(i?1:0)+' '+u[i];}
+  function dur(s){if(s==null)return '–';s=+s;var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+' min';}
+  function num(n,d,u){return n==null?'–':(+n).toFixed(d)+(u||'');}
+  function owner(r){var a=r.agent_id&&agent(r.agent_id);return a?a.full_name:null;}
+  function ev(rid,type,text){
+    var row={router_id:rid,type:type,detail:text,created_at:new Date().toISOString()};
+    if(isDemo){(RT.demo.events=RT.demo.events||[]).unshift(row);return;}
+    db().from('router_events').insert({router_id:rid,type:type,detail:text}).then(function(){},function(){});
+  }
+  function demoSeed(){
+    if(RT.demo)return;var n=Date.now(),ag=agents();
+    function mk(i,name,st,on){return {id:'d'+i,name:name,kind:'huawei_ont',model:'HG8245H',serial:'48575443'+i+'A1B2',status:st,agent_id:st==='spare'?null:(ag[i]&&ag[i].id)||null,token:tok(),inform_interval:300,ssid:'SciFi '+name,last_seen:on?new Date(n-90000).toISOString():(on===false?new Date(n-5*3600e3).toISOString():null),uptime_s:on?864000:null,rx_power:on?-19.4:null,tx_power:on?2.2:null,temperature:on?44:null,voltage:on?3.29:null,bias:on?11.6:null,wifi_clients:on?7:null,speed_rx:on?2.4e6:null,speed_tx:on?4.1e5:null,bytes_rx:on?7.3e10:null,bytes_tx:on?9e9:null,wan_ip:on?'10.20.4.'+(20+i):null,firmware:on?'V5R019C10S115':null};}
+    RT.demo={routers:[mk(1,'Nyanchwa shop','active',true),mk(2,'Daraja Mbili','active',false),mk(3,'Spare ONT A','spare',null)],events:[],stats:[]};
+  }
+  async function load(){
+    if(isDemo){demoSeed();RT.rows=RT.demo.routers;}
+    else{
+      var r=await db().from('routers').select('*').order('created_at',{ascending:false});
+      if(r.error){RT.err=r.error.message;RT.rows=[];}else{RT.err=null;RT.rows=r.data||[];}
+      var t=await db().from('router_templates').select('name,xml,updated_at').eq('id',1).maybeSingle();
+      RT.tpl=t&&t.data||null;
+    }
+    S.routersFleet=RT.rows;
+    render();
+    if(RT.cur)detail(RT.cur,true);
+  }
+  function chips(){
+    var c={all:RT.rows.length,online:0,offline:0,spare:0,faulty:0};
+    RT.rows.forEach(function(r){if(r.status==='spare')c.spare++;else if(r.status==='faulty')c.faulty++;else{var o=isOn(r);if(o===true)c.online++;else if(o===false)c.offline++;}});
+    var L=[['all','All'],['online','Online'],['offline','Offline'],['spare','In stock'],['faulty','Faulty']];
+    document.getElementById('rt-chips').innerHTML=L.map(function(x){return '<button class="btn btn-sm '+(RT.f===x[0]?'btn-primary':'btn-secondary')+'" onclick="rtFilter(\''+x[0]+'\')">'+x[1]+' ('+c[x[0]]+')</button>';}).join('');
+  }
+  function match(r){
+    if(RT.f==='online'&&!(r.status==='active'&&isOn(r)===true))return false;
+    if(RT.f==='offline'&&!(r.status==='active'&&isOn(r)===false))return false;
+    if(RT.f==='spare'&&r.status!=='spare')return false;
+    if(RT.f==='faulty'&&r.status!=='faulty')return false;
+    var q=RT.q.toLowerCase();if(!q)return true;
+    return [r.name,r.serial,r.model,owner(r)].join(' ').toLowerCase().indexOf(q)>-1;
+  }
+  function card(r){
+    var o=isOn(r),own=owner(r),act=r.status==='active';
+    var cls=act&&o===true?'on':act&&o===false?'off':'';
+    var line=!act?(r.status==='spare'?'In stock, not assigned':r.status==='faulty'?'Marked faulty':'Retired'):o===null?(r.kind==='other'?'Manual, no live data':'Waiting for first report'):o?'Online, seen '+ago(r.last_seen):'Offline, last seen '+ago(r.last_seen);
+    var m=(act&&o)?'<div class="rt-m"><div><b>'+(r.wifi_clients==null?'–':r.wifi_clients)+'</b><span>Wi-Fi users</span></div><div><b>'+bps(r.speed_rx)+'</b><span>Download</span></div><div><b>'+num(r.rx_power,1,' dBm')+'</b><span>Fibre RX</span></div></div>':'';
+    return '<div class="rt-card" onclick="rtOpen(\''+r.id+'\')"><div class="rt-h"><span class="rt-dot '+cls+'"></span><div class="rt-n">'+esc(r.name)+'<small>'+(own?esc(own):'No owner')+' &middot; '+KINDS[r.kind]+(r.model?' '+esc(r.model):'')+'</small></div><span class="rt-tag '+r.status+'">'+({active:'Active',spare:'In stock',faulty:'Faulty',retired:'Retired'}[r.status])+'</span></div><div class="rt-s">'+line+'</div>'+m+'</div>';
+  }
+  function render(){
+    var g=document.getElementById('rt-grid');if(!g)return;
+    chips();
+    var rows=RT.rows.filter(match);
+    var sub=document.getElementById('rt-sub');
+    if(RT.err){g.innerHTML='<div class="rt-note warn" style="grid-column:1/-1">Could not load routers: '+esc(RT.err)+'</div>';return;}
+    g.innerHTML=rows.length?rows.map(card).join(''):'<div class="rt-note" style="grid-column:1/-1">'+(RT.rows.length?'No routers match that filter.':'No routers yet. Tap <b>Add router</b>, choose its owner, then download its config file.')+'</div>';
+    if(sub)sub.textContent=RT.rows.length+' router'+(RT.rows.length===1?'':'s')+'. Tap one to rename it, change its owner or download its config file.';
+    try{renderAttention();}catch(e){}
+  }
+  window.rtSearch=function(v){RT.q=v||'';render();};
+  window.rtFilter=function(f){RT.f=f;render();};
+  /* ---------- detail ---------- */
+  function spark(vals,label,unit){
+    vals=vals.filter(function(v){return v!=null;});
+    if(vals.length<2)return '';
+    var mn=Math.min.apply(0,vals),mx=Math.max.apply(0,vals);if(mx===mn){mx+=1;mn-=1;}
+    var w=300,h=56,pts=vals.map(function(v,i){return [i/(vals.length-1)*w,h-4-(v-mn)/(mx-mn)*(h-8)];});
+    var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('');
+    return '<div class="rt-chart"><small>'+label+' &middot; last '+vals.length+' reports &middot; '+num(vals[vals.length-1],unit==='Mbps'?2:1)+' '+unit+'</small><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><path class="a" d="'+d+'L'+w+' '+h+'L0 '+h+'Z"/><path class="l" d="'+d+'"/></svg></div>';
+  }
+  function kv(label,val,cls){return '<div class="'+(cls||'')+'"><span>'+label+'</span><b>'+val+'</b></div>';}
+  function rxQ(v){if(v==null)return '';return v>-8?'warn':v>=-27?'good':v>=-30?'warn':'bad';}
+  window.rtOpen=function(id){RT.cur=id;detail(id);};
+  async function detail(id,silent){
+    var r=RT.rows.filter(function(x){return x.id===id;})[0];if(!r){closeM('m-rt');RT.cur=null;return;}
+    var o=isOn(r),own=owner(r);
+    var stats=[],events=[];
+    if(isDemo){events=(RT.demo.events||[]).filter(function(e){return e.router_id===id;}).slice(0,12);}
+    else{
+      var s=await db().from('router_stats').select('at,speed_rx,speed_tx,rx_power,wifi_clients').eq('router_id',id).order('at',{ascending:false}).limit(48);
+      stats=(s.data||[]).reverse();
+      var e=await db().from('router_events').select('type,detail,created_at').eq('router_id',id).order('created_at',{ascending:false}).limit(12);
+      events=e.data||[];
+    }
+    if(silent&&!document.getElementById('m-rt').classList.contains('open')&&!document.getElementById('m-rt').classList.contains('active'))return;
+    document.getElementById('rt-title').textContent=r.name;
+    var b='';
+    b+='<div class="rt-sec">Live data</div><div class="rt-kv">'
+      +kv('State',r.status!=='active'?({spare:'In stock',faulty:'Faulty',retired:'Retired'}[r.status]):o===null?'Not reported yet':o?'Online':'Offline',o===true?'good':o===false?'bad':'')
+      +kv('Last report',ago(r.last_seen))+kv('Uptime',dur(r.uptime_s))
+      +kv('Wi-Fi users',r.wifi_clients==null?'–':r.wifi_clients)
+      +kv('Download speed',bps(r.speed_rx))+kv('Upload speed',bps(r.speed_tx))
+      +kv('Total downloaded',bytes(r.bytes_rx))+kv('Total uploaded',bytes(r.bytes_tx))
+      +kv('Fibre RX power',num(r.rx_power,2,' dBm'),rxQ(r.rx_power))+kv('Fibre TX power',num(r.tx_power,2,' dBm'))
+      +kv('Temperature',num(r.temperature,1,' °C'))+kv('Voltage',num(r.voltage,2,' V'))+kv('Bias current',num(r.bias,1,' mA'))
+      +kv('WAN IP',esc(r.wan_ip||'–'))+kv('Firmware',esc(r.firmware||'–'))+kv('Serial',esc(r.serial||'–'))+'</div>';
+    if(r.rx_power!=null)b+='<div class="rt-note">Fibre RX power: a healthy GPON line reads about -8 to -27 dBm. Weaker than -27 means a dirty or bent fibre, or too long a run.</div>';
+    if(stats.length>1)b+='<div class="rt-sec">Recent trend</div>'+spark(stats.map(function(x){return x.speed_rx==null?null:x.speed_rx/1e6;}),'Download','Mbps')+spark(stats.map(function(x){return x.wifi_clients;}),'Wi-Fi users','users')+spark(stats.map(function(x){return x.rx_power;}),'Fibre RX power','dBm');
+    b+='<div class="rt-sec">Details</div>'
+      +'<div class="form-group"><label>Router name</label><input id="rd-name" maxlength="80" value="'+esc(r.name)+'"/></div>'
+      +'<div class="form-group"><label>Owner</label><select id="rd-owner">'+ownerOpts(r.agent_id)+'</select></div>'
+      +'<div class="form-group"><label>Status</label><select id="rd-status">'+['active','spare','faulty','retired'].map(function(s){return '<option value="'+s+'"'+(r.status===s?' selected':'')+'>'+({active:'Active (with an owner)',spare:'In stock',faulty:'Faulty',retired:'Retired'}[s])+'</option>';}).join('')+'</select></div>'
+      +'<div class="form-group"><label>Model</label><input id="rd-model" maxlength="60" value="'+esc(r.model||'')+'"/></div>'
+      +'<div class="form-group"><label>Wi-Fi name (written into the config file)</label><input id="rd-ssid" maxlength="32" value="'+esc(r.ssid||'')+'"/></div>'
+      +'<div class="form-group"><label>Report interval</label><select id="rd-int">'+[[180,'Every 3 minutes'],[300,'Every 5 minutes'],[600,'Every 10 minutes'],[900,'Every 15 minutes']].map(function(x){return '<option value="'+x[0]+'"'+((r.inform_interval||300)==x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></div>'
+      +'<div class="form-group"><label>Notes</label><textarea id="rd-notes" maxlength="500">'+esc(r.notes||'')+'</textarea></div>'
+      +'<div class="rt-act" style="margin-bottom:6px;"><button class="btn btn-primary" onclick="rtSave(\''+r.id+'\')">Save changes</button><button class="btn btn-secondary" onclick="rtCfg(\''+r.id+'\')">'+(r.kind==='mikrotik'?'Get MikroTik script':r.kind==='huawei_ont'?'Download config file':'Details')+'</button></div>';
+    b+='<div class="rt-sec">Change owner or swap</div><div class="rt-act">'
+      +(r.agent_id?'<button class="btn btn-secondary" onclick="rtReplace(\''+r.id+'\')">Replace with another router</button><button class="btn btn-secondary" onclick="rtTake(\''+r.id+'\')">Take back (owner moved)</button>':'<button class="btn btn-secondary" onclick="rtAssignPick(\''+r.id+'\')">Give to an owner</button>')
+      +(r.status!=='faulty'?'<button class="btn btn-secondary" onclick="rtMark(\''+r.id+'\',\'faulty\')">Mark faulty</button>':'')
+      +'<button class="btn btn-ghost" style="color:var(--danger)" onclick="rtDelete(\''+r.id+'\')">Delete</button></div>';
+    b+='<div class="rt-sec">History</div>'+(events.length?events.map(function(e){return '<div class="rt-ev"><time>'+ago(e.created_at)+'</time><span>'+esc(e.detail||e.type)+'</span></div>';}).join(''):'<div class="rt-note">Nothing yet.</div>');
+    document.getElementById('rt-body').innerHTML=b;
+    if(!silent)openM('m-rt');
+  }
+  function ownerOpts(sel){
+    return '<option value="">No owner (in stock)</option>'+agents().slice().sort(function(a,b){return (a.full_name||'').localeCompare(b.full_name||'');}).map(function(a){return '<option value="'+a.id+'"'+(a.id===sel?' selected':'')+'>'+esc(a.full_name)+(a.region?' ('+esc(a.region)+')':'')+'</option>';}).join('');
+  }
+  /* ---------- writes ---------- */
+  async function patch(id,p){
+    if(isDemo){Object.assign(RT.rows.filter(function(x){return x.id===id;})[0],p);return;}
+    var r=await db().from('routers').update(p).eq('id',id);
+    if(r.error)throw new Error(r.error.message);
+  }
+  function fail(e){toast(esc(e.message||e),'error');}
+  window.rtSave=async function(id){
+    var r=RT.rows.filter(function(x){return x.id===id;})[0];
+    var name=document.getElementById('rd-name').value.trim();if(!name){toast('Give the router a name','error');return;}
+    var ow=document.getElementById('rd-owner').value||null,st=document.getElementById('rd-status').value;
+    if(ow&&st==='spare')st='active';if(!ow&&st==='active')st='spare';
+    var p={name:name,agent_id:ow,status:st,model:document.getElementById('rd-model').value.trim()||null,ssid:document.getElementById('rd-ssid').value.trim()||null,inform_interval:+document.getElementById('rd-int').value,notes:document.getElementById('rd-notes').value.trim()||null};
+    if(ow!==r.agent_id){p.assigned_at=ow?new Date().toISOString():null;}
+    try{
+      await patch(id,p);
+      if(p.name!==r.name)ev(id,'renamed','Renamed from "'+r.name+'" to "'+p.name+'"');
+      if(ow!==r.agent_id){var a=agent(ow);ev(id,'owner_changed',ow?'Given to '+(a&&a.full_name):'Taken back to stock');}
+      if(p.status!==r.status)ev(id,'status','Status changed to '+p.status);
+      if(p.ssid!==(r.ssid||null)||p.inform_interval!==r.inform_interval)ev(id,'settings','Wi-Fi name or report interval changed. Download a fresh config file to apply it.');
+      toast('Saved','success');await load();
+      if((p.ssid!==(r.ssid||null)||p.inform_interval!==r.inform_interval)&&r.kind==='huawei_ont')toast('Download a fresh config file so the router picks up this change','info');
+    }catch(e){fail(e);}
+  };
+  window.rtMark=async function(id,st){try{await patch(id,{status:st});ev(id,'status','Marked '+st);toast('Marked '+st,'success');await load();}catch(e){fail(e);}};
+  window.rtTake=async function(id){
+    if(!confirm('Take this router back from its owner? It goes into stock.'))return;
+    try{var r=RT.rows.filter(function(x){return x.id===id;})[0],a=owner(r);await patch(id,{agent_id:null,status:'spare',assigned_at:null});ev(id,'owner_changed','Taken back from '+(a||'owner')+' and put in stock');toast('Router is back in stock','success');await load();}catch(e){fail(e);}
+  };
+  window.rtDelete=async function(id){
+    if(!confirm('Delete this router and its history? This cannot be undone.'))return;
+    try{if(isDemo){RT.demo.routers=RT.demo.routers.filter(function(x){return x.id!==id;});RT.rows=RT.demo.routers;}else{var r=await db().from('routers').delete().eq('id',id);if(r.error)throw new Error(r.error.message);}
+      closeM('m-rt');RT.cur=null;toast('Router deleted','success');await load();}catch(e){fail(e);}
+  };
+  /* ---------- assign / replace ---------- */
+  window.rtAssignPick=function(id){
+    document.getElementById('rep-title').textContent='Give to an owner';
+    document.getElementById('rep-body').innerHTML='<div class="form-group"><label>Owner</label><select id="rp-owner">'+ownerOpts(null)+'</select></div><div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM(\'m-rt-rep\')">Cancel</button><button class="btn btn-primary" onclick="rtAssignGo(\''+id+'\')">Give router</button></div>';
+    openM('m-rt-rep');
+  };
+  window.rtAssignGo=async function(id){
+    var ow=document.getElementById('rp-owner').value;if(!ow){toast('Choose an owner','error');return;}
+    try{var a=agent(ow);await patch(id,{agent_id:ow,status:'active',assigned_at:new Date().toISOString()});ev(id,'owner_changed','Given to '+a.full_name);closeM('m-rt-rep');toast('Assigned to '+esc(a.full_name),'success');await load();}catch(e){fail(e);}
+  };
+  window.rtReplace=function(id){
+    var r=RT.rows.filter(function(x){return x.id===id;})[0];
+    var spares=RT.rows.filter(function(x){return x.status==='spare'&&x.id!==id;});
+    document.getElementById('rep-title').textContent='Replace '+r.name;
+    document.getElementById('rep-body').innerHTML=
+      '<p style="font-size:13px;margin-bottom:10px;">Pick a router from stock to give to <b>'+esc(owner(r)||'the owner')+'</b>. The old one is set aside.</p>'
+      +(spares.length?spares.map(function(s,i){return '<label class="rt-rep-row"><input type="radio" name="rp" value="'+s.id+'"'+(i?'':' checked')+'/><span><b>'+esc(s.name)+'</b><br><small style="color:var(--muted)">'+esc(s.model||KINDS[s.kind])+(s.serial?' &middot; '+esc(s.serial):'')+'</small></span></label>';}).join(''):'<div class="rt-note warn">There are no routers in stock. Add one first, or mark a router as In stock.</div>')
+      +'<div class="form-group" style="margin-top:12px;"><label>What happens to the old router?</label><select id="rp-old"><option value="faulty">Mark it faulty</option><option value="spare">Put it back in stock</option><option value="retired">Retire it</option></select></div>'
+      +'<div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM(\'m-rt-rep\')">Cancel</button>'+(spares.length?'<button class="btn btn-primary" onclick="rtReplaceGo(\''+id+'\')">Swap routers</button>':'')+'</div>';
+    openM('m-rt-rep');
+  };
+  window.rtReplaceGo=async function(id){
+    var sel=document.querySelector('input[name=rp]:checked');if(!sel){toast('Pick a router','error');return;}
+    var old=RT.rows.filter(function(x){return x.id===id;})[0],nw=RT.rows.filter(function(x){return x.id===sel.value;})[0],oldSt=document.getElementById('rp-old').value;
+    try{
+      var now=new Date().toISOString(),p={agent_id:old.agent_id,status:'active',assigned_at:now};
+      if(!nw.ssid&&old.ssid)p.ssid=old.ssid;
+      await patch(nw.id,p);
+      await patch(old.id,{agent_id:null,status:oldSt,assigned_at:null});
+      var a=owner(old);
+      ev(nw.id,'owner_changed','Replaced "'+old.name+'" at '+(a||'owner'));
+      ev(old.id,'owner_changed','Replaced by "'+nw.name+'" at '+(a||'owner')+', now '+oldSt);
+      closeM('m-rt-rep');closeM('m-rt');RT.cur=null;toast('Swapped. Now download the new router\'s config file.','success');
+      await load();
+      if(nw.kind!=='other')rtCfg(nw.id);
+    }catch(e){fail(e);}
+  };
+  /* ---------- add ---------- */
+  window.rtAddOpen=function(pre){
+    document.getElementById('ra-name').value='';document.getElementById('ra-model').value='';document.getElementById('ra-ssid').value='';
+    document.getElementById('ra-owner').innerHTML=ownerOpts(pre||null);
+    openM('m-rt-add');
+  };
+  window.rtAddSave=async function(){
+    var name=document.getElementById('ra-name').value.trim();if(!name){toast('Give the router a name','error');return;}
+    var ow=document.getElementById('ra-owner').value||null,a=ow&&agent(ow);
+    var row={name:name,kind:document.getElementById('ra-kind').value,model:document.getElementById('ra-model').value.trim()||null,agent_id:ow,status:ow?'active':'spare',ssid:document.getElementById('ra-ssid').value.trim()||null,inform_interval:+document.getElementById('ra-int').value,assigned_at:ow?new Date().toISOString():null};
+    try{
+      var created;
+      if(isDemo){created=Object.assign({id:uid(),token:tok(),created_at:new Date().toISOString()},row);demoSeed();RT.demo.routers.unshift(created);RT.rows=RT.demo.routers;}
+      else{
+        row.branch_id=(a&&a.branch_id)||(activeBranchId&&activeBranchId!=='all'?activeBranchId:null)||(S.branches&&S.branches[0]&&S.branches[0].id)||null;
+        var r=await db().from('routers').insert(row).select().single();if(r.error)throw new Error(r.error.message);created=r.data;
+      }
+      ev(created.id,'created','Router added'+(a?' for '+a.full_name:''));
+      closeM('m-rt-add');toast('Router added','success');await load();
+      if(created.kind!=='other')rtCfg(created.id);
+    }catch(e){fail(e);}
+  };
+  /* ---------- template ---------- */
+  window.rtTplOpen=function(){
+    var t=RT.tpl,warn='';
+    if(t&&t.xml&&!/X_HW_SERVICELIST="[^"]*TR069/i.test(t.xml))warn='<div class="rt-note warn"><b>Heads up:</b> this template has no management (TR069) connection. A bridged-only ONT may not be able to reach this system. Test with one spare router first. If it stays grey after 15 minutes, see the Guide, Option B, "Fallback".</div>';
+    document.getElementById('tpl-body').innerHTML=
+      '<p style="font-size:13px;margin-bottom:10px;">Upload the config file you normally use (for example <b>SCIFI_Hot_1.xml</b>) once. Every router file is made from it. Only the management settings and, if you set one, the Wi-Fi name are changed. Everything else stays exactly as you have it.</p>'
+      +(t?'<div class="rt-note"><b>Current template:</b> '+esc(t.name||'config.xml')+'<br>Saved '+ago(t.updated_at)+'.</div>':'<div class="rt-note warn">No template uploaded yet.</div>')+warn
+      +'<div class="form-group"><input type="file" id="tpl-file" accept=".xml,text/xml"/></div>'
+      +'<div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM(\'m-rt-tpl\')">Close</button><button class="btn btn-primary" onclick="rtTplSave()">Upload template</button></div>';
+    openM('m-rt-tpl');
+  };
+  window.rtTplSave=async function(){
+    var f=document.getElementById('tpl-file').files[0];if(!f){toast('Choose the config file first','error');return;}
+    if(f.size>3e6){toast('That file is too big for a router config','error');return;}
+    var xml=await f.text();
+    if(!/<ManagementServer\b/.test(xml)){toast('This does not look like a Huawei ONT config. No ManagementServer section found.','error');return;}
+    try{
+      var d=new DOMParser().parseFromString(xml,'application/xml');if(d.querySelector('parsererror'))throw new Error('The file is not valid XML');
+      if(isDemo){RT.tpl={name:f.name,xml:xml,updated_at:new Date().toISOString()};}
+      else{var r=await db().from('router_templates').upsert({id:1,name:f.name,xml:xml,updated_at:new Date().toISOString()});if(r.error)throw new Error(r.error.message);RT.tpl={name:f.name,xml:xml,updated_at:new Date().toISOString()};}
+      toast('Template saved','success');rtTplOpen();
+    }catch(e){fail(e);}
+  };
+  /* ---------- config generator ---------- */
+  function xa(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  function setAttr(tag,name,val){
+    var re=new RegExp('(\\s'+name+'=")[^"]*(")');
+    if(re.test(tag))return tag.replace(re,function(m,a,b){return a+xa(val)+b;});
+    return tag.replace(/(\/?>)$/,function(m){return ' '+name+'="'+xa(val)+'"'+m;});
+  }
+  function acsUrl(r){return SB_URL+'/functions/v1/acs/'+r.token;}
+  window.rtBuild=function(r){
+    if(!RT.tpl||!RT.tpl.xml)throw new Error('Upload your config template first (Config template button).');
+    var xml=RT.tpl.xml;
+    if(!/<ManagementServer\b[^>]*>/.test(xml))throw new Error('Template has no ManagementServer section.');
+    xml=xml.replace(/<ManagementServer\b[^>]*>/,function(t){
+      t=setAttr(t,'EnableCWMP','1');t=setAttr(t,'URL',acsUrl(r));
+      t=setAttr(t,'PeriodicInformEnable','1');t=setAttr(t,'PeriodicInformInterval',r.inform_interval||300);
+      return t;});
+    if(r.ssid){
+      var done=false;
+      xml=xml.replace(/<WLANConfigurationInstance\b[^>]*\bInstanceID="1"[^>]*>/,function(t){done=true;return setAttr(t,'SSID',r.ssid);});
+      if(!done)throw new Error('Could not find Wi-Fi instance 1 in the template to set the name.');
+    }
+    var d=new DOMParser().parseFromString(xml,'application/xml');if(d.querySelector('parsererror'))throw new Error('Generated file is not valid XML. Nothing was downloaded.');
+    return xml;
+  };
+  window.rtCfg=function(id){
+    var r=RT.rows.filter(function(x){return x.id===id;})[0];if(!r)return;
+    var body='';
+    document.getElementById('cfg-title').textContent=r.name;
+    if(r.kind==='mikrotik'){
+      var s='/system script add name=scifi-heartbeat source="/tool fetch url=\\"'+SB_URL+'/rest/v1/rpc/router_heartbeat\\" http-method=post http-header-field=\\"apikey: '+SB_KEY+',Content-Type: application/json\\" http-data=\\"{\\\\\\"t\\\\\\":\\\\\\"'+r.token+'\\\\\\"}\\" keep-result=no"\n/system scheduler add name=scifi-heartbeat interval=1m on-event=scifi-heartbeat';
+      body='<p style="font-size:13px;">Paste this into the MikroTik terminal (WinBox, New Terminal). It reports in every minute. See Guide, Option A.</p><div class="form-group"><textarea id="cfg-sc" readonly style="min-height:150px;font-family:monospace;font-size:11.5px;"></textarea></div><div class="rt-act"><button class="btn btn-primary" onclick="rtCopy()">Copy script</button></div>';
+      document.getElementById('cfg-body').innerHTML=body;document.getElementById('cfg-sc').value=s;ev(r.id,'script_copied','MikroTik script opened');openM('m-rt-cfg');return;
+    }
+    if(r.kind==='other'){document.getElementById('cfg-body').innerHTML='<div class="rt-note">This router type has no live data. You can still keep its name, owner and notes here.</div>';openM('m-rt-cfg');return;}
+    var err='',xml='';
+    try{xml=rtBuild(r);}catch(e){err=e.message;}
+    if(err){document.getElementById('cfg-body').innerHTML='<div class="rt-note warn">'+esc(err)+'</div><div class="rt-act"><button class="btn btn-primary" onclick="closeM(\'m-rt-cfg\');rtTplOpen()">Open config template</button></div>';openM('m-rt-cfg');return;}
+    var fn='SCIFI_'+r.name.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'')+'.xml';
+    body='<div class="rt-note">Ready: <b>'+esc(fn)+'</b><br>Your settings are kept as they are. Only the management address'+(r.ssid?' and the Wi-Fi name "'+esc(r.ssid)+'"':'')+' are set for this router. It will report every '+Math.round((r.inform_interval||300)/60)+' minutes.</div>'
+      +'<div class="rt-act"><button class="btn btn-primary" onclick="rtDl(\''+r.id+'\')">'+ico('download')+' Download file</button></div>'
+      +'<div class="rt-sec">Then</div><p style="font-size:13px;line-height:1.6;">Open the router\'s web page, go to <b>Maintenance, Configuration file</b> (or <b>System tools, Config file</b>), choose this file, upload and let the router restart. It should turn green here within about '+Math.round((r.inform_interval||300)/60*2)+' to 15 minutes.</p>';
+    document.getElementById('cfg-body').innerHTML=body;openM('m-rt-cfg');
+  };
+  window.rtDl=function(id){
+    var r=RT.rows.filter(function(x){return x.id===id;})[0];
+    try{
+      var xml=rtBuild(r),fn='SCIFI_'+r.name.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'')+'.xml';
+      var b=new Blob([xml],{type:'application/xml'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+      ev(id,'config_downloaded','Config file downloaded ('+fn+')');toast('Downloaded '+esc(fn),'success');
+    }catch(e){fail(e);}
+  };
+  window.rtCopy=function(){var t=document.getElementById('cfg-sc');t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand('copy');}toast('Copied','success');};
+  /* ---------- lifecycle ---------- */
+  window.rtLoad=load;
+  window.rtStart=function(){load();clearInterval(RT.timer);RT.timer=setInterval(function(){var p=document.getElementById('page-fleet');if(p&&p.classList.contains('active')&&!document.hidden)load();},30000);};
+  window.rtRows=function(){return RT.rows;};
+  window.rtIsOn=isOn;
+  window.rtOfflineCount=function(){return RT.rows.filter(function(r){return r.status==='active'&&isOn(r)===false;}).length;};
+})();
+
+(function(){
+  var _g=goP; goP=function(id,el){ var r=_g.apply(this,arguments); if(id==='fleet'){try{rtStart();}catch(e){console.warn(e);}} return r; };
+  var _ra=refreshAll; refreshAll=async function(){ await _ra.apply(this,arguments); try{await rtLoad();}catch(e){console.warn(e);} };
+  var _at=renderAttention; renderAttention=function(){ _at.apply(this,arguments); try{
+    var n=window.rtOfflineCount?rtOfflineCount():0, el=document.getElementById('attn-list'); if(!n||!el)return;
+    var c=el.querySelector('.attn-clear'); if(c)c.remove();
+    el.insertAdjacentHTML('beforeend','<div class="attn-row bad"><span class="attn-ic">'+ico('wifi')+'</span><div style="flex:1;min-width:0;"><div class="attn-t">'+n+' router'+(n===1?' is':'s are')+' offline</div><div class="attn-s">No report received recently. Check power and fibre.</div></div><button class="btn btn-secondary btn-sm" onclick="rtFilter(\'offline\');navTo(\'fleet\')">View</button></div>');
+  }catch(e){console.warn(e);} };
+})();
 </script>
 </body>
 </html>
