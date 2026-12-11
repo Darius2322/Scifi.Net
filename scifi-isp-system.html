@@ -856,6 +856,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 .toast.t-success{border-left-color:var(--accent3)!important;}.toast.t-error{border-left-color:var(--danger)!important;}.toast.t-warning{border-left-color:var(--warn)!important;}
 
 .sm-n{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.sm-st{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,30,27,.82);color:#fff;font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;z-index:5;pointer-events:auto;display:none;white-space:nowrap;}
 .nm{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font-weight:600;pointer-events:none;text-shadow:0 0 2px #000,0 0 3px #000,0 1px 3px #000;letter-spacing:.01em;}
 .nm1{font-size:14px;font-weight:700;}.nm2{font-size:12px;}.nm3{font-size:11px;font-weight:500;color:#f2f2f2;}.nm4{font-size:11px;font-style:italic;font-weight:500;color:#ffe9a6;}
 .sm.tapn .nm{pointer-events:auto;cursor:pointer;}
@@ -924,6 +925,40 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 .rt-rep-row{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer;}
 .rt-rep-row input{width:auto!important;accent-color:var(--accent);}
 
+.fl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;}
+.fl-card{background:var(--surface);border-radius:24px;padding:18px;border-left:5px solid #e0412f;}
+.fl-card.fixing{border-left-color:#c9a227;}.fl-card.fixed{border-left-color:#22b35a;opacity:.85;}
+.fl-h{display:flex;justify-content:space-between;gap:8px;align-items:center;}
+.fl-k{font-size:12px;font-weight:700;color:var(--muted);}
+.fl-st{font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface2);}
+.fl-t{font-weight:700;font-size:15px;margin-top:8px;overflow-wrap:anywhere;}
+.fl-d,.fl-n{font-size:13px;line-height:1.5;margin-top:6px;color:var(--text);}
+.fl-m{font-size:12px;color:var(--muted);margin-top:8px;}
+.fl-n{background:var(--surface2);border-radius:12px;padding:8px 12px;}
+.fl-form input,.fl-form select,.fl-form textarea{width:100%;padding:11px 16px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font:inherit;font-size:14px;}
+.fl-form textarea{border-radius:18px;min-height:70px;}
+.fl-form .form-group label{display:block;font-size:12px;font-weight:600;margin:0 0 6px 4px;}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;}
+@keyframes rfspin{to{transform:rotate(360deg);}}
+.rf-spin{animation:rfspin .8s linear infinite;transform-origin:50% 50%;}
+@media (prefers-reduced-motion:reduce){.rf-spin{animation-duration:2s;}}
+
+.rp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;}
+.rp-card{background:var(--surface);border-radius:24px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;}
+.rp-card.urgent{box-shadow:inset 4px 0 0 #e0412f;}
+.rp-card.done .rp-t{text-decoration:line-through;color:var(--muted);}
+.rp-card.done{opacity:.8;}
+.rp-tick{flex:none;position:relative;width:28px;height:28px;margin-top:2px;cursor:pointer;}
+.rp-tick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;}
+.rp-tick span{position:absolute;inset:0;border:2px solid var(--border2);border-radius:50%;transition:all .18s ease;}
+.rp-tick input:checked+span{background:#22b35a;border-color:#22b35a;}
+.rp-tick input:checked+span::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.rp-tick input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px;}
+.rp-b{flex:1;min-width:0;}
+.rp-t{font-weight:700;font-size:15px;overflow-wrap:anywhere;}.rp-t em{font-style:normal;font-size:11px;font-weight:700;color:#c2392a;background:rgba(224,65,47,.14);padding:2px 8px;border-radius:999px;margin-left:6px;}
+.rp-p,.rp-d,.rp-m{font-size:12.5px;margin-top:6px;}.rp-p{display:flex;gap:6px;align-items:center;}.rp-m{color:var(--muted);}
+.rp-n{font-size:12.5px;background:var(--surface2);border-radius:12px;padding:8px 12px;margin-top:8px;}
+
 </style>
 </head>
 <body>
@@ -949,7 +984,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 7</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 9</a>
     </div>
   </div>
 </div>
@@ -997,6 +1032,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
       <a class="nav-link" onclick="goP('agents',this)"><span class="nav-icon"><svg class=i><use href=#i-users></use></svg></span>Agents<span class="nav-badge" id="nb-ag">0</span></a>
       <a class="nav-link" onclick="goP('map',this)"><span class="nav-icon"><svg class=i><use href=#i-pin></use></svg></span>Map</a>
       <a class="nav-link" onclick="goP('fleet',this)"><span class="nav-icon"><svg class=i><use href=#i-wifi></use></svg></span>Routers</a>
+      <a class="nav-link" onclick="goP('failures',this)"><span class="nav-icon"><svg class=i><use href=#i-alert></use></svg></span>Failures<span class="nav-badge" id="nb-fl" style="display:none;background:var(--danger);">0</span></a>
+      <a class="nav-link" onclick="goP('repairs',this)"><span class="nav-icon"><svg class=i><use href=#i-wrench></use></svg></span>Repairs<span class="nav-badge" id="nb-rp" style="display:none;">0</span></a>
       <a class="nav-link" onclick="goP('pppoe',this)"><span class="nav-icon"><svg class=i><use href=#i-monitor></use></svg></span>PPPoE customers</a>
       <a class="nav-link" onclick="goP('installs',this)"><span class="nav-icon"><svg class=i><use href=#i-wrench></use></svg></span>Installation requests</a>
       <a class="nav-link" onclick="goP('requests',this)"><span class="nav-icon"><svg class=i><use href=#i-inbox></use></svg></span>Customer requests<span class="nav-badge alert" id="nb-rq" style="display:none;">0</span></a>
@@ -1023,7 +1060,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 7</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 9</a>
     </div>
   </aside>
 
@@ -1571,6 +1608,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
         <div class="ph">
           <div><div class="pt"><svg class=i><use href=#i-wifi></use></svg> Routers</div><div class="ps" id="rt-sub">Every router, who has it, and whether it is online.</div></div>
           <div class="pa" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="rtLoad()"><svg class=i><use href=#i-refresh></use></svg> Refresh</button>
             <button class="btn btn-secondary" onclick="rtTplOpen()"><svg class=i><use href=#i-file></use></svg> Config template</button>
             <button class="btn btn-primary" onclick="rtAddOpen()"><svg class=i><use href=#i-plus></use></svg> Add router</button>
           </div>
@@ -1580,6 +1618,24 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
         </div>
         <div id="rt-chips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
         <div id="rt-grid" class="rt-grid"></div>
+      </div>
+
+            <div class="page" id="page-failures">
+        <div class="ph">
+          <div><div class="pt"><svg class=i><use href=#i-alert></use></svg> Failures</div><div class="ps">Problems found by the system or reported by customers. Go, fix, then mark fixed.</div></div>
+          <div class="pa" style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-secondary" onclick="rtLoad()"><svg class=i><use href=#i-refresh></use></svg> Refresh</button><button class="btn btn-primary" onclick="flAddOpen()"><svg class=i><use href=#i-plus></use></svg> Log a failure</button></div>
+        </div>
+        <div id="fl-chips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+        <div id="fl-list" class="fl-list"></div>
+      </div>
+
+            <div class="page" id="page-repairs">
+        <div class="ph">
+          <div><div class="pt"><svg class=i><use href=#i-wrench></use></svg> Repairs</div><div class="ps">Jobs to repair. Tick each one when it is done.</div></div>
+          <div class="pa" style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-secondary" onclick="rpLoad()"><svg class=i><use href=#i-refresh></use></svg> Refresh</button><button class="btn btn-primary" onclick="rpAddOpen()"><svg class=i><use href=#i-plus></use></svg> Add repair</button></div>
+        </div>
+        <div id="rp-chips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+        <div id="rp-list" class="rp-list"></div>
       </div>
 
       <div class="page" id="page-configs">
@@ -1819,12 +1875,21 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
           <p class="gd-m">This works for MikroTik routers (RouterOS). You do this once per router, from your phone, in about 3 minutes.</p>
         </div>
 
-        <div class="gd-top card"><div class="gd-t">Option B: Huawei ONT with a config file (no MikroTik needed)</div>
-<p>1. Open <b>Routers</b>, then <b>Config template</b>, and upload the config file you already use. You do this once.</p>
-<p>2. Tap <b>Add router</b>, give it a name and owner. A ready file named <b>SCIFI_name.xml</b> downloads for that router.</p>
-<p>3. On the router's web page upload that file (Maintenance, Configuration file). It works as before and also reports here: online or offline, Wi-Fi users, speed, fibre RX and TX power, temperature and more.</p>
-<p class="gd-m"><b>Test one spare router first.</b> If it is still grey after 15 minutes, the router may be set to bridge only and cannot reach this system. Fix: in the router web page add a management (TR069) connection on the same VLAN with DHCP, export that config, and upload it as the new template. Everything else in this system then works as above.</p>
-<p class="gd-m">Fibre power and temperature units differ between models. Compare the first reading with the router's own status page once.</p></div>
+        <div class="gd-top card"><div class="gd-t">Two ways to connect a router</div><p><b>Option B (Huawei ONT with a config file)</b> is explained first below. <b>Option A (MikroTik)</b> follows after it.</p><p class="gd-m">Fibre power and temperature units differ between models. Compare the first reading with the router's own status page once. Test one spare router first.</p></div>
+<div class="gd-top card"><div class="gd-t">Option B: Huawei ONT, step by step</div></div>
+<div class="gd-step card"><div class="gd-n">1</div><div class="gd-b"><label class="gd-h"><input type="checkbox" data-gd="b1"/> Upload your config file once</label><p>Open <b>Routers</b>, tap <b>Config template</b>, choose the config file you normally use (for example SCIFI_Hot_1.xml) and tap <b>Upload template</b>. You only do this once. The system keeps it private in your database.</p><button class="btn btn-secondary btn-sm" onclick="navTo('fleet')">Open Routers</button></div></div>
+<div class="gd-step card"><div class="gd-n">2</div><div class="gd-b"><label class="gd-h"><input type="checkbox" data-gd="b2"/> Add the router and choose its owner</label><p>On <b>Routers</b>, tap <b>Add router</b>. Give it a name (for example the shop name), pick <b>Huawei ONT</b>, choose the agent who owns it and, if you like, the Wi-Fi name. Tap <b>Add router</b>.</p></div></div>
+<div class="gd-step card"><div class="gd-n">3</div><div class="gd-b"><label class="gd-h"><input type="checkbox" data-gd="b3"/> Download that router's file</label><p>After adding, a window opens with the file ready, named <b>SCIFI_name.xml</b>. Tap <b>Download file</b>. You can get it again any time: open the router, then <b>Download config file</b>. Every router has its own file, so never use one router's file on another.</p></div></div>
+<div class="gd-step card"><div class="gd-n">4</div><div class="gd-b"><label class="gd-h"><input type="checkbox" data-gd="b4"/> Open the router's settings page</label><p>Connect your phone to that router's Wi-Fi (or plug in a cable). In your browser open the router's address, usually <code>192.168.100.1</code>, and sign in with the admin login you normally use.</p></div></div>
+<div class="gd-step card"><div class="gd-n">5</div><div class="gd-b"><label class="gd-h"><input type="checkbox" data-gd="b5"/> Upload the file</label><p>In the router settings find <b>System Tools</b> (or <b>Maintenance</b>), then <b>Configuration File</b>. Choose the downloaded file, tap <b>Upload</b> and wait. The router restarts by itself, about 3 minutes. Your normal settings stay the same.</p></div></div>
+<div class="gd-step card"><div class="gd-n">6</div><div class="gd-b"><label class="gd-h"><input type="checkbox" data-gd="b6"/> Check it turned green</label><p>Open <b>Routers</b>. Within about 5 to 15 minutes the router shows a green dot and starts showing Wi-Fi users, speed and fibre power. On the Map its pin also turns green.</p><button class="btn btn-secondary btn-sm" onclick="navTo('fleet')">Open Routers</button></div></div>
+<div class="gd-step card"><div class="gd-n">7</div><div class="gd-b"><label class="gd-h"><input type="checkbox" data-gd="b7"/> Still grey after 15 minutes?</label><p>Your router may be set to bridge only and cannot reach this system. In its settings add a management connection (TR069) on the same VLAN using DHCP, then export that config and upload it as the new template (step 1). Only do this on the one spare router you are testing.</p></div></div>
+<div class="gd-top card"><div class="gd-t">Swapping or moving a router</div>
+<p>Router spoiled? Open it in <b>Routers</b>, tap <b>Replace with another router</b>, pick one from stock and tap <b>Swap routers</b>. The new one takes the owner and its file downloads. Owner moved? Tap <b>Take back</b> and the router returns to stock. You can then give it to someone else with <b>Give to an owner</b>.</p></div>
+<div class="gd-top card"><div class="gd-t">Repairs checklist</div><p>Open <b>Repairs</b> and tap <b>Add repair</b> for any job: what to repair, whose router, the place and a date. On a failure, tap <b>Add to repairs</b> to copy it across. When the job is done, tap the circle to tick it. If the repair came from a failure, that failure is marked fixed too. Tap the circle again to move it back.</p></div>
+<div class="gd-top card"><div class="gd-t">Fixing failures</div>
+<p>Open <b>Failures</b>. A router that goes offline, has a weak fibre signal or overheats is listed there by itself. You can also log a customer complaint. Tap <b>Directions</b> to drive to them, <b>Call</b> or <b>WhatsApp</b> to reach them, <b>Start fixing</b>, and <b>Mark fixed</b> with a note about what you did.</p></div>
+<div class="gd-top card"><div class="gd-t">Option A: MikroTik, step by step</div></div>
 <div class="gd-step card"><div class="gd-n">1</div><div class="gd-b">
           <label class="gd-h"><input type="checkbox" data-gd="1"/> Put the router on the map</label>
           <p>Open <b>Map</b>, tap <b>Mark a location</b> and choose the agent or customer. Tap <b>Use my GPS</b> while standing at the router, or search a place and tap the exact spot. Save.</p>
@@ -2647,6 +2712,33 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
     <div class="modal-body" id="tpl-body"></div>
   </div>
 </div>
+<div class="modal-overlay" id="m-fl-add"><div class="modal" style="max-width:520px;">
+  <div class="modal-header"><div class="modal-title">Log a failure</div><button class="modal-close" onclick="closeM('m-fl-add')"><svg class=i><use href=#i-x></use></svg></button></div>
+  <div class="modal-body fl-form">
+    <div class="form-group"><label>Type of failure</label><select id="fla-kind"><option value="customer_report">Customer complaint</option><option value="offline">Router offline</option><option value="weak_signal">Weak fibre signal</option><option value="overheating">Overheating</option><option value="power">Power problem</option><option value="wifi">Wi-Fi problem</option><option value="other">Other</option></select></div>
+    <div class="form-group"><label>Whose router</label><select id="fla-owner" onchange="flOwnerChange()"></select></div>
+    <div class="form-group"><label>Router (optional)</label><select id="fla-router"></select></div>
+    <div class="form-group"><label>What is wrong</label><input id="fla-title" maxlength="160" placeholder="e.g. No internet since morning"/></div>
+    <div class="form-group"><label>More detail (optional)</label><textarea id="fla-detail" maxlength="1000"></textarea></div>
+    <div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-fl-add')">Cancel</button><button class="btn btn-primary" onclick="flAddSave()">Save failure</button></div>
+  </div></div></div>
+<div class="modal-overlay" id="m-fl-fix"><div class="modal" style="max-width:480px;">
+  <div class="modal-header"><div class="modal-title">Mark as fixed</div><button class="modal-close" onclick="closeM('m-fl-fix')"><svg class=i><use href=#i-x></use></svg></button></div>
+  <div class="modal-body fl-form"><input type="hidden" id="flx-id"/>
+    <div class="form-group"><label>What did you do? (optional)</label><textarea id="flx-note" maxlength="1000" placeholder="e.g. Cleaned the fibre connector, swapped the power adapter"></textarea></div>
+    <div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-fl-fix')">Cancel</button><button class="btn btn-primary" onclick="flFixSave()">Mark fixed</button></div>
+  </div></div></div>
+<div class="modal-overlay" id="m-rp-add"><div class="modal" style="max-width:520px;">
+  <div class="modal-header"><div class="modal-title">Add a repair</div><button class="modal-close" onclick="closeM('m-rp-add')"><svg class=i><use href=#i-x></use></svg></button></div>
+  <div class="modal-body fl-form"><input type="hidden" id="rpa-fid"/><input type="hidden" id="rpa-rid"/>
+    <div class="form-group"><label>What needs repairing</label><input id="rpa-title" maxlength="160" placeholder="e.g. Replace damaged fibre drop cable"/></div>
+    <div class="form-group"><label>Whose router or place</label><select id="rpa-owner"></select></div>
+    <div class="form-group"><label>Place (optional)</label><input id="rpa-place" maxlength="200" placeholder="e.g. Nyanchwa, behind the school"/></div>
+    <div class="form-group"><label>Notes (optional)</label><textarea id="rpa-notes" maxlength="1000"></textarea></div>
+    <div class="form-group"><label>Priority</label><select id="rpa-pri"><option value="normal">Normal</option><option value="urgent">Urgent</option></select></div>
+    <div class="form-group"><label>Do by (optional)</label><input type="date" id="rpa-due"/></div>
+    <div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-rp-add')">Cancel</button><button class="btn btn-primary" onclick="rpAddSave()">Add repair</button></div>
+  </div></div></div>
 <div class="modal-overlay" id="m-router-detail">
   <div class="modal" style="max-width:520px;">
     <div class="modal-header">
@@ -3650,7 +3742,7 @@ function goP(id,el){
   if(!pageEl){console.warn('goP: no page for',id);return;}
   pageEl.classList.add('active');
   if(el)el.classList.add('active');
-  const T={guide:'Guide',map:'Map',requests:'Customer requests',dashboard:'Dashboard',agents:'Agents',vouchers:'Vouchers',distribute:'Distribute',messages:'Messages',tracking:'Tracking',reports:'Reports','agent-profile':'Agent Profile',settings:'Settings',faulty:'Faulty Vouchers',routers:'Router photos',fleet:'Routers','configs':'Configuration Files','pppoe':'PPPoE Customers','random':'Random Customer Voucher','activity':'Activity Log','issues':'Report an Issue','installs':'Installation Requests','branches':'Branches','team':'Team',packages:'Packages',payments:'Payments',expenses:'Expenses'};
+  const T={guide:'Guide',map:'Map',requests:'Customer requests',dashboard:'Dashboard',agents:'Agents',vouchers:'Vouchers',distribute:'Distribute',messages:'Messages',tracking:'Tracking',reports:'Reports','agent-profile':'Agent Profile',settings:'Settings',faulty:'Faulty Vouchers',routers:'Router photos',fleet:'Routers',failures:'Failures',repairs:'Repairs','configs':'Configuration Files','pppoe':'PPPoE Customers','random':'Random Customer Voucher','activity':'Activity Log','issues':'Report an Issue','installs':'Installation Requests','branches':'Branches','team':'Team',packages:'Packages',payments:'Payments',expenses:'Expenses'};
   document.getElementById('tb-title').textContent=T[id]||id;
   if(window.innerWidth<=900)closeSB(true);
   if(id==='settings') setTimeout(()=>{try{renderWAStatus();loadWAConfig();renderBioStatus();loadPhotoPrefix();renderInstallSettingsStatus();renderRoleInfo();var nst=document.getElementById('notif-sound-toggle');if(nst)nst.checked=!isNotifSoundMuted();}catch(e){console.warn(e);}},50);
@@ -7465,7 +7557,7 @@ const GS_PAGES=[
   ['distribute','Distribute vouchers','send assign','send'],['tracking','Tracking','track status','search'],['faulty','Faulty vouchers','broken','alert'],
   ['pppoe','PPPoE customers','home wifi clients','monitor'],['map','Map','location where pins gps satellite','pin'],['guide','Guide','help router online offline setup how to','info'],['installs','Installation requests','install technician','wrench'],
   ['requests','Customer requests','public form inbox enquiries','inbox'],['random','Walk-in vouchers','random one-off','target'],
-  ['messages','Messages','whatsapp sms','message'],['fleet','Routers','online offline owner replace config file huawei mikrotik ont','wifi'],['routers','Router photos','photos','tower'],['configs','Config files','router config','file'],
+  ['messages','Messages','whatsapp sms','message'],['repairs','Repairs','repair fix tick job to do','wrench'],['failures','Failures','fix problem offline fault complaint','alert'],['fleet','Routers','online offline owner replace config file huawei mikrotik ont','wifi'],['routers','Router photos','photos','tower'],['configs','Config files','router config','file'],
   ['reports','Reports','analytics charts','trend'],['issues','Report an issue','network problems','alert'],['activity','Activity log','history audit','history'],
   ['settings','Settings','preferences dark theme fingerprint','settings']
 ];
@@ -7860,14 +7952,14 @@ function renderAttention(){
   P.destroy=function(){if(this.ro)this.ro.disconnect();this.box.innerHTML='';};
 
   /* ---- place names from OpenStreetMap (via Overpass), drawn as our own labels ---- */
-  var NAMES={},TQ={},QUEUE=[],BUSY=false,SRV=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  var NAMES={},TQ={},QUEUE=[],BUSY=false,SRV=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   function pri(t){if(t.place)return 1;if(t.amenity||t.shop||t.office||t.tourism||t.leisure||t.healthcare||t.public_transport||t.man_made||t.craft)return 2;if(t.highway)return 4;return 3;}
-  function minZ(p){return p===1?11:p===2?15.5:p===4?16:17;}
+  function minZ(p){return p===1?10:p===2?15:p===4?15.5:16;}
   function tq(tier,x,y){
-    var z=tier==='p'?12:15,n=Math.pow(2,z),w=ilng(x*TS,z),e=ilng((x+1)*TS,z),nn=ilat(y*TS,z),s=ilat((y+1)*TS,z);
+    var z=tier==='p'?12:16,n=Math.pow(2,z),w=ilng(x*TS,z),e=ilng((x+1)*TS,z),nn=ilat(y*TS,z),s=ilat((y+1)*TS,z);
     var bb=s.toFixed(5)+','+w.toFixed(5)+','+nn.toFixed(5)+','+e.toFixed(5);
     return tier==='p'?'[out:json][timeout:25];node["place"]["name"]('+bb+');out tags center 300;'
-      :'[out:json][timeout:25];(node["name"]('+bb+');way["name"]["highway"]('+bb+');way["name"]["building"]('+bb+');way["name"]["amenity"]('+bb+');way["name"]["landuse"]('+bb+'););out tags center 500;';
+      :'[out:json][timeout:25];(node["name"]('+bb+');way["name"]["highway"]('+bb+');way["name"]["building"]('+bb+');way["name"]["amenity"]('+bb+');way["name"]["landuse"]('+bb+'););out tags center 900;';
   }
   async function pump(){
     if(BUSY)return; BUSY=true;
@@ -7885,21 +7977,25 @@ function renderAttention(){
         }catch(e){}
       }
       TQ[job.key]=ok?'done':Date.now();
-      (job.maps||[]).forEach(function(m){m._np();});
+      (job.maps||[]).forEach(function(m){m._np();m._nst(ok?(QUEUE.length?'Loading place names...':''):(QUEUE.length?'Loading place names...':'Place names could not load. Tap here to retry'),!ok&&!QUEUE.length);});
     }
     BUSY=false;
   }
+  P._nst=function(t,retry){
+    var me=this; if(!me.stEl){var d=document.createElement('div');d.className='sm-st';d.addEventListener('click',function(e){if(!d._retry)return;e.stopPropagation();for(var k in TQ)if(typeof TQ[k]==='number')delete TQ[k];me._nload();});me.box.appendChild(d);me.stEl=d;}
+    me.stEl.textContent=t||'';me.stEl._retry=!!retry;me.stEl.style.display=t?'block':'none';me.stEl.style.cursor=retry?'pointer':'default';
+  };
   P._ns=function(){var me=this;clearTimeout(me._nt);me._nt=setTimeout(function(){me._nload();me._np();},300);};
   P._nload=function(){
     if(this.layer!=='sat'||this.z<11.5)return;
-    var tier=this.z>=15?'f':'p',tz=tier==='p'?12:15,w=this.w(),h=this.h(),a=this.fromPx(0,0),b=this.fromPx(w,h);
+    var tier=this.z>=14.5?'f':'p',tz=tier==='p'?12:16,w=this.w(),h=this.h(),a=this.fromPx(0,0),b=this.fromPx(w,h);
     var x0=Math.floor(mx(a.lng,tz)/TS),x1=Math.floor(mx(b.lng,tz)/TS),y0=Math.floor(my(a.lat,tz)/TS),y1=Math.floor(my(b.lat,tz)/TS),n=0,x,y,me=this;
-    if((x1-x0+1)*(y1-y0+1)>16)return;
+    if((x1-x0+1)*(y1-y0+1)>36){me._nst('Zoom in a little to load place names');return;}
     for(x=x0;x<=x1;x++)for(y=y0;y<=y1;y++){
-      var key=tier+x+'/'+y,st=TQ[key]; if(st==='done'||st==='q'||(typeof st==='number'&&Date.now()-st<60000))continue;
-      TQ[key]='q'; QUEUE.push({tier:tier,x:x,y:y,key:key,maps:[me]});
+      var key=tier+x+'/'+y,st=TQ[key]; if(st==='done'||st==='q'||(typeof st==='number'&&Date.now()-st<12000))continue;
+      TQ[key]='q'; QUEUE.push({tier:tier,x:x,y:y,key:key,maps:[me]}); n++;
     }
-    if(QUEUE.length)pump();
+    if(QUEUE.length){me._nst('Loading place names...');pump();}
   };
   P._np=function(){
     var me=this; if(this.layer!=='sat'){this.nl.innerHTML='';this.nv=[];return;}
@@ -8488,6 +8584,215 @@ function renderAttention(){
     var c=el.querySelector('.attn-clear'); if(c)c.remove();
     el.insertAdjacentHTML('beforeend','<div class="attn-row bad"><span class="attn-ic">'+ico('wifi')+'</span><div style="flex:1;min-width:0;"><div class="attn-t">'+n+' router'+(n===1?' is':'s are')+' offline</div><div class="attn-s">No report received recently. Check power and fibre.</div></div><button class="btn btn-secondary btn-sm" onclick="rtFilter(\'offline\');navTo(\'fleet\')">View</button></div>');
   }catch(e){console.warn(e);} };
+})();
+/* ===== Failures ===== */
+(function(){
+  var FL={rows:[],f:'open',demo:null,err:null};
+  var KIND={offline:'Router offline',weak_signal:'Weak fibre signal',overheating:'Overheating',power:'Power problem',wifi:'Wi-Fi problem',customer_report:'Customer complaint',other:'Other'};
+  var esc=function(s){return rqEsc(s==null?'':String(s));};
+  function ag(id){return (S.agents||[]).filter(function(a){return a.id===id;})[0];}
+  function rt(id){return (window.rtRows?rtRows():[]).filter(function(r){return r.id===id;})[0];}
+  function ago(iso){if(!iso)return '';var s=Math.round((Date.now()-new Date(iso))/1000);if(s<90)return 'just now';var m=Math.round(s/60);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
+  function uid(){return 'f'+Math.random().toString(36).slice(2,10);}
+  async function load(){
+    if(isDemo){FL.demo=FL.demo||[];FL.rows=FL.demo;}
+    else{var r=await sbClient.from('failures').select('*').order('created_at',{ascending:false}).limit(300);FL.err=r.error?r.error.message:null;FL.rows=r.data||[];}
+    badge();render();
+  }
+  function openCount(){return FL.rows.filter(function(x){return x.status!=='fixed';}).length;}
+  function badge(){var b=document.getElementById('nb-fl');if(b){var n=openCount();b.textContent=n;b.style.display=n?'':'none';}}
+  async function add(row){
+    if(isDemo){row=Object.assign({id:uid(),created_at:new Date().toISOString(),status:'open'},row);FL.demo.unshift(row);return row;}
+    var r=await sbClient.from('failures').insert(row).select().single();
+    if(r.error){if(r.error.code==='23505')return null;throw new Error(r.error.message);}
+    return r.data;
+  }
+  async function upd(id,p){
+    if(isDemo){Object.assign(FL.rows.filter(function(x){return x.id===id;})[0],p);return;}
+    var r=await sbClient.from('failures').update(p).eq('id',id);if(r.error)throw new Error(r.error.message);
+  }
+  /* auto-detect from router reports */
+  window.flSync=async function(){
+    try{
+      if(!window.rtRows)return;
+      if(isDemo&&!FL.demo)FL.demo=[];
+      if(!isDemo&&!FL.loaded){await load();FL.loaded=true;}
+      else if(isDemo)FL.rows=FL.demo;
+      var rows=rtRows().filter(function(r){return r.status==='active';}),changed=false;
+      for(var i=0;i<rows.length;i++){
+        var r=rows[i],o=rtIsOn(r);
+        var checks=[
+          ['offline',o===false,'Router offline: '+r.name,'No report received since '+(r.last_seen?new Date(r.last_seen).toLocaleString():'it was set up')+'. Check power, fibre and the cable.'],
+          ['weak_signal',o===true&&r.rx_power!=null&&r.rx_power<-27,'Weak fibre signal: '+r.name,'Fibre RX power is '+(r.rx_power!=null?(+r.rx_power).toFixed(1):'')+' dBm. Below -27 dBm usually means a dirty or bent fibre connector.'],
+          ['overheating',o===true&&r.temperature!=null&&r.temperature>70,'Overheating: '+r.name,'Temperature is '+(r.temperature!=null?(+r.temperature).toFixed(0):'')+' C. Move it to a cooler, ventilated place.']
+        ];
+        for(var j=0;j<checks.length;j++){
+          var c=checks[j],open=FL.rows.filter(function(x){return x.auto&&x.router_id===r.id&&x.kind===c[0]&&x.status!=='fixed';})[0];
+          if(c[1]&&!open){var a=r.agent_id&&ag(r.agent_id);await add({router_id:r.id,agent_id:r.agent_id||null,branch_id:r.branch_id||(a&&a.branch_id)||null,kind:c[0],title:c[2],detail:c[3],auto:true});changed=true;}
+          else if(!c[1]&&open&&(c[0]!=='offline'||o===true)){await upd(open.id,{status:'fixed',fixed_at:new Date().toISOString(),fix_note:'Resolved by itself: back to normal.'});changed=true;}
+        }
+      }
+      if(changed||!FL.loaded)await load();else{badge();render();}
+    }catch(e){console.warn('flSync',e);}
+  };
+  function chips(){
+    var c={open:0,fixing:0,fixed:0,all:FL.rows.length};FL.rows.forEach(function(x){c[x.status==='open'?'open':x.status]++;});
+    document.getElementById('fl-chips').innerHTML=[['open','Open'],['fixing','Being fixed'],['fixed','Fixed'],['all','All']].map(function(x){return '<button class="btn btn-sm '+(FL.f===x[0]?'btn-primary':'btn-secondary')+'" onclick="flFilter(\''+x[0]+'\')">'+x[1]+' ('+c[x[0]]+')</button>';}).join('');
+  }
+  function waNum(ph){var d=String(ph||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='254'+d.slice(1);return d;}
+  function card(x){
+    var a=x.agent_id&&ag(x.agent_id),r=x.router_id&&rt(x.router_id);
+    var loc=a&&a.lat!=null&&a.lng!=null?'https://www.google.com/maps/dir/?api=1&destination='+a.lat+','+a.lng+'&travelmode=driving':'';
+    var acts='';
+    if(x.status==='open')acts+='<button class="btn btn-secondary btn-sm" onclick="flStatus(\''+x.id+'\',\'fixing\')">Start fixing</button>';
+    if(x.status!=='fixed')acts+='<button class="btn btn-primary btn-sm" onclick="flFixOpen(\''+x.id+'\')">Mark fixed</button>';
+    else acts+='<button class="btn btn-ghost btn-sm" onclick="flStatus(\''+x.id+'\',\'open\')">Reopen</button>';
+    if(loc)acts+='<a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="'+loc+'">Directions</a>';
+    if(a&&a.phone)acts+='<a class="btn btn-secondary btn-sm" href="tel:'+esc(a.phone)+'">Call</a><a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/'+waNum(a.phone)+'">WhatsApp</a>';
+    if(x.status!=='fixed')acts+='<button class="btn btn-secondary btn-sm" onclick="rpFromFailure(\''+x.id+'\')">Add to repairs</button>';
+    if(r)acts+='<button class="btn btn-ghost btn-sm" onclick="rtOpen(\''+r.id+'\')">Open router</button>';
+    return '<div class="fl-card '+x.status+'"><div class="fl-h"><span class="fl-k">'+esc(KIND[x.kind]||x.kind)+'</span><span class="fl-st">'+({open:'Open',fixing:'Being fixed',fixed:'Fixed'}[x.status])+'</span></div>'
+      +'<div class="fl-t">'+esc(x.title)+'</div>'+(x.detail?'<div class="fl-d">'+esc(x.detail)+'</div>':'')
+      +'<div class="fl-m">'+(a?esc(a.full_name)+(a.region?' &middot; '+esc(a.region):'')+(a.phone?' &middot; '+esc(a.phone):''):'No owner')+' &middot; '+(x.auto?'Detected ':'Logged ')+ago(x.created_at)+(x.fixed_at?' &middot; fixed '+ago(x.fixed_at):'')+'</div>'
+      +(x.fix_note?'<div class="fl-n"><b>Fix:</b> '+esc(x.fix_note)+'</div>':'')+'<div class="rt-act" style="margin-top:12px;">'+acts+'</div></div>';
+  }
+  function render(){
+    var g=document.getElementById('fl-list');if(!g)return;chips();
+    if(FL.err){g.innerHTML='<div class="rt-note warn">Could not load failures: '+esc(FL.err)+'</div>';return;}
+    var rows=FL.rows.filter(function(x){return FL.f==='all'||x.status===FL.f;});
+    g.innerHTML=rows.length?rows.map(card).join(''):'<div class="rt-note">'+(FL.f==='open'?'No open failures. When a router goes offline, its signal turns weak or it overheats, it appears here by itself.':'Nothing here.')+'</div>';
+  }
+  window.flFilter=function(f){FL.f=f;render();};
+  window.flLoad=load;window.flRows=function(){return FL.rows;};
+  window.flOpenCount=openCount;
+  window.flStatus=async function(id,s){try{await upd(id,{status:s,fixed_at:s==='fixed'?new Date().toISOString():null});await load();}catch(e){toast(esc(e.message),'error');}};
+  window.flFixOpen=function(id){document.getElementById('flx-id').value=id;document.getElementById('flx-note').value='';openM('m-fl-fix');};
+  window.flFixSave=async function(){
+    var id=document.getElementById('flx-id').value,n=document.getElementById('flx-note').value.trim();
+    try{await upd(id,{status:'fixed',fixed_at:new Date().toISOString(),fix_note:n||null});closeM('m-fl-fix');toast('Marked fixed','success');await load();}catch(e){toast(esc(e.message),'error');}
+  };
+  window.flAddOpen=function(){
+    document.getElementById('fla-owner').innerHTML='<option value="">No owner</option>'+(S.agents||[]).map(function(a){return '<option value="'+a.id+'">'+esc(a.full_name)+'</option>';}).join('');
+    document.getElementById('fla-title').value='';document.getElementById('fla-detail').value='';document.getElementById('fla-kind').value='customer_report';
+    flOwnerChange();openM('m-fl-add');
+  };
+  window.flOwnerChange=function(){
+    var o=document.getElementById('fla-owner').value;
+    document.getElementById('fla-router').innerHTML='<option value="">No specific router</option>'+(window.rtRows?rtRows():[]).filter(function(r){return !o||r.agent_id===o;}).map(function(r){return '<option value="'+r.id+'">'+esc(r.name)+'</option>';}).join('');
+  };
+  window.flAddSave=async function(){
+    var t=document.getElementById('fla-title').value.trim();if(!t){toast('Say briefly what is wrong','error');return;}
+    var o=document.getElementById('fla-owner').value||null,rid=document.getElementById('fla-router').value||null,a=o&&ag(o),r=rid&&rt(rid);
+    try{
+      var br=(a&&a.branch_id)||(r&&r.branch_id)||(activeBranchId&&activeBranchId!=='all'?activeBranchId:null)||(S.branches&&S.branches[0]&&S.branches[0].id)||null;
+      await add({agent_id:o||(r&&r.agent_id)||null,router_id:rid,branch_id:br,kind:document.getElementById('fla-kind').value,title:t,detail:document.getElementById('fla-detail').value.trim()||null,auto:false});
+      closeM('m-fl-add');toast('Failure logged','success');FL.f='open';await load();
+    }catch(e){toast(esc(e.message),'error');}
+  };
+})();
+
+(function(){
+  var _l=rtLoad; window.rtLoad=async function(){ await _l.apply(this,arguments); try{await flSync();}catch(e){} };
+  var _g=goP; goP=function(id,el){ var r=_g.apply(this,arguments); if(id==='failures'){try{flSync();}catch(e){}} return r; };
+  var _at=renderAttention; renderAttention=function(){ _at.apply(this,arguments); try{
+    var n=window.flOpenCount?flOpenCount():0, el=document.getElementById('attn-list'); if(!n||!el)return;
+    var c=el.querySelector('.attn-clear'); if(c)c.remove();
+    el.insertAdjacentHTML('beforeend','<div class="attn-row bad"><span class="attn-ic">'+ico('alert')+'</span><div style="flex:1;min-width:0;"><div class="attn-t">'+n+' open failure'+(n===1?'':'s')+'</div><div class="attn-s">Routers or customers that need a visit or a fix.</div></div><button class="btn btn-secondary btn-sm" onclick="navTo(\'failures\')">View</button></div>');
+  }catch(e){} };
+  /* refresh buttons spin */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button,.btn,[role=button]'); if(!b)return;
+    var u=b.querySelector('use[href="#i-refresh"]'); if(!u)return;
+    var s=u.closest('svg'); if(!s||s.classList.contains('rf-spin'))return;
+    s.classList.add('rf-spin'); b.setAttribute('aria-busy','true');
+    setTimeout(function(){s.classList.remove('rf-spin');b.removeAttribute('aria-busy');},1200);
+  },true);
+})();
+/* ===== Repairs checklist ===== */
+(function(){
+  var RP={rows:[],f:'todo',demo:[],err:null};
+  var esc=function(s){return rqEsc(s==null?'':String(s));};
+  function ag(id){return (S.agents||[]).filter(function(a){return a.id===id;})[0];}
+  function ago(iso){if(!iso)return '';var s=Math.round((Date.now()-new Date(iso))/1000);if(s<90)return 'just now';var m=Math.round(s/60);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
+  function waNum(ph){var d=String(ph||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='254'+d.slice(1);return d;}
+  async function load(){
+    if(isDemo){RP.rows=RP.demo;}
+    else{var r=await sbClient.from('repairs').select('*').order('created_at',{ascending:false}).limit(400);RP.err=r.error?r.error.message:null;RP.rows=r.data||[];}
+    badge();render();
+  }
+  function todo(){return RP.rows.filter(function(x){return !x.done;}).length;}
+  function badge(){var b=document.getElementById('nb-rp');if(b){var n=todo();b.textContent=n;b.style.display=n?'':'none';}}
+  function card(x){
+    var a=x.agent_id&&ag(x.agent_id);
+    var loc=a&&a.lat!=null&&a.lng!=null?'https://www.google.com/maps/dir/?api=1&destination='+a.lat+','+a.lng+'&travelmode=driving':'';
+    var late=!x.done&&x.due_date&&new Date(x.due_date+'T23:59:59')<new Date();
+    var acts=(loc?'<a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="'+loc+'">Directions</a>':'')
+      +(a&&a.phone?'<a class="btn btn-secondary btn-sm" href="tel:'+esc(a.phone)+'">Call</a><a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/'+waNum(a.phone)+'">WhatsApp</a>':'')
+      +'<button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="rpDel(\''+x.id+'\')">Delete</button>';
+    return '<div class="rp-card'+(x.done?' done':'')+(x.priority==='urgent'&&!x.done?' urgent':'')+'">'
+      +'<label class="rp-tick"><input type="checkbox" '+(x.done?'checked ':'')+'onchange="rpTick(\''+x.id+'\',this.checked)"/><span></span></label>'
+      +'<div class="rp-b"><div class="rp-t">'+esc(x.title)+(x.priority==='urgent'&&!x.done?' <em>Urgent</em>':'')+'</div>'
+      +(x.place?'<div class="rp-p">'+ico('pin')+' '+esc(x.place)+'</div>':'')
+      +(x.notes?'<div class="rp-d">'+esc(x.notes)+'</div>':'')
+      +'<div class="rp-m">'+(a?esc(a.full_name)+(a.phone?' &middot; '+esc(a.phone):'')+' &middot; ':'')+'Added '+ago(x.created_at)+(x.due_date?' &middot; '+(late?'<b style="color:var(--danger)">Overdue, was due ':'due ')+esc(x.due_date)+(late?'</b>':''):'')+(x.done?' &middot; repaired '+ago(x.done_at):'')+'</div>'
+      +(x.done_note?'<div class="rp-n"><b>Done:</b> '+esc(x.done_note)+'</div>':'')
+      +'<div class="rt-act" style="margin-top:10px;">'+acts+'</div></div></div>';
+  }
+  function render(){
+    var g=document.getElementById('rp-list');if(!g)return;
+    var c={todo:0,done:0,all:RP.rows.length};RP.rows.forEach(function(x){c[x.done?'done':'todo']++;});
+    document.getElementById('rp-chips').innerHTML=[['todo','To repair'],['done','Repaired'],['all','All']].map(function(x){return '<button class="btn btn-sm '+(RP.f===x[0]?'btn-primary':'btn-secondary')+'" onclick="rpFilter(\''+x[0]+'\')">'+x[1]+' ('+c[x[0]]+')</button>';}).join('');
+    if(RP.err){g.innerHTML='<div class="rt-note warn">Could not load repairs: '+esc(RP.err)+'</div>';return;}
+    var rows=RP.rows.filter(function(x){return RP.f==='all'||(RP.f==='done')===!!x.done;});
+    rows.sort(function(a,b){return (a.done-b.done)||((b.priority==='urgent')-(a.priority==='urgent'))||(new Date(b.created_at)-new Date(a.created_at));});
+    g.innerHTML=rows.length?rows.map(card).join(''):'<div class="rt-note">'+(RP.f==='todo'?'Nothing to repair. Tap <b>Add repair</b> to note a job, or use <b>Add to repairs</b> on a failure.':'Nothing here yet.')+'</div>';
+  }
+  window.rpFilter=function(f){RP.f=f;render();};
+  window.rpLoad=load;window.rpTodo=todo;
+  window.rpTick=async function(id,on){
+    var p={done:!!on,done_at:on?new Date().toISOString():null};
+    try{
+      if(isDemo)Object.assign(RP.rows.filter(function(x){return x.id===id;})[0],p);
+      else{var r=await sbClient.from('repairs').update(p).eq('id',id);if(r.error)throw new Error(r.error.message);}
+      toast(on?'Ticked as repaired':'Moved back to repairs to do','success');await load();
+      if(on){var x=RP.rows.filter(function(y){return y.id===id;})[0];if(x&&x.failure_id&&window.flStatus)try{await flStatus(x.failure_id,'fixed');}catch(e){}}
+    }catch(e){toast(esc(e.message),'error');await load();}
+  };
+  window.rpDel=async function(id){
+    if(!confirm('Delete this repair?'))return;
+    try{if(isDemo)RP.demo=RP.rows=RP.rows.filter(function(x){return x.id!==id;});else{var r=await sbClient.from('repairs').delete().eq('id',id);if(r.error)throw new Error(r.error.message);}await load();}catch(e){toast(esc(e.message),'error');}
+  };
+  window.rpAddOpen=function(pre){
+    pre=pre||{};
+    document.getElementById('rpa-owner').innerHTML='<option value="">No owner</option>'+(S.agents||[]).map(function(a){return '<option value="'+a.id+'"'+(a.id===pre.agent_id?' selected':'')+'>'+esc(a.full_name)+'</option>';}).join('');
+    document.getElementById('rpa-title').value=pre.title||'';document.getElementById('rpa-place').value=pre.place||'';
+    document.getElementById('rpa-notes').value=pre.notes||'';document.getElementById('rpa-pri').value='normal';document.getElementById('rpa-due').value='';
+    document.getElementById('rpa-fid').value=pre.failure_id||'';document.getElementById('rpa-rid').value=pre.router_id||'';
+    openM('m-rp-add');
+  };
+  window.rpFromFailure=function(fid){
+    var f=(window.flRows?flRows():[]).filter(function(x){return x.id===fid;})[0];if(!f)return;
+    var a=f.agent_id&&ag(f.agent_id);
+    rpAddOpen({title:f.title,agent_id:f.agent_id,place:a&&(a.location||a.region)||'',notes:f.detail||'',failure_id:f.id,router_id:f.router_id});
+  };
+  window.rpAddSave=async function(){
+    var t=document.getElementById('rpa-title').value.trim();if(!t){toast('Say what needs repairing','error');return;}
+    var o=document.getElementById('rpa-owner').value||null,a=o&&ag(o);
+    var row={title:t,agent_id:o,place:document.getElementById('rpa-place').value.trim()||null,notes:document.getElementById('rpa-notes').value.trim()||null,priority:document.getElementById('rpa-pri').value,due_date:document.getElementById('rpa-due').value||null,failure_id:document.getElementById('rpa-fid').value||null,router_id:document.getElementById('rpa-rid').value||null};
+    try{
+      if(isDemo){RP.demo.unshift(Object.assign({id:'p'+Math.random().toString(36).slice(2,9),created_at:new Date().toISOString(),done:false},row));}
+      else{
+        row.branch_id=(a&&a.branch_id)||(activeBranchId&&activeBranchId!=='all'?activeBranchId:null)||(S.branches&&S.branches[0]&&S.branches[0].id)||null;
+        var r=await sbClient.from('repairs').insert(row);if(r.error)throw new Error(r.error.message);
+      }
+      closeM('m-rp-add');RP.f='todo';toast('Repair added','success');await load();
+    }catch(e){toast(esc(e.message),'error');}
+  };
+})();
+
+(function(){
+  var _g=goP; goP=function(id,el){ var r=_g.apply(this,arguments); if(id==='repairs'){try{rpLoad();}catch(e){}} return r; };
+  var _ra=refreshAll; refreshAll=async function(){ await _ra.apply(this,arguments); try{await rpLoad();}catch(e){console.warn(e);} };
 })();
 </script>
 </body>
