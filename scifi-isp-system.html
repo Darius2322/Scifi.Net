@@ -902,6 +902,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 .rt-m>div{flex:1;background:var(--surface2);border-radius:14px;padding:9px 10px;min-width:0;}
 .rt-m b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;line-height:1.25;}
 .rt-m span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;}
+.rt-dev{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;}.rt-dv{display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:14px;padding:9px 12px;min-width:0;}.rt-dv b{display:block;font-size:13px;overflow-wrap:anywhere;}.rt-dv small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere;}.rt-dvt{flex:none;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent);color:#fff;}
 .rt-sec{font-weight:700;font-size:13px;margin:18px 0 8px;}
 .rt-sec:first-child{margin-top:0;}
 .rt-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
@@ -984,7 +985,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 10</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 12</a>
     </div>
   </div>
 </div>
@@ -1060,7 +1061,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 10</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 12</a>
     </div>
   </aside>
 
@@ -2195,6 +2196,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div class="form-group"><label class="form-label">Default Package</label><input class="form-control" id="bi-pkg" placeholder="Daily 1GB" value="Daily 1GB"/></div>
         <div class="form-group"><label class="form-label">Default Duration (days)</label><input class="form-control" type="number" id="bi-days" placeholder="7" value="7"/></div>
       </div>
+      <div class="form-group" id="bi-branch-wrap" style="display:none;"><label class="form-label">Add to branch *</label><select class="form-control" id="bi-branch"></select></div>
       <div class="form-group"><label class="form-label">Voucher Codes *</label><textarea class="form-control" id="bi-codes" rows="10" placeholder="SCIFI-AB12-CD34&#10;SCIFI-EF56-GH78&#10;..." oninput="updateBulkPreview()"></textarea></div>
       <div id="bi-preview" style="font-size:11px;color:var(--muted);"></div>
     </div>
@@ -3492,10 +3494,11 @@ async function dbIns(t,row){
     return row;
   }
   if(BRANCH_SCOPED_TABLES.includes(t) && !row.branch_id){
-    if(activeBranchId==='all'||!activeBranchId){
+    if((activeBranchId==='all'||!activeBranchId)&&S.branches&&S.branches.length===1){row={...row,branch_id:S.branches[0].id};}
+    else if(activeBranchId==='all'||!activeBranchId){
       throw new Error('Select a specific branch first — pick one from the branch switcher before adding new records.');
     }
-    row={...row,branch_id:activeBranchId};
+    if(!row.branch_id)row={...row,branch_id:activeBranchId};
   }
   const{data,error}=await sbClient.from(t).insert(row).select().single();
   if(error){
@@ -4489,7 +4492,10 @@ async function saveVoucher(){
     console.error('saveVoucher:',e);
   }
 }
-function openBulkImport(){openM('m-bulk-import');document.getElementById('bi-codes').value='';document.getElementById('bi-preview').textContent='';}
+function openBulkImport(){
+  var w=document.getElementById('bi-branch-wrap'),s=document.getElementById('bi-branch');
+  if(w&&s){var need=!isDemo&&(activeBranchId==='all'||!activeBranchId)&&S.branches&&S.branches.length>1;w.style.display=need?'':'none';s.innerHTML=need?S.branches.map(function(b){return '<option value="'+b.id+'">'+rqEsc(b.name)+'</option>';}).join(''):'';}
+  openM('m-bulk-import');document.getElementById('bi-codes').value='';document.getElementById('bi-preview').textContent='';}
 function updateBulkPreview(){
   const raw=document.getElementById('bi-codes').value;
   const lines=raw.split(/[\r\n]+/).map(l=>l.trim()).filter(l=>l.length>2);
@@ -4529,22 +4535,32 @@ async function doBulkImport(){
       created_at:new Date().toISOString()
     });
   }
-  for(const row of newRows){
-    try{
-      await dbIns('vouchers',row);
-      added++;
-    }catch(e){
-      // Retry with minimal columns if extra columns missing
-      if(e.message&&(e.message.includes('column')||e.message.includes('schema')||e.message.includes('Could not find'))){
-        try{
-          var minR={id:row.id,voucher_code:row.voucher_code,
-            package_name:row.package_name,duration:row.duration||'7 Days',status:'available'};
-          await dbIns('vouchers',minR);added++;
-        }catch(e2){console.error('Import retry error:',e2);errs++;}
-      }else{console.error('Import error:',e);errs++;}
+  var bsel=document.getElementById('bi-branch-wrap'),pickBranch=(bsel&&bsel.style.display!=='none')?document.getElementById('bi-branch').value:null,lastErr='';
+  if(pickBranch)newRows.forEach(function(r){r.branch_id=pickBranch;});
+  if(!isDemo){
+    var br=pickBranch||(activeBranchId&&activeBranchId!=='all'?activeBranchId:(S.branches&&S.branches.length===1?S.branches[0].id:null));
+    if(!br){toast('Choose a branch first (use the branch switcher at the top)','warning');return;}
+    newRows.forEach(function(r){r.branch_id=br;delete r.id;});
+    for(var k=0;k<newRows.length;k+=100){
+      var chunk=newRows.slice(k,k+100);
+      var res=await sbClient.from('vouchers').insert(chunk);
+      if(!res.error){added+=chunk.length;continue;}
+      lastErr=res.error.message||'';
+      for(const row of chunk){
+        const r1=await sbClient.from('vouchers').insert(row);
+        if(!r1.error){added++;continue;}
+        var m1=r1.error.message||'';lastErr=m1;
+        if(/column|schema|Could not find/i.test(m1)){
+          const r2=await sbClient.from('vouchers').insert({voucher_code:row.voucher_code,package_name:row.package_name,duration:row.duration||'7 Days',status:'available',branch_id:row.branch_id});
+          if(!r2.error){added++;continue;}lastErr=r2.error.message||lastErr;
+        }
+        errs++;
+      }
     }
+  }else{
+    for(const row of newRows){try{await dbIns('vouchers',row);added++;}catch(e){lastErr=e.message;errs++;}}
   }
-  const msg='Imported '+added+' voucher(s)'+(dupes?', '+dupes+' dupes skipped':'')+(errs?', '+errs+' failed':'');
+  const msg='Imported '+added+' voucher(s)'+(dupes?', '+dupes+' already existed, skipped':'')+(errs?', '+errs+' failed'+(lastErr?' ('+lastErr.slice(0,90)+')':''):'');
   toast(msg,added>0?'success':'warning');
   if(added>0){closeM('m-bulk-import');document.getElementById('bi-codes').value='';document.getElementById('bi-preview').textContent='';}
   await refreshAll();
@@ -8290,13 +8306,13 @@ function renderAttention(){
   function num(n,d,u){return n==null?'–':(+n).toFixed(d)+(u||'');}
   function owner(r){var a=r.agent_id&&agent(r.agent_id);return a?a.full_name:null;}
   function ev(rid,type,text){
-    var row={router_id:rid,type:type,detail:text,created_at:new Date().toISOString()};
+    var row={router_id:rid,kind:type,detail:text,at:new Date().toISOString()};
     if(isDemo){(RT.demo.events=RT.demo.events||[]).unshift(row);return;}
-    db().from('router_events').insert({router_id:rid,type:type,detail:text}).then(function(){},function(){});
+    db().from('router_events').insert({router_id:rid,kind:type,detail:text,actor:'admin'}).then(function(){},function(){});
   }
   function demoSeed(){
     if(RT.demo)return;var n=Date.now(),ag=agents();
-    function mk(i,name,st,on){return {id:'d'+i,name:name,kind:'huawei_ont',model:'HG8245H',serial:'48575443'+i+'A1B2',status:st,agent_id:st==='spare'?null:(ag[i]&&ag[i].id)||null,token:tok(),inform_interval:300,ssid:'SciFi '+name,last_seen:on?new Date(n-90000).toISOString():(on===false?new Date(n-5*3600e3).toISOString():null),uptime_s:on?864000:null,rx_power:on?-19.4:null,tx_power:on?2.2:null,temperature:on?44:null,voltage:on?3.29:null,bias:on?11.6:null,wifi_clients:on?7:null,speed_rx:on?2.4e6:null,speed_tx:on?4.1e5:null,bytes_rx:on?7.3e10:null,bytes_tx:on?9e9:null,wan_ip:on?'10.20.4.'+(20+i):null,firmware:on?'V5R019C10S115':null};}
+    function mk(i,name,st,on){return {id:'d'+i,name:name,kind:'huawei_ont',model:'HG8245H',serial:'48575443'+i+'A1B2',status:st,agent_id:st==='spare'?null:(ag[i]&&ag[i].id)||null,token:tok(),inform_interval:300,ssid:'SciFi '+name,last_seen:on?new Date(n-90000).toISOString():(on===false?new Date(n-5*3600e3).toISOString():null),uptime_s:on?864000:null,rx_power:on?-19.4:null,tx_power:on?2.2:null,temperature:on?44:null,voltage:on?3.29:null,bias:on?11.6:null,wifi_clients:on?7:null,speed_rx:on?2.4e6:null,speed_tx:on?4.1e5:null,bytes_rx:on?7.3e10:null,bytes_tx:on?9e9:null,wan_ip:on?'10.20.4.'+(20+i):null,firmware:on?'V5R019C10S115':null,telemetry:on?{devices_total:3,devices:[{name:'Phone-Mary',ip:'192.168.1.10',mac:'AA:BB:CC:00:00:01',via:'wifi',rssi:'-52'},{name:'Desktop',ip:'192.168.1.11',mac:'AA:BB:CC:00:00:02',via:'lan',rssi:null},{name:'',ip:'192.168.1.12',mac:'AA:BB:CC:00:00:03',via:'wifi',rssi:'-71'}]}:null};}
     RT.demo={routers:[mk(1,'Nyanchwa shop','active',true),mk(2,'Daraja Mbili','active',false),mk(3,'Spare ONT A','spare',null)],events:[],stats:[]};
   }
   async function load(){
@@ -8362,9 +8378,9 @@ function renderAttention(){
     var stats=[],events=[];
     if(isDemo){events=(RT.demo.events||[]).filter(function(e){return e.router_id===id;}).slice(0,12);}
     else{
-      var s=await db().from('router_stats').select('at,speed_rx,speed_tx,rx_power,wifi_clients').eq('router_id',id).order('at',{ascending:false}).limit(48);
+      var s=await db().from('router_stats').select('at,speed_rx,speed_tx,rx_power,clients').eq('router_id',id).order('at',{ascending:false}).limit(48);
       stats=(s.data||[]).reverse();
-      var e=await db().from('router_events').select('type,detail,created_at').eq('router_id',id).order('created_at',{ascending:false}).limit(12);
+      var e=await db().from('router_events').select('kind,detail,at').eq('router_id',id).order('at',{ascending:false}).limit(12);
       events=e.data||[];
     }
     if(silent&&!document.getElementById('m-rt').classList.contains('open')&&!document.getElementById('m-rt').classList.contains('active'))return;
@@ -8373,14 +8389,19 @@ function renderAttention(){
     b+='<div class="rt-sec">Live data</div><div class="rt-kv">'
       +kv('State',r.status!=='active'?({spare:'In stock',faulty:'Faulty',retired:'Retired'}[r.status]):o===null?'Not reported yet':o?'Online':'Offline',o===true?'good':o===false?'bad':'')
       +kv('Last report',ago(r.last_seen))+kv('Uptime',dur(r.uptime_s))
-      +kv('Wi-Fi users',r.wifi_clients==null?'–':r.wifi_clients)
+      +kv('Wi-Fi users',r.wifi_clients==null?'–':r.wifi_clients)+kv('All devices',(r.telemetry&&r.telemetry.devices_total!=null)?r.telemetry.devices_total:'–')
       +kv('Download speed',bps(r.speed_rx))+kv('Upload speed',bps(r.speed_tx))
       +kv('Total downloaded',bytes(r.bytes_rx))+kv('Total uploaded',bytes(r.bytes_tx))
       +kv('Fibre RX power',num(r.rx_power,2,' dBm'),rxQ(r.rx_power))+kv('Fibre TX power',num(r.tx_power,2,' dBm'))
       +kv('Temperature',num(r.temperature,1,' °C'))+kv('Voltage',num(r.voltage,2,' V'))+kv('Bias current',num(r.bias,1,' mA'))
       +kv('WAN IP',esc(r.wan_ip||'–'))+kv('Firmware',esc(r.firmware||'–'))+kv('Serial',esc(r.serial||'–'))+'</div>';
+    var tl=r.telemetry||{},dv=tl.devices||[];
+    if(tl.devices_total!=null||dv.length){
+      b+='<div class="rt-sec">Connected devices ('+(tl.devices_total!=null?tl.devices_total:dv.length)+')</div>';
+      b+=dv.length?'<div class="rt-dev">'+dv.map(function(d){return '<div class="rt-dv"><span class="rt-dvt">'+(d.via==='wifi'?'Wi-Fi':d.via==='lan'?'Cable':'Other')+'</span><div><b>'+esc(d.name||'Unnamed device')+'</b><small>'+esc(d.ip||'')+(d.mac?' &middot; '+esc(d.mac):'')+(d.rssi?' &middot; signal '+esc(d.rssi)+' dBm':'')+'</small></div></div>';}).join('')+'</div>':'<div class="rt-note">The router reports a count but no device names.</div>';
+    }
     if(r.rx_power!=null)b+='<div class="rt-note">Fibre RX power: a healthy GPON line reads about -8 to -27 dBm. Weaker than -27 means a dirty or bent fibre, or too long a run.</div>';
-    if(stats.length>1)b+='<div class="rt-sec">Recent trend</div>'+spark(stats.map(function(x){return x.speed_rx==null?null:x.speed_rx/1e6;}),'Download','Mbps')+spark(stats.map(function(x){return x.wifi_clients;}),'Wi-Fi users','users')+spark(stats.map(function(x){return x.rx_power;}),'Fibre RX power','dBm');
+    if(stats.length>1)b+='<div class="rt-sec">Recent trend</div>'+spark(stats.map(function(x){return x.speed_rx==null?null:x.speed_rx/1e6;}),'Download','Mbps')+spark(stats.map(function(x){return x.clients;}),'Wi-Fi users','users')+spark(stats.map(function(x){return x.rx_power;}),'Fibre RX power','dBm');
     b+='<div class="rt-sec">Details</div>'
       +'<div class="form-group"><label>Router name</label><input id="rd-name" maxlength="80" value="'+esc(r.name)+'"/></div>'
       +'<div class="form-group"><label>Owner</label><select id="rd-owner">'+ownerOpts(r.agent_id)+'</select></div>'
@@ -8394,7 +8415,7 @@ function renderAttention(){
       +(r.agent_id?'<button class="btn btn-secondary" onclick="rtReplace(\''+r.id+'\')">Replace with another router</button><button class="btn btn-secondary" onclick="rtTake(\''+r.id+'\')">Take back (owner moved)</button>':'<button class="btn btn-secondary" onclick="rtAssignPick(\''+r.id+'\')">Give to an owner</button>')
       +(r.status!=='faulty'?'<button class="btn btn-secondary" onclick="rtMark(\''+r.id+'\',\'faulty\')">Mark faulty</button>':'')
       +'<button class="btn btn-ghost" style="color:var(--danger)" onclick="rtDelete(\''+r.id+'\')">Delete</button></div>';
-    b+='<div class="rt-sec">History</div>'+(events.length?events.map(function(e){return '<div class="rt-ev"><time>'+ago(e.created_at)+'</time><span>'+esc(e.detail||e.type)+'</span></div>';}).join(''):'<div class="rt-note">Nothing yet.</div>');
+    b+='<div class="rt-sec">History</div>'+(events.length?events.map(function(e){return '<div class="rt-ev"><time>'+ago(e.at)+'</time><span>'+esc(e.detail||e.kind)+'</span></div>';}).join(''):'<div class="rt-note">Nothing yet.</div>');
     document.getElementById('rt-body').innerHTML=b;
     if(!silent)openM('m-rt');
   }
