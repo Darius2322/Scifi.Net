@@ -985,7 +985,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 15</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 16</a>
     </div>
   </div>
 </div>
@@ -1061,7 +1061,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 15</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 16</a>
     </div>
   </aside>
 
@@ -2692,7 +2692,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
       <div class="form-group"><label>Model (optional)</label><input id="ra-model" maxlength="60" placeholder="e.g. HG8245H"/></div>
       <div class="form-group"><label>Owner</label><select id="ra-owner"></select></div>
       <div class="form-group"><label>Wi-Fi name for this router (optional)</label><input id="ra-ssid" maxlength="32" placeholder="Leave empty to keep the name from your template"/></div>
-      <div class="form-group"><label>How often it reports in</label><select id="ra-int"><option value="300">Every 5 minutes (recommended)</option><option value="180">Every 3 minutes</option><option value="600">Every 10 minutes (saves usage)</option></select></div>
+      <div class="form-group"><label>How often it reports in</label><select id="ra-int"><option value="30">Every 30 seconds (near real time)</option><option value="60">Every minute</option><option value="300">Every 5 minutes</option><option value="180">Every 3 minutes</option><option value="600">Every 10 minutes (saves usage)</option></select></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn btn-ghost" onclick="closeM('m-rt-add')">Cancel</button><button class="btn btn-primary" onclick="rtAddSave()">Add router</button></div>
     </div>
   </div>
@@ -8409,7 +8409,7 @@ function renderAttention(){
       +'<div class="form-group"><label>Status</label><select id="rd-status">'+['active','spare','faulty','retired'].map(function(s){return '<option value="'+s+'"'+(r.status===s?' selected':'')+'>'+({active:'Active (with an owner)',spare:'In stock',faulty:'Faulty',retired:'Retired'}[s])+'</option>';}).join('')+'</select></div>'
       +'<div class="form-group"><label>Model</label><input id="rd-model" maxlength="60" value="'+esc(r.model||'')+'"/></div>'
       +'<div class="form-group"><label>Wi-Fi name (written into the config file)</label><input id="rd-ssid" maxlength="32" value="'+esc(r.ssid||'')+'"/></div>'
-      +'<div class="form-group"><label>Report interval</label><select id="rd-int">'+[[180,'Every 3 minutes'],[300,'Every 5 minutes'],[600,'Every 10 minutes'],[900,'Every 15 minutes']].map(function(x){return '<option value="'+x[0]+'"'+((r.inform_interval||300)==x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></div>'
+      +'<div class="form-group"><label>Report interval</label><select id="rd-int">'+[[30,'Every 30 seconds (near real time)'],[60,'Every minute'],[180,'Every 3 minutes'],[300,'Every 5 minutes'],[600,'Every 10 minutes'],[900,'Every 15 minutes']].map(function(x){return '<option value="'+x[0]+'"'+((r.inform_interval||300)==x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></div>'
       +(r.kind==='huawei_ont'?'<div class="form-group"><label>Base config file</label><select id="rd-tpl">'+tplOpts(r.template_id)+'</select></div>':'')
       +'<div class="form-group"><label>Notes</label><textarea id="rd-notes" maxlength="500">'+esc(r.notes||'')+'</textarea></div>'
       +'<div class="rt-act" style="margin-bottom:6px;"><button class="btn btn-primary" onclick="rtSave(\''+r.id+'\')">Save changes</button><button class="btn btn-secondary" onclick="rtCfg(\''+r.id+'\')">'+(r.kind==='mikrotik'?'Get MikroTik script':r.kind==='huawei_ont'?'Download config file':'Details')+'</button></div>';
@@ -8607,6 +8607,23 @@ function renderAttention(){
     return tag.replace(/(\/?>)$/,function(m){return ' '+name+'="'+xa(val)+'"'+m;});
   }
   function acsUrl(r){return SB_URL+'/functions/v1/acs/'+r.token;}
+  /* adds a second, routed connection used only for remote management, so the router can reach the server while the hotspot connection stays a bridge */
+  function addMgmtWan(xml){
+    if(/X_HW_SERVICELIST="[^"]*TR069/.test(xml))return xml;
+    var m=xml.match(/<WANIPConnectionInstance\b[^>]*\bInstanceID="1"[\s\S]*?<\/WANIPConnectionInstance>/);
+    if(!m)throw new Error('Could not find the internet connection in the template, so the management connection could not be added.');
+    var b=m[0];
+    b=b.replace(/<WANIPConnectionInstance\b[^>]*>/,function(t){
+      t=setAttr(t,'InstanceID','2');t=setAttr(t,'ConnectionType','IP_Routed');t=setAttr(t,'AddressingType','DHCP');t=setAttr(t,'NATEnabled','1');
+      t=setAttr(t,'X_HW_SERVICELIST','TR069');t=setAttr(t,'X_HW_TR069FLAG','1');t=setAttr(t,'X_HW_BindPhyPortInfo','');
+      t=setAttr(t,'X_HW_WanId','1');t=setAttr(t,'X_HW_MacId','2');t=setAttr(t,'X_HW_LanDhcpEnable','0');
+      t=setAttr(t,'X_HW_IPoEName','');t=setAttr(t,'X_HW_IPoEPassword','');t=setAttr(t,'X_HW_Tr069Invisible','0');
+      return t;});
+    xml=xml.replace(m[0],m[0]+'\n'+b);
+    xml=xml.replace(/(<WANConnectionDeviceInstance\b[^>]*\bWANIPConnectionNumberOfEntries=")1(")/,'$12$2');
+    xml=xml.replace(/(<WANIPConnection NumberOfInstances=")1(")/,'$12$2');
+    return xml;
+  }
   window.rtBuild=function(r,src){
     if(!src)throw new Error('Upload your base config file first (Config template button).');
     var xml=src;
@@ -8615,6 +8632,7 @@ function renderAttention(){
       t=setAttr(t,'EnableCWMP','1');t=setAttr(t,'URL',acsUrl(r));
       t=setAttr(t,'PeriodicInformEnable','1');t=setAttr(t,'PeriodicInformInterval',r.inform_interval||300);
       return t;});
+    xml=addMgmtWan(xml);
     if(r.ssid){
       var done=false;
       xml=xml.replace(/<WLANConfigurationInstance\b[^>]*\bInstanceID="1"[^>]*>/,function(t){done=true;return setAttr(t,'SSID',r.ssid);});
