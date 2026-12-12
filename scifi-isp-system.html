@@ -985,7 +985,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 17</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 18</a>
     </div>
   </div>
 </div>
@@ -1061,7 +1061,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 17</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 18</a>
     </div>
   </aside>
 
@@ -3712,7 +3712,8 @@ async function bootApp(){
     if(ib) ib.style.display='none';
   }
 }
-function subRT(){sbClient.channel('rt').on('postgres_changes',{event:'*',schema:'public',table:'vouchers'},()=>refreshAll()).on('postgres_changes',{event:'*',schema:'public',table:'agents'},()=>refreshAll()).on('postgres_changes',{event:'*',schema:'public',table:'communications'},()=>refreshAll()).subscribe();}
+var _rfT=null;function refreshSoon(){clearTimeout(_rfT);_rfT=setTimeout(function(){refreshAll();},700);}
+function subRT(){sbClient.channel('rt').on('postgres_changes',{event:'*',schema:'public',table:'vouchers'},()=>refreshSoon()).on('postgres_changes',{event:'*',schema:'public',table:'agents'},()=>refreshSoon()).on('postgres_changes',{event:'*',schema:'public',table:'communications'},()=>refreshSoon()).subscribe();}
 
 /* ════════════════════════ REFRESH ═══════════════════════════ */
 window.topRefresh=async function(){
@@ -3722,14 +3723,12 @@ window.topRefresh=async function(){
     if(!isDemo)await refreshAll();
     if(typeof rtLoad==='function')await rtLoad();
     if(typeof renderRoutersPage==='function'){try{renderRoutersPage();}catch(e){}}
-    toast('Refreshed','success');
   }catch(e){toast('Could not refresh: '+(e.message||e),'error');}
   finally{if(s)s.classList.remove('rf-spin');if(b)delete b.dataset.busy;}
 };
 async function refreshAll(){
-  S.agents=await dbGet('agents');S.vouchers=await dbGet('vouchers');S.comms=await dbGet('communications');
-  S.pppoe=await dbGet('pppoe_customers');S.randomSends=await dbGet('random_sends');
-  S.installs=await dbGet('installation_requests');
+  var _r=await Promise.all([dbGet('agents'),dbGet('vouchers'),dbGet('communications'),dbGet('pppoe_customers'),dbGet('random_sends'),dbGet('installation_requests')]);
+  S.agents=_r[0];S.vouchers=_r[1];S.comms=_r[2];S.pppoe=_r[3];S.randomSends=_r[4];S.installs=_r[5];
   renderDash();renderAgents();renderVouchers();renderTrk();renderCmLog();renderReports();
   renderFaulty();
   updateBadges();popFilters();initDist();initCmAg();
@@ -8642,7 +8641,7 @@ function renderAttention(){
     if(!/<ManagementServer\b[^>]*>/.test(xml))throw new Error('Template has no ManagementServer section.');
     xml=xml.replace(/<ManagementServer\b[^>]*>/,function(t){
       t=setAttr(t,'EnableCWMP','1');t=setAttr(t,'URL',acsUrl(r));
-      t=setAttr(t,'PeriodicInformEnable','1');t=setAttr(t,'PeriodicInformInterval',r.inform_interval||300);
+      t=setAttr(t,'Username','scifi');t=setAttr(t,'ConnectionRequestUsername','scifi');t=setAttr(t,'PeriodicInformEnable','1');t=setAttr(t,'PeriodicInformInterval',r.inform_interval||300);
       return t;});
     xml=addMgmtWan(xml);
     if(r.ssid){
