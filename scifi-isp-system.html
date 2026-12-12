@@ -985,7 +985,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 12</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 13</a>
     </div>
   </div>
 </div>
@@ -1061,7 +1061,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 12</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 13</a>
     </div>
   </aside>
 
@@ -2688,6 +2688,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
     <div class="modal-body">
       <div class="form-group"><label>Router name</label><input id="ra-name" maxlength="80" placeholder="e.g. Nyanchwa shop router"/></div>
       <div class="form-group"><label>Type</label><select id="ra-kind"><option value="huawei_ont">Huawei ONT (uses a config file)</option><option value="mikrotik">MikroTik (uses a script)</option><option value="other">Other (manual, no live data)</option></select></div>
+      <div class="form-group"><label>Base config file (for Huawei ONT)</label><select id="ra-tpl"></select></div>
       <div class="form-group"><label>Model (optional)</label><input id="ra-model" maxlength="60" placeholder="e.g. HG8245H"/></div>
       <div class="form-group"><label>Owner</label><select id="ra-owner"></select></div>
       <div class="form-group"><label>Wi-Fi name for this router (optional)</label><input id="ra-ssid" maxlength="32" placeholder="Leave empty to keep the name from your template"/></div>
@@ -8286,7 +8287,7 @@ function renderAttention(){
 
 /* ===== Routers fleet (Huawei ONT config file / MikroTik / other) ===== */
 (function(){
-  var RT={rows:[],tpl:null,q:'',f:'all',timer:null,cur:null,demo:null};
+  var RT={rows:[],tpls:[],xmlc:{},tpl:null,q:'',f:'all',timer:null,cur:null,demo:null};
   var KINDS={huawei_ont:'Huawei ONT',mikrotik:'MikroTik',other:'Other'};
   function esc(s){return rqEsc(s==null?'':String(s));}
   function db(){return sbClient;}
@@ -8316,12 +8317,12 @@ function renderAttention(){
     RT.demo={routers:[mk(1,'Nyanchwa shop','active',true),mk(2,'Daraja Mbili','active',false),mk(3,'Spare ONT A','spare',null)],events:[],stats:[]};
   }
   async function load(){
-    if(isDemo){demoSeed();RT.rows=RT.demo.routers;}
+    if(isDemo){demoSeed();RT.rows=RT.demo.routers;RT.tpls=(RT.demoTpls||[]).map(function(x){return {id:x.id,name:x.name,updated_at:x.updated_at,is_default:x.is_default};});}
     else{
       var r=await db().from('routers').select('*').order('created_at',{ascending:false});
       if(r.error){RT.err=r.error.message;RT.rows=[];}else{RT.err=null;RT.rows=r.data||[];}
-      var t=await db().from('router_templates').select('name,xml,updated_at').eq('id',1).maybeSingle();
-      RT.tpl=t&&t.data||null;
+      var t=await db().from('router_templates').select('id,name,updated_at,is_default').order('id');
+      RT.tpls=t.data||[];
     }
     S.routersFleet=RT.rows;
     render();
@@ -8409,6 +8410,7 @@ function renderAttention(){
       +'<div class="form-group"><label>Model</label><input id="rd-model" maxlength="60" value="'+esc(r.model||'')+'"/></div>'
       +'<div class="form-group"><label>Wi-Fi name (written into the config file)</label><input id="rd-ssid" maxlength="32" value="'+esc(r.ssid||'')+'"/></div>'
       +'<div class="form-group"><label>Report interval</label><select id="rd-int">'+[[180,'Every 3 minutes'],[300,'Every 5 minutes'],[600,'Every 10 minutes'],[900,'Every 15 minutes']].map(function(x){return '<option value="'+x[0]+'"'+((r.inform_interval||300)==x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></div>'
+      +(r.kind==='huawei_ont'?'<div class="form-group"><label>Base config file</label><select id="rd-tpl">'+tplOpts(r.template_id)+'</select></div>':'')
       +'<div class="form-group"><label>Notes</label><textarea id="rd-notes" maxlength="500">'+esc(r.notes||'')+'</textarea></div>'
       +'<div class="rt-act" style="margin-bottom:6px;"><button class="btn btn-primary" onclick="rtSave(\''+r.id+'\')">Save changes</button><button class="btn btn-secondary" onclick="rtCfg(\''+r.id+'\')">'+(r.kind==='mikrotik'?'Get MikroTik script':r.kind==='huawei_ont'?'Download config file':'Details')+'</button></div>';
     b+='<div class="rt-sec">Change owner or swap</div><div class="rt-act">'
@@ -8434,7 +8436,7 @@ function renderAttention(){
     var name=document.getElementById('rd-name').value.trim();if(!name){toast('Give the router a name','error');return;}
     var ow=document.getElementById('rd-owner').value||null,st=document.getElementById('rd-status').value;
     if(ow&&st==='spare')st='active';if(!ow&&st==='active')st='spare';
-    var p={name:name,agent_id:ow,status:st,model:document.getElementById('rd-model').value.trim()||null,ssid:document.getElementById('rd-ssid').value.trim()||null,inform_interval:+document.getElementById('rd-int').value,notes:document.getElementById('rd-notes').value.trim()||null};
+    var p={name:name,agent_id:ow,status:st,model:document.getElementById('rd-model').value.trim()||null,ssid:document.getElementById('rd-ssid').value.trim()||null,inform_interval:+document.getElementById('rd-int').value,template_id:(document.getElementById('rd-tpl')?(+document.getElementById('rd-tpl').value||null):r.template_id||null),notes:document.getElementById('rd-notes').value.trim()||null};
     if(ow!==r.agent_id){p.assigned_at=ow?new Date().toISOString():null;}
     try{
       await patch(id,p);
@@ -8496,13 +8498,13 @@ function renderAttention(){
   /* ---------- add ---------- */
   window.rtAddOpen=function(pre){
     document.getElementById('ra-name').value='';document.getElementById('ra-model').value='';document.getElementById('ra-ssid').value='';
-    document.getElementById('ra-owner').innerHTML=ownerOpts(pre||null);
+    document.getElementById('ra-owner').innerHTML=ownerOpts(pre||null);document.getElementById('ra-tpl').innerHTML=tplOpts(null);var nm=document.getElementById('ra-ssid');if(nm&&!nm.value)nm.value='SCIFI HOTSPOT '+(RT.rows.length+1);
     openM('m-rt-add');
   };
   window.rtAddSave=async function(){
     var name=document.getElementById('ra-name').value.trim();if(!name){toast('Give the router a name','error');return;}
     var ow=document.getElementById('ra-owner').value||null,a=ow&&agent(ow);
-    var row={name:name,kind:document.getElementById('ra-kind').value,model:document.getElementById('ra-model').value.trim()||null,agent_id:ow,status:ow?'active':'spare',ssid:document.getElementById('ra-ssid').value.trim()||null,inform_interval:+document.getElementById('ra-int').value,assigned_at:ow?new Date().toISOString():null};
+    var row={name:name,kind:document.getElementById('ra-kind').value,model:document.getElementById('ra-model').value.trim()||null,agent_id:ow,status:ow?'active':'spare',ssid:document.getElementById('ra-ssid').value.trim()||null,inform_interval:+document.getElementById('ra-int').value,template_id:+document.getElementById('ra-tpl').value||null,assigned_at:ow?new Date().toISOString():null};
     try{
       var created;
       if(isDemo){created=Object.assign({id:uid(),token:tok(),created_at:new Date().toISOString()},row);demoSeed();RT.demo.routers.unshift(created);RT.rows=RT.demo.routers;}
@@ -8515,27 +8517,66 @@ function renderAttention(){
       if(created.kind!=='other')rtCfg(created.id);
     }catch(e){fail(e);}
   };
-  /* ---------- template ---------- */
+  /* ---------- template library ---------- */
+  function defTpl(){return RT.tpls.filter(function(t){return t.is_default;})[0]||RT.tpls[0]||null;}
+  function tplFor(r){var id=r.template_id,t=id&&RT.tpls.filter(function(x){return x.id===id;})[0];return t||defTpl();}
+  function tplOpts(sel){var d=defTpl();return '<option value="">'+(d?'Default: '+esc(d.name):'No base file uploaded yet')+'</option>'+RT.tpls.map(function(t){return '<option value="'+t.id+'"'+(t.id===sel?' selected':'')+'>'+esc(t.name)+'</option>';}).join('');}
+  async function getXml(id){
+    if(RT.xmlc[id])return RT.xmlc[id];
+    if(isDemo){var x=(RT.demoTpls||[]).filter(function(t){return t.id===id;})[0];return x?x.xml:null;}
+    var r=await db().from('router_templates').select('xml').eq('id',id).maybeSingle();
+    if(r.error)throw new Error(r.error.message);
+    if(r.data&&r.data.xml)RT.xmlc[id]=r.data.xml;
+    return r.data&&r.data.xml||null;
+  }
   window.rtTplOpen=function(){
-    var t=RT.tpl,warn='';
-    if(t&&t.xml&&!/X_HW_SERVICELIST="[^"]*TR069/i.test(t.xml))warn='<div class="rt-note warn"><b>Heads up:</b> this template has no management (TR069) connection. A bridged-only ONT may not be able to reach this system. Test with one spare router first. If it stays grey after 15 minutes, see the Guide, Option B, "Fallback".</div>';
+    var rows=RT.tpls.map(function(t){return '<div class="rt-rep-row" style="cursor:default;"><span style="flex:1;min-width:0;"><b>'+esc(t.name)+'</b>'+(t.is_default?' <span class="rt-tag">Default</span>':'')+'<br><small style="color:var(--muted)">Saved '+ago(t.updated_at)+'</small></span>'+(t.is_default?'':'<button class="btn btn-secondary btn-sm" onclick="rtTplDefault('+t.id+')">Make default</button>')+'<button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="rtTplDel('+t.id+')">Delete</button></div>';}).join('');
     document.getElementById('tpl-body').innerHTML=
-      '<p style="font-size:13px;margin-bottom:10px;">Upload the config file you normally use (for example <b>SCIFI_Hot_1.xml</b>) once. Every router file is made from it. Only the management settings and, if you set one, the Wi-Fi name are changed. Everything else stays exactly as you have it.</p>'
-      +(t?'<div class="rt-note"><b>Current template:</b> '+esc(t.name||'config.xml')+'<br>Saved '+ago(t.updated_at)+'.</div>':'<div class="rt-note warn">No template uploaded yet.</div>')+warn
-      +'<div class="form-group"><input type="file" id="tpl-file" accept=".xml,text/xml"/></div>'
-      +'<div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM(\'m-rt-tpl\')">Close</button><button class="btn btn-primary" onclick="rtTplSave()">Upload template</button></div>';
+      '<p style="font-size:13px;margin-bottom:10px;">Upload the config files you use (for example <b>SCIFI_Hot_2.xml</b>). Each router file is made from one of them. Only the management link, how often it reports and, if you set one, the Wi-Fi name are changed. You can upload several. Choose which one a router uses when you add it. Uploading a file with the same name replaces it.</p>'
+      +(rows?'<div style="margin-bottom:12px;">'+rows+'</div>':'<div class="rt-note warn">No base file uploaded yet.</div>')
+      +'<div class="form-group"><input type="file" id="tpl-file" accept=".xml,text/xml" multiple/></div>'
+      +'<div class="rt-act" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM(\'m-rt-tpl\')">Close</button><button class="btn btn-primary" onclick="rtTplSave()">Upload</button></div>';
     openM('m-rt-tpl');
   };
   window.rtTplSave=async function(){
-    var f=document.getElementById('tpl-file').files[0];if(!f){toast('Choose the config file first','error');return;}
-    if(f.size>3e6){toast('That file is too big for a router config','error');return;}
-    var xml=await f.text();
-    if(!/<ManagementServer\b/.test(xml)){toast('This does not look like a Huawei ONT config. No ManagementServer section found.','error');return;}
+    var files=Array.prototype.slice.call(document.getElementById('tpl-file').files||[]);if(!files.length){toast('Choose the config file first','error');return;}
+    var ok=0,msgs=[];
+    for(var k=0;k<files.length;k++){
+      var f=files[k];
+      try{
+        if(f.size>3e6)throw new Error(f.name+' is too big for a router config');
+        var xml=await f.text();
+        if(!/<ManagementServer\b/.test(xml))throw new Error(f.name+' does not look like a Huawei ONT config (no ManagementServer section)');
+        var d=new DOMParser().parseFromString(xml,'application/xml');if(d.querySelector('parsererror'))throw new Error(f.name+' is not valid XML');
+        var ex=RT.tpls.filter(function(t){return t.name===f.name;})[0],now=new Date().toISOString();
+        if(isDemo){RT.demoTpls=RT.demoTpls||[];if(ex){Object.assign(RT.demoTpls.filter(function(t){return t.id===ex.id;})[0],{xml:xml,updated_at:now});}else RT.demoTpls.push({id:RT.demoTpls.length+1,name:f.name,xml:xml,updated_at:now,is_default:!RT.demoTpls.length});}
+        else{
+          var r=ex?await db().from('router_templates').update({xml:xml,updated_at:now}).eq('id',ex.id):await db().from('router_templates').insert({name:f.name,xml:xml,updated_at:now,is_default:!RT.tpls.length&&k===0});
+          if(r.error)throw new Error(r.error.message);
+          if(ex)delete RT.xmlc[ex.id];
+        }
+        ok++;
+        if(!ex)RT.tpls.push({id:-k-1,name:f.name,is_default:false});
+      }catch(e){msgs.push(e.message);}
+    }
+    await load();rtTplOpen();
+    if(ok)toast(ok+' file'+(ok===1?'':'s')+' saved','success');
+    if(msgs.length)toast(esc(msgs[0]),'error');
+  };
+  window.rtTplDefault=async function(id){
     try{
-      var d=new DOMParser().parseFromString(xml,'application/xml');if(d.querySelector('parsererror'))throw new Error('The file is not valid XML');
-      if(isDemo){RT.tpl={name:f.name,xml:xml,updated_at:new Date().toISOString()};}
-      else{var r=await db().from('router_templates').upsert({id:1,name:f.name,xml:xml,updated_at:new Date().toISOString()});if(r.error)throw new Error(r.error.message);RT.tpl={name:f.name,xml:xml,updated_at:new Date().toISOString()};}
-      toast('Template saved','success');rtTplOpen();
+      if(isDemo)(RT.demoTpls||[]).forEach(function(t){t.is_default=t.id===id;});
+      else{var a=await db().from('router_templates').update({is_default:false}).neq('id',id);if(a.error)throw new Error(a.error.message);var b=await db().from('router_templates').update({is_default:true}).eq('id',id);if(b.error)throw new Error(b.error.message);}
+      await load();rtTplOpen();
+    }catch(e){fail(e);}
+  };
+  window.rtTplDel=async function(id){
+    var n=RT.rows.filter(function(r){return r.template_id===id;}).length;
+    if(!confirm('Delete this base file?'+(n?' '+n+' router(s) use it and will fall back to the default.':'')))return;
+    try{
+      if(isDemo)RT.demoTpls=(RT.demoTpls||[]).filter(function(t){return t.id!==id;});
+      else{var r=await db().from('router_templates').delete().eq('id',id);if(r.error)throw new Error(r.error.message);}
+      delete RT.xmlc[id];await load();rtTplOpen();
     }catch(e){fail(e);}
   };
   /* ---------- config generator ---------- */
@@ -8546,9 +8587,9 @@ function renderAttention(){
     return tag.replace(/(\/?>)$/,function(m){return ' '+name+'="'+xa(val)+'"'+m;});
   }
   function acsUrl(r){return SB_URL+'/functions/v1/acs/'+r.token;}
-  window.rtBuild=function(r){
-    if(!RT.tpl||!RT.tpl.xml)throw new Error('Upload your config template first (Config template button).');
-    var xml=RT.tpl.xml;
+  window.rtBuild=function(r,src){
+    if(!src)throw new Error('Upload your base config file first (Config template button).');
+    var xml=src;
     if(!/<ManagementServer\b[^>]*>/.test(xml))throw new Error('Template has no ManagementServer section.');
     xml=xml.replace(/<ManagementServer\b[^>]*>/,function(t){
       t=setAttr(t,'EnableCWMP','1');t=setAttr(t,'URL',acsUrl(r));
@@ -8562,7 +8603,7 @@ function renderAttention(){
     var d=new DOMParser().parseFromString(xml,'application/xml');if(d.querySelector('parsererror'))throw new Error('Generated file is not valid XML. Nothing was downloaded.');
     return xml;
   };
-  window.rtCfg=function(id){
+  window.rtCfg=async function(id){
     var r=RT.rows.filter(function(x){return x.id===id;})[0];if(!r)return;
     var body='';
     document.getElementById('cfg-title').textContent=r.name;
@@ -8573,18 +8614,18 @@ function renderAttention(){
     }
     if(r.kind==='other'){document.getElementById('cfg-body').innerHTML='<div class="rt-note">This router type has no live data. You can still keep its name, owner and notes here.</div>';openM('m-rt-cfg');return;}
     var err='',xml='';
-    try{xml=rtBuild(r);}catch(e){err=e.message;}
+    try{var tp=tplFor(r);xml=rtBuild(r,tp?await getXml(tp.id):null);}catch(e){err=e.message;}
     if(err){document.getElementById('cfg-body').innerHTML='<div class="rt-note warn">'+esc(err)+'</div><div class="rt-act"><button class="btn btn-primary" onclick="closeM(\'m-rt-cfg\');rtTplOpen()">Open config template</button></div>';openM('m-rt-cfg');return;}
     var fn='SCIFI_'+r.name.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'')+'.xml';
-    body='<div class="rt-note">Ready: <b>'+esc(fn)+'</b><br>Your settings are kept as they are. Only the management address'+(r.ssid?' and the Wi-Fi name "'+esc(r.ssid)+'"':'')+' are set for this router. It will report every '+Math.round((r.inform_interval||300)/60)+' minutes.</div>'
+    body='<div class="rt-note">Ready: <b>'+esc(fn)+'</b><br>Made from <b>'+esc(tp.name)+'</b>. Your settings are kept as they are. Only the management address'+(r.ssid?' and the Wi-Fi name "'+esc(r.ssid)+'"':'')+' are set for this router. It will report every '+Math.round((r.inform_interval||300)/60)+' minutes.</div>'
       +'<div class="rt-act"><button class="btn btn-primary" onclick="rtDl(\''+r.id+'\')">'+ico('download')+' Download file</button></div>'
       +'<div class="rt-sec">Then</div><p style="font-size:13px;line-height:1.6;">Open the router\'s web page, go to <b>Maintenance, Configuration file</b> (or <b>System tools, Config file</b>), choose this file, upload and let the router restart. It should turn green here within about '+Math.round((r.inform_interval||300)/60*2)+' to 15 minutes.</p>';
     document.getElementById('cfg-body').innerHTML=body;openM('m-rt-cfg');
   };
-  window.rtDl=function(id){
+  window.rtDl=async function(id){
     var r=RT.rows.filter(function(x){return x.id===id;})[0];
     try{
-      var xml=rtBuild(r),fn='SCIFI_'+r.name.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'')+'.xml';
+      var tp=tplFor(r),xml=rtBuild(r,tp?await getXml(tp.id):null),fn='SCIFI_'+r.name.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'')+'.xml';
       var b=new Blob([xml],{type:'application/xml'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
       ev(id,'config_downloaded','Config file downloaded ('+fn+')');toast('Downloaded '+esc(fn),'success');
     }catch(e){fail(e);}

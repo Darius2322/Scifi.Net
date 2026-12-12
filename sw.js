@@ -12,7 +12,7 @@
    next full reload either way, since fetches are network-first.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v13';
 const CACHE_NAME = 'scifi-isp-' + CACHE_VERSION;
 const APP_SHELL = ['./', './scifi-isp-system.html'];
 
