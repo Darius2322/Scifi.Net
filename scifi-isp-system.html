@@ -985,7 +985,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 18</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 19</a>
     </div>
   </div>
 </div>
@@ -1061,7 +1061,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 18</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 19</a>
     </div>
   </aside>
 
@@ -2816,7 +2816,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
 <div class="modal-overlay" id="m-send-voucher">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title"><svg class=i><use href=#i-send></use></svg> Send Voucher to Agent</div>
+      <div class="modal-title" id="sv-title"><svg class=i><use href=#i-send></use></svg> Send Voucher to Agent</div>
       <button class="modal-close" onclick="closeM('m-send-voucher')"><svg class=i><use href=#i-x></use></svg></button>
     </div>
     <div class="modal-body">
@@ -2826,6 +2826,17 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div style="font-size:10px;color:var(--muted);letter-spacing:.1em;margin-bottom:6px;">Voucher</div>
         <div class="code" id="sv-vc-code" style="font-size:15px;letter-spacing:.1em;"></div>
         <div id="sv-vc-info" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+      </div>
+      <input type="hidden" id="sv-mode" value="agent"/>
+      <div class="form-row" id="sv-mode-row" style="margin-bottom:12px;">
+        <div class="sel-card selected" id="sv-m-agent" onclick="svSetMode('agent')" style="flex:1;justify-content:center;font-size:12px;padding:9px;"><svg class=i><use href=#i-user></use></svg> An agent</div>
+        <div class="sel-card" id="sv-m-other" onclick="svSetMode('other')" style="flex:1;justify-content:center;font-size:12px;padding:9px;"><svg class=i><use href=#i-contact></use></svg> Someone else</div>
+      </div>
+      <div id="sv-other-row" style="display:none;">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Name (optional)</label><input class="form-control" id="sv-o-name" placeholder="e.g. Mama Brenda" oninput="svRefreshMsg()"/></div>
+          <div class="form-group"><label class="form-label">Phone number *</label><input class="form-control" id="sv-o-phone" inputmode="tel" placeholder="e.g. 0712 345 678"/></div>
+        </div>
       </div>
       <div class="form-group" id="sv-agent-row">
         <label class="form-label">Select Agent *</label>
@@ -3643,7 +3654,14 @@ function uid(){
   });
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function calcExp(sentAt,days){if(!sentAt||!days)return null;const d=new Date(sentAt);d.setDate(d.getDate()+parseInt(days));return d.toISOString();}
+function calcExp(sentAt,days){if(!sentAt||!days)return null;var n=parseFloat(days);if(!(n>0))return null;return new Date(new Date(sentAt).getTime()+Math.round(n*864e5)).toISOString();}
+/* how long a voucher lasts: its saved days, else read it from the duration text (e.g. "30 Days", "24 Hours"), else 7 */
+function vDays(v){
+  if(!v)return 7;var n=parseFloat(v.duration_days);if(n>0)return n;
+  var m=String(v.duration||'').match(/(\d+(?:\.\d+)?)\s*(hour|hr|h|day|d|week|w|month|m)/i);
+  if(m){var x=parseFloat(m[1]),u=m[2].toLowerCase();return u[0]==='h'?x/24:u[0]==='w'?x*7:u[0]==='m'?x*30:x;}
+  return 7;
+}
 function fD(iso){if(!iso)return'&#8212;';return new Date(iso).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
 function fDT(iso){if(!iso)return'&#8212;';return new Date(iso).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
 function expBadge(exp){if(!exp)return'';const d=(new Date(exp)-new Date())/(864e5);if(d<0)return'<span class="eb eb-exp">Expired</span>';if(d<3)return`<span class="eb eb-warn"><svg class=i><use href=#i-alert></use></svg> ${Math.ceil(d)}d left</span>`;return`<span class="eb eb-ok"><svg class=i><use href=#i-check></use></svg> ${Math.ceil(d)}d left</span>`;}
@@ -4236,7 +4254,9 @@ function togVC(id,cb){if(cb.checked)selV.add(id);else selV.delete(id);updateVCSe
 function selAllV(cb){document.querySelectorAll('.vcb').forEach(b=>{b.checked=cb.checked;if(cb.checked)selV.add(b.value);else selV.delete(b.value);});updateVCSelectionBar();}
 
 function daysToText(d){
-  d=parseInt(d)||7;
+  d=parseFloat(d)||7;
+  if(d<1)return Math.round(d*24)+' Hours';
+  d=Math.round(d);
   if(d===1)  return '24 Hours';
   if(d===3)  return '3 Days';
   if(d===7)  return '7 Days';
@@ -4307,7 +4327,7 @@ function setSVMethod(m){
 function svBuildMsg(agent,voucher){
   if(!agent||!voucher) return '';
   const now=new Date();
-  const days=parseInt(voucher.duration_days)||7;
+  const days=vDays(voucher);
   const exp=calcExp(now.toISOString(),days);
   return DTPL
     .replace(/{AGENT_NAME}/g,(agent.full_name&&agent.full_name.trim())||'Agent')
@@ -4319,13 +4339,25 @@ function svBuildMsg(agent,voucher){
     .replace(/{SUPPORT_CONTACT}/g,SUPPORT);
 }
 
+function svRecipient(){
+  var vm=document.getElementById('sv-mode');
+  if(vm&&vm.value==='other'){var nm=(document.getElementById('sv-o-name').value||'').trim();return {other:true,full_name:nm||'Customer',phone:(document.getElementById('sv-o-phone').value||'').trim()};}
+  var aid=document.getElementById('sv-agent-id').value;return S.agents.find(a=>a.id===aid)||null;
+}
+function svSetMode(m){
+  document.getElementById('sv-mode').value=m;
+  document.getElementById('sv-m-agent').classList.toggle('selected',m==='agent');
+  document.getElementById('sv-m-other').classList.toggle('selected',m==='other');
+  document.getElementById('sv-agent-row').style.display=m==='agent'?'block':'none';
+  document.getElementById('sv-other-row').style.display=m==='other'?'block':'none';
+  svRefreshMsg();
+}
 function svRefreshMsg(){
   const vid=document.getElementById('sv-voucher-id').value;
-  const aid=document.getElementById('sv-agent-id').value;
-  const agent=S.agents.find(a=>a.id===aid);
+  const agent=svRecipient();
   const voucher=S.vouchers.find(v=>v.id===vid);
   const msgEl=document.getElementById('sv-msg');
-  if(msgEl) msgEl.value=svBuildMsg(agent,voucher);
+  if(msgEl) msgEl.value=(agent&&voucher)?svBuildMsg(agent,voucher):'';
 }
 
 function svAgentChanged(){
@@ -4348,10 +4380,14 @@ function svVoucherChanged(){
 }
 
 // Open from Vouchers page (voucher known, pick agent)
-function openSendToAgent(voucherId){
+let _svResend=false;
+function openSendToAgent(voucherId,resend){
   const v=S.vouchers.find(x=>x.id===voucherId);
   if(!v){toast('Voucher not found','error');return;}
-  if(v.status!=='available'){toast('Only available vouchers can be sent','warning');return;}
+  _svResend=!!resend;
+  if(!(v.status==='available'||(resend&&(v.status==='sent'||v.status==='expired')))){toast('Only unused vouchers can be sent','warning');return;}
+  document.getElementById('sv-title').innerHTML='<svg class=i><use href=#i-send></use></svg> '+(resend?'Resend voucher — choose who gets it':'Send Voucher');
+  document.getElementById('sv-mode-row').style.display='flex';svSetMode('agent');document.getElementById('sv-o-name').value='';document.getElementById('sv-o-phone').value='';
   document.getElementById('sv-voucher-id').value=voucherId;
   document.getElementById('sv-agent-id').value='';
   _svMethod='whatsapp';
@@ -4378,34 +4414,40 @@ function openSendToAgent(voucherId){
 
 async function svSend(){
   const vid=document.getElementById('sv-voucher-id').value;
+  const other=document.getElementById('sv-mode').value==='other';
   const aid=document.getElementById('sv-agent-id').value;
   if(!vid){toast('Select a voucher','warning');return;}
-  if(!aid){toast('Select an agent','warning');return;}
-  const agent=S.agents.find(a=>a.id===aid);
   const voucher=S.vouchers.find(v=>v.id===vid);
-  if(!agent||!voucher){toast('Agent or voucher not found','error');return;}
-  if(voucher.status!=='available'){toast('Voucher is no longer available','error');return;}
-
-  const msg=document.getElementById('sv-msg').value.trim()||svBuildMsg(agent,voucher);
+  const agent=other?null:S.agents.find(a=>a.id===aid);
+  const oName=(document.getElementById('sv-o-name').value||'').trim();
+  const oPhone=(document.getElementById('sv-o-phone').value||'').trim();
+  if(other){ if(oPhone.replace(/\D/g,'').length<9){toast('Enter a valid phone number','warning');return;} }
+  else if(!aid){toast('Select an agent','warning');return;}
+  if(!voucher||(!other&&!agent)){toast('Agent or voucher not found','error');return;}
+  if(!(voucher.status==='available'||(_svResend&&(voucher.status==='sent'||voucher.status==='expired')))){toast('Voucher is no longer available','error');return;}
+  const rcpt=other?{full_name:oName||'Customer'}:agent;
+  const msg=document.getElementById('sv-msg').value.trim()||svBuildMsg(rcpt,voucher);
+  /* the clock starts now, at this send, every time */
   const now=new Date().toISOString();
-  const exp=calcExp(now,voucher.duration_days||7);
-  const waNum=(agent.whatsapp_number||agent.phone||'').replace(/\D/g,'');
-
+  const exp=calcExp(now,vDays(voucher));
+  const phone=other?kePhone(oPhone):(agent.whatsapp_number||agent.phone);
   try{
-    // Update voucher
-    await dbUpd('vouchers',vid,{status:'sent',assigned_agent_id:aid,sent_at:now,expires_at:exp});
-    // Log communication
-    await dbIns('communications',{id:uid(),agent_id:aid,message_type:'voucher',delivery_method:_svMethod,message_content:msg,status:'delivered',sent_at:now});
-    addNotif('<svg class=i><use href=#i-ticket></use></svg> Voucher '+voucher.voucher_code+' sent to '+agent.full_name,'voucher');
-    // Deliver
+    await dbUpd('vouchers',vid,{status:'sent',assigned_agent_id:other?null:aid,sent_at:now,expires_at:exp});
+    if(other){
+      const rsRow={id:uid(),customer_name:oName||null,phone:phone,voucher_code:voucher.voucher_code,reason:_svResend?'Resent':'Sent from Vouchers',source:'walkin',delivery_method:_svMethod,notes:null,sent_at:now};
+      try{ await dbIns('random_sends',rsRow); }catch(e2){ console.warn('random_sends insert failed:',e2); S.randomSends.unshift(rsRow); }
+    } else {
+      await dbIns('communications',{id:uid(),agent_id:aid,message_type:'voucher',delivery_method:_svMethod,message_content:msg,status:'delivered',sent_at:now});
+    }
+    addNotif('<svg class=i><use href=#i-ticket></use></svg> Voucher '+voucher.voucher_code+(_svResend?' resent to ':' sent to ')+rcpt.full_name,'voucher');
     if(_svMethod==='whatsapp'){
-      try{ await sendWhatsApp(agent.whatsapp_number||agent.phone, msg, 0); }
+      try{ await sendWhatsApp(phone, msg, 0); }
       catch(e){ toast('Message send error: '+e.message,'warning'); }
     } else if(_svMethod==='sms'){
-      try{ await sendSMS(agent.phone||agent.whatsapp_number, msg, 0); }
+      try{ await sendSMS(other?phone:(agent.phone||agent.whatsapp_number), msg, 0); }
       catch(e){ toast('SMS error: '+e.message,'warning'); }
     }
-    toast('Voucher sent to '+agent.full_name+'!','success');
+    toast('Voucher '+(_svResend?'resent':'sent')+' to '+rcpt.full_name+'!','success');
     closeM('m-send-voucher');
     await refreshAll();
   }catch(e){
@@ -4879,7 +4921,8 @@ function reassignVoucher(idx, voucherId){
 }
 
 function dStep(n){
-  if(n===2&&!distCount()){toast(_distMode==='other'?'Add at least one person to send to':'Select at least one agent','warning');return;}
+  if(n===2&&_distMode==='other'){var _p=document.getElementById('do-phone');if(_p&&_p.value.trim()&&!addDistOtherRow(document.getElementById('do-name').value,_p.value)){return;}if(_p&&_p.value.trim()){document.getElementById('do-name').value='';_p.value='';renderDistOthers();}}
+  if(n===2&&!distCount()){toast(_distMode==='other'?'Type a phone number or pick a contact to send to':'Select at least one agent','warning');return;}
   var avail=S.vouchers.filter(v=>v.status==='available');
   if(n===2){
     if(avail.length<distCount()){
@@ -4918,7 +4961,7 @@ async function dSend(){
     var o=asgn.otherId?DS.others.find(x=>x.id===asgn.otherId):null;
     if(!v||(!a&&!o)) continue;
     if(o){
-      var oExp=calcExp(now,v.duration_days||7);
+      var oExp=calcExp(now,vDays(v));
       var oMsg=tpl
         .replace(/{VOUCHER_CODE}/g,v.voucher_code)
         .replace(/{DURATION}/g,v.duration||(v.duration_days+'d'))
@@ -4941,7 +4984,7 @@ async function dSend(){
       continue;
     }
 
-    var exp=calcExp(now,v.duration_days||7);
+    var exp=calcExp(now,vDays(v));
     var expDate=fD(exp);
     var expTime=exp?new Date(exp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'—';
 
@@ -5012,7 +5055,7 @@ async function dSend(){
 async function sendSingleVoucher(voucher, agent, method){
   method=method||'whatsapp';
   const now=new Date().toISOString();
-  const exp=calcExp(now,voucher.duration_days||7);
+  const exp=calcExp(now,vDays(voucher));
   const expDate=fD(exp);
   const expTime=exp?new Date(exp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'—';
   const tpl=document.getElementById('d-msg')?.value||DTPL;
@@ -5046,6 +5089,8 @@ function openSendVoucherForAgent(agentId){
   const agent=S.agents.find(a=>a.id===agentId);
   if(!agent) return;
   // Use the dedicated Send Voucher modal
+  _svResend=false;document.getElementById('sv-title').innerHTML='<svg class=i><use href=#i-send></use></svg> Send Voucher';
+  document.getElementById('sv-mode').value='agent';document.getElementById('sv-mode-row').style.display='none';document.getElementById('sv-other-row').style.display='none';
   document.getElementById('sv-agent-id').value=agentId;
   document.getElementById('sv-voucher-id').value='';
   _svMethod='whatsapp';
@@ -5821,7 +5866,7 @@ document.addEventListener('DOMContentLoaded',function(){
     else if(act==='used')    markVoucherUsed(id);
     else if(act==='delete')  deleteVoucher(id);
     else if(act==='sendto')  openSendToAgent(id);
-    else if(act==='resendvc') resendVoucher(id);
+    else if(act==='resendvc') openSendToAgent(id,true);
     else if(act==='faulty')  openMarkFaulty(id);
     else if(act==='restore') restoreVoucher(id);
     else if(act==='reserve') reserveVoucher(id);
@@ -6747,7 +6792,7 @@ async function doRandomSend(){
   if(!v){toast('Voucher not found','error');return;}
   var reason=reasonSel==='other'?(reasonOther||'Other'):reasonSel;
 
-  var days=parseInt(v.duration_days)||7;
+  var days=vDays(v);
   var exp=calcExp(new Date().toISOString(),days);
   var msg=DTPL
     .replace(/{VOUCHER_CODE}/g,v.voucher_code)
@@ -6887,7 +6932,7 @@ async function resendVoucher(id){
     // Build fresh message
     const agent = S.agents.find(a=>a.id===v.assigned_agent_id);
     if(!agent){ toast('Agent not found','error'); return; }
-    const days = parseInt(v.duration_days)||7;
+    const days = vDays(v);
     const exp = calcExp(new Date().toISOString(), days);
     const msg = DTPL
       .replace(/{VOUCHER_CODE}/g, v.voucher_code)
