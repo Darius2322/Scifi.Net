@@ -967,6 +967,26 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
 .rp-n{font-size:12.5px;background:var(--surface2);border-radius:12px;padding:8px 12px;margin-top:8px;}
 
 
+
+/* ── fit every screen: nothing may push the page wider than the screen ── */
+html,body{overflow-x:hidden;max-width:100%;}
+.main,.content,.page,.page>*,.card,.ph,.ph>div,.form-row>*,.form-group{min-width:0;}
+.content{overflow-x:hidden;overflow-y:auto;}
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.table-wrap table{width:100%;}
+td.code,td.code::before{background:none!important;box-shadow:none!important;border-radius:0!important;padding-left:12px;}
+td.code::before{display:none!important;}
+td.code{color:var(--accent);}
+:root[data-theme=dark] td.code{color:#e6c964;}
+@media(max-width:1100px){
+  .table-wrap th,.table-wrap td{padding:10px 9px;white-space:nowrap;}
+  .table-wrap td{max-width:260px;overflow:hidden;text-overflow:ellipsis;}
+  .table-wrap td.code{max-width:none;}
+}
+@media(min-width:600px) and (max-width:900px){
+  .content{padding-left:18px;padding-right:18px;}
+  .ph .pt{font-size:26px;}
+}
 .trk-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
 .trk-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;cursor:pointer;font-family:inherit;}
 .trk-chip b{font-size:15px;}.trk-chip.on{border-color:var(--accent);background:rgba(47,93,84,.12);}
@@ -996,7 +1016,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
         <div class="pw-wrap"><input type="password" id="li-pass" class="form-input" placeholder="Enter password" autocomplete="current-password"/>
           <button id="pw-eye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password"><svg class=i><use href=#i-eye></use></svg></button></div></div>
       <button id="li-btn" type="button" class="btn btn-gold btn-full btn-lg" onclick="doLogin()"><svg class=i><use href=#i-lock></use></svg> Sign in</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 21</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="login-credit">Built by DMN Solutions &middot; version 22</a>
     </div>
   </div>
 </div>
@@ -1072,7 +1092,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;}
     <div class="sb-footer">
       <svg class="sb-map" viewBox="0 0 220 96" aria-hidden="true"><rect width="220" height="96" rx="16" fill="#2d4640"/><g fill="none" stroke="#4c6f66" stroke-width="1"><path d="M-4 70C30 44 52 74 88 54S150 20 224 40"/><path d="M-4 84C34 60 58 88 94 70S154 38 224 56"/><path d="M-4 54C26 30 48 58 82 38S148 4 224 24"/><path d="M60 0v96M130 0v96M0 32h220M0 64h220" stroke="#3c5c53" stroke-dasharray="2 5"/></g><g fill="#c9a227"><circle cx="150" cy="36" r="4"/><circle cx="76" cy="58" r="4"/><circle cx="184" cy="64" r="3"/></g><circle cx="150" cy="36" r="9" fill="none" stroke="#c9a227" stroke-opacity=".4"/></svg>
       <button class="btn-signout" onclick="doLogout()"><svg class=i><use href=#i-power></use></svg> Sign out</button>
-      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 21</a>
+      <a href="https://dmn-solution.vercel.app/" target="_blank" rel="noopener" class="sb-credit">Built by DMN Solutions &middot; version 22</a>
     </div>
   </aside>
 
